@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1
+
+- Auto scheduler now publishes fixed timetables: one whole-hour departure repeated daily or on T2-T4-T6-CN, T3-T5-T7-CN, T2-T4-T7 or T3-T5-CN patterns, with a 1 h turnaround per aircraft and 2 h headway per route.
+
 ## 0.10.0
 
 - Crew hours for new careers: pilot demand follows the busiest weekday of the schedule (two pilots per flight, nine block hours each per day, 10% reserve) instead of a flat four per aircraft, so a denser timetable needs more pilots or pays for agency crew. Headquarters › Staff explains the figure. Careers founded earlier are unchanged.
