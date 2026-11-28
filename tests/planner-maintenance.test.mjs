@@ -52,3 +52,13 @@ test('integrated JET-201–206 planning retains held tickets, disruption decisio
  const next=restoreGame(JSON.stringify(act(s,{type:'optimize',proposal:p})));assert.equal(next.cash,s.cash);assert.deepEqual(next.legEconomy,s.legEconomy);assert.deepEqual(next.slotMarket,s.slotMarket);assert.deepEqual(next.tycoon.exceptions,s.tycoon.exceptions);assert.deepEqual(next.customerStrategy,s.customerStrategy);assert.deepEqual(next.strategy,s.strategy);
  const preview=forecast(next),closed=transition(next,{type:'advance'});assert(!closed.error,closed.error);auditDay(createAudit(),next,closed.game,closed.report,preview);
 });
+
+test('automatic plan uses fixed departure times on weekday patterns and keeps headway',()=>{
+ const s=founding(),p=proposeSchedule(context(s),s.tycoon),added=p.state.schedules.slice(s.tycoon.schedules.length);
+ assert(added.length>0);
+ for(const x of added)assert(x.start%24>=5&&x.start%24<=23&&Number.isInteger(x.start%24),'whole-hour daytime departure');
+ const times=new Map();for(const x of added){const k=x.plane+'|'+x.route;(times.get(k)||times.set(k,new Set()).get(k)).add(x.start%24);}
+ for(const t of times.values())assert(t.size<=4,'few distinct daily times per plane and route');
+ const dep=r=>added.filter(x=>x.route===r).map(x=>x.start);
+ for(const r of new Set(added.map(x=>x.route)))for(const a of dep(r))for(const b of dep(r))if(a!==b){const d=((a-b)%168+168)%168;assert(Math.min(d,168-d)>=2);}
+});

@@ -62,20 +62,35 @@ function prepareMaintenance(ctx,state){
  }
  return {ctx:trial,plans,blocked,ready};
 }
+const PATTERNS=[[0,1,2,3,4,5,6],[0,2,4,6],[1,3,5,6],[0,2,5],[1,3,6]],SINGLES=[0,1,2,3,4,5,6].map(d=>[d]),wrap=h=>(h%168+168)%168;
+// Same aircraft keeps 1 h turnaround; one route keeps departures at least 2 h apart.
+const spaced=(state,planning,pid,route,start)=>{const d=Engine.duration(planning,pid,route);return state.schedules.every(x=>{if(x.plane===pid)return wrap(x.start-start)>=d+1&&wrap(start-x.start)>=Engine.duration(planning,pid,x.route)+1;if(x.route!==route)return true;return Math.min(wrap(x.start-start),wrap(start-x.start))>=2;});};
 function greedySchedule(ctx,original,start0,planes,prepared,late=false,rebuild=false){
- const limit=rebuild?480:80,state=structuredClone(start0),planning=prepared.ctx,date=weekday=>ctx.day+((weekday-(ctx.day-1)%7+7)%7),beforeMaintenanceCost=maintenanceFee(ctx),before=projectedWeekProfit(ctx,original)-beforeMaintenanceCost;let added=0,currentProfit=projectedWeekProfit(planning,state);
+ const limit=rebuild?480:80,times=Array.from({length:10},(_,i)=>late?23-2*i:5+2*i),state=structuredClone(start0),planning=prepared.ctx,date=weekday=>ctx.day+((weekday-(ctx.day-1)%7+7)%7),beforeMaintenanceCost=maintenanceFee(ctx),before=projectedWeekProfit(ctx,original)-beforeMaintenanceCost;let added=0,currentProfit=projectedWeekProfit(planning,state);
  for(const plane of planes.filter(p=>prepared.ready.has(p.id))){
-  for(let step=0;step<672&&added<limit&&state.schedules.length<480;step++){const start=late?167.75-step*.25:step*.25;
-   const day=date(Math.floor(start/24));let best=null,evaluated=false;
-   for(const route of ctx.openedRoutes){
-    if(Engine.slotError(planning,state,plane.id,route,start))continue;
-    const target=ctx.hq?.targets?.[route];if(target){const offered=Engine.capacity(planning,state,route,day),need=Engine.demand(planning,state,route,day);if(target.every((n,i)=>offered[i]>=Math.min(n,need[i])))continue;}
-    evaluated=true;const trial={...state,schedules:[...state.schedules,{id:state.nextId,plane:plane.id,route,start}]},after=projectedWeekProfit(planning,trial),gain=after-currentProfit,score=gain/Engine.duration(planning,plane.id,route);
-    if(gain>1&&(!best||score>best.score))best={route,score,after};
-   }
-   if(best){Engine.add(planning,state,plane.id,best.route,start);currentProfit=best.after;added++;}
-   // A free start with no profitable route rarely turns profitable 15 minutes later; look again an hour on.
-   else if(evaluated)step+=3;
+  // Fixed timetable: one departure time repeated on a weekday pattern, as real airlines publish it.
+  for(let guard=0;guard<40&&added<limit;guard++){
+   let best=null;
+   for(const set of [PATTERNS,SINGLES]){if(best)break;
+   for(const t of times)for(const days of set){
+    const n=days.length;if(added+n>limit||state.schedules.length+n>480)continue;
+    const starts=days.map(d=>d*24+t);
+    for(const route of ctx.openedRoutes){
+     const base=state.nextId,len=state.schedules.length;let ok=true;
+     for(const s of starts){if(!spaced(state,planning,plane.id,route,s)||Engine.slotError(planning,state,plane.id,route,s)){ok=false;break;}state.schedules.push({id:state.nextId++,plane:plane.id,route,start:s});}
+     if(ok){
+      const target=ctx.hq?.targets?.[route];
+      if(!(target&&days.every(d=>{const day=date(d),offered=Engine.capacity(planning,state,route,day),need=Engine.demand(planning,state,route,day);return target.every((x,i)=>offered[i]>=Math.min(x,need[i]));}))){
+       const after=projectedWeekProfit(planning,state),gain=after-currentProfit,score=gain/(Engine.duration(planning,plane.id,route)*n);
+       if(gain>1&&(!best||score>best.score))best={route,score,after,starts};
+      }
+     }
+     state.schedules.length=len;state.nextId=base;
+    }
+   }}
+   if(!best)break;
+   for(const s of best.starts)Engine.add(planning,state,plane.id,best.route,s);
+   currentProfit=best.after;added+=best.starts.length;
   }
  }
  const addedPlanes=new Set(state.schedules.slice(start0.schedules.length).map(s=>s.plane)),maintenance=prepared.plans.filter(p=>addedPlanes.has(p.plane)),final=maintenanceContext(ctx,state,maintenance),maintenanceCost=maintenanceFee(final),after=projectedWeekProfit(final,state)-maintenanceCost;
