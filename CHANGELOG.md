@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.0
+
+- Schedule page opens with two cards: Auto-schedule (shows aircraft with no flights; one tap computes the proposal and scrolls to it) and profit over the last 7 closed days with a bar per day.
+- Route panel: the middle tile now shows estimated profit per round trip for the selected aircraft, with demand and scheduled seats beneath.
+
 ## 0.33.0
 
 - Unlocked achievements (gameplay.achievements) and the best standing tier (gameplay.tierBest) are recorded in the save when a day closes or a route, aircraft or recovery is added, validated on restore, and no longer kept in browser storage. Toasts and the promotion card fire when the save gains one during a session; loading a career never replays old ones.

@@ -122,4 +122,12 @@ export const messages = {
   'Mục tiêu tiếp theo': {en: 'Next goal', ja: '次の目標'},
   'Xếp hạng hãng': {en: 'Airline standing', ja: '会社ランク'},
   'Gợi ý tuyến khác': {en: 'Suggest other routes', ja: '別の路線を提案'},
+  'Tối ưu lại lịch toàn đội': {en: 'Re-optimise the whole schedule', ja: '全機のスケジュールを再最適化'},
+  '{0} máy bay chưa có lịch': {en: '{0} aircraft have no flights', ja: '未設定の機材 {0}機'},
+  'Xem đề xuất': {en: 'See proposal', ja: '提案を見る'},
+  'Đang tính…': {en: 'Calculating…', ja: '計算中…'},
+  'Lãi 7 ngày gần nhất': {en: 'Profit, last 7 days', ja: '直近7日間の利益'},
+  'Lãi ước tính / vòng': {en: 'Est. profit / round trip', ja: '往復あたり予想利益'},
+  'Nhu cầu {0}/ngày · {1} ghế': {en: 'Demand {0}/day · {1} seats', ja: '需要 {0}/日・{1}席'},
+  'Xếp lịch tự động': {en: 'Auto-schedule', ja: '自動編成'},
 };
