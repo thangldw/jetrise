@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.30.0
+
+- Schedule grid: each flight is a solid block in its route colour (same colour as on the map), today's column is highlighted, the long clock note is hidden.
+- Route panel title is the airport pair in codes with the route colour dot; fleet cards, week row, dialogs and the day result headline follow the new look.
+
 ## 0.29.0
 
 - Network map: light blue sea, lifted white land, one stable colour per route (selected route thicker with a glow), white pill markers with route-coloured rings, floating white controls.
