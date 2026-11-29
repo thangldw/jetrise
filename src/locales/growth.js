@@ -115,4 +115,10 @@ export const messages = {
   'Xây hãng bay của bạn, từ 2 máy bay đến toàn cầu.': {en: 'Build your airline, from two aircraft to the whole world.', ja: '2機から世界へ。あなたの航空会社を築こう。'},
   'Lập hãng mới': {en: 'Found an airline', ja: '航空会社を設立'},
   'Tiếp tục {0}': {en: 'Continue {0}', ja: '{0}を続ける'},
+  'Lấp đầy dự kiến': {en: 'Expected load', ja: '予想搭乗率'},
+  'Nhu cầu / ngày': {en: 'Demand / day', ja: '需要／日'},
+  '{0} ghế đã xếp': {en: '{0} seats scheduled', ja: '設定座席 {0}'},
+  'Giá phổ thông': {en: 'Economy fare', ja: 'エコノミー運賃'},
+  'Mục tiêu tiếp theo': {en: 'Next goal', ja: '次の目標'},
+  'Xếp hạng hãng': {en: 'Airline standing', ja: '会社ランク'},
 };

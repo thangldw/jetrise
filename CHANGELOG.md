@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31.0
+
+- Network map fills the stage on desktop with the route panel floating over it; the regional view is framed to the element's aspect ratio, so the map is no longer stretched.
+- HUD gains a standing-goal ring and week dots; the route panel gets tiles for expected load, daily demand and economy fare.
+- The founding screen follows the light theme.
+
 ## 0.30.0
 
 - Schedule grid: each flight is a solid block in its route colour (same colour as on the map), today's column is highlighted, the long clock note is hidden.
