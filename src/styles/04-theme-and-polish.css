@@ -147,3 +147,12 @@ h1,h2,h3{letter-spacing:-.018em}
 .hq-actions button:hover,.hq-actions button:focus-visible{transform:translateY(-2px);border-color:var(--coral);box-shadow:0 8px 20px #09183614}.hq-actions svg{color:var(--coral)}.hq-actions b{font-size:13px}
 .hq-count{position:absolute;top:12px;right:12px;min-width:26px;padding:2px 8px;border-radius:999px;background:var(--midnight);color:#fff;font-size:12px;font-weight:700;text-align:center}
 @media(prefers-reduced-motion:reduce){.hq-actions button{transition:none}.hq-actions button:hover{transform:none}}
+
+/* Game look: drop descriptive subtitles and helper lines; information stays in titles, numbers and icons */
+.guided-hint,.panel-heading>span,.workspace-page-heading p,.panel-heading p,.workspace-metrics small,.decision-list small,.network-context p,.fleet-overview-heading p,.workspace-empty p,.setup-checklist small{display:none}
+.workspace-page-heading h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.5px}
+.workspace-metrics>div{background:linear-gradient(160deg,var(--midnight),#1d3a6e);color:#fff;border:0;border-radius:18px}
+.workspace-metrics>div span{color:#c9d6f0}.workspace-metrics strong{font-size:34px;color:#fff}.workspace-metrics .metric-icon{color:var(--sand)}
+.workspace-panel,.management-card{border-radius:18px}
+.management-tabs button{border-radius:999px}
+.aircraft-utilization>small,.aircraft-profitability p:not(.aircraft-profit-value):not(.negative),.aircraft-profitability>small{display:none}

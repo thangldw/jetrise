@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+- Game look: descriptive subtitles, metric captions, guided-mode hint and aircraft footnotes are hidden; KPI cards become dark HUD tiles with large numbers; rounder cards and pill tabs.
+
 ## 0.12.0
 
 - Headquarters overview is less text-heavy: KPI cards carry icons, and the four text-only panels (alerts, compare, weekly review, scale) are replaced by one row of icon shortcut tiles with fleet and route counts.
