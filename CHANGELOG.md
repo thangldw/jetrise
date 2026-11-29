@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.2
+
+- Fix: operation metric tiles (ledger, strategy, dialogs) had a card background but no padding; they now have proper padding, sentence-case labels and larger values.
+
 ## 0.31.1
 
 - Fix: the operations banner heading was dark text on a dark background. Headings now inherit their container's colour, and the banner uses the blue-violet gradient with white text.

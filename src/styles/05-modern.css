@@ -176,3 +176,9 @@ dialog::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px)}
 /* Dark banners keep light text: headings inherit the banner colour instead of the page ink */
 .game-shell .workspace-main .command-banner{background:linear-gradient(135deg,#1677FF,#7C5CFF);border:0;border-radius:20px;color:#fff}
 .game-shell .workspace-main .command-banner h1,.game-shell .workspace-main .command-banner h2,.game-shell .workspace-main .command-banner p,.game-shell .workspace-main .command-banner small,.game-shell .workspace-main .command-banner span{color:#fff}
+
+/* Operation metric tiles (used across strategy, ledger and dialogs) */
+.operation-metrics>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.operation-metrics small{font-size:11px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;margin-bottom:4px}
+.operation-metrics strong{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
+dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
