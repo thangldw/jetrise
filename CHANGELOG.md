@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.1
+
+- HUD board: only digits sit on flap tiles; $, separators and the day label are plain amber text; larger digits and a fainter split line.
+
 ## 0.27.0
 
 - A title screen opens each browser session: JetRise wordmark over a chart-style map with a magenta airway and a jet crossing the screen, Continue / Found an airline, How to play, and language choice. Static under reduced motion.
