@@ -16,3 +16,10 @@ test('achievements and best tier are stored in the save and survive restore',()=
  const back=restoreGame(JSON.stringify(s));assert.deepEqual(back.gameplay.achievements,s.gameplay.achievements);
  assert.throws(()=>restoreGame(JSON.stringify({...s,gameplay:{...s.gameplay,achievements:['nope']}})));
 });
+import {chapterStatus,CHAPTERS} from '../src/chapters.js';
+import {typesFor} from '../src/game.js';
+import {TIERS} from '../src/valuation.js';
+test('every tier has a chapter whose goals are known achievements',()=>{
+ assert.equal(CHAPTERS.length,TIERS.length);for(const c of CHAPTERS)for(const id of c.goals)assert(ACHIEVEMENTS.some(a=>a.id===id),id);
+ const s=createGame(),c=chapterStatus(s,typesFor(s));assert.equal(c.number,1);assert(c.goals.some(g=>g.tier));
+});

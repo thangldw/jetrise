@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.38.0
+
+- Five chapters, one per standing tier (Takeoff, Reaching the region, National carrier, Across the continent, Worldwide), each with a short story line and objectives drawn from the achievement rules plus the next tier. The HQ overview opens with the current chapter card; for careers with tier unlocks it names the aircraft the next chapter unlocks.
+
 ## 0.37.0
 
 - When AI competition is on, the HQ overview shows a Rival watch card: each rival with its style (Swift Air low-cost, Aurelia premium, as already set in the rules), current route, fare level, weekly load and profit, and its latest notice.

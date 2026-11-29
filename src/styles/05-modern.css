@@ -242,3 +242,13 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .rival-news li small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .rival-news dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}.rival-news dt{font-size:11px;color:var(--muted)}.rival-news dd{margin:0;font-weight:700;font-size:14px}.rival-news dd.negative{color:#E11D48}
 @media(max-width:800px){.rival-news li{grid-template-columns:auto 1fr}.rival-news dl{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}}
+
+/* Chapter card */
+.chapter-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 24px;margin:0 0 18px;padding:20px 22px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.chapter-head{display:flex;gap:16px;align-items:flex-start}.chapter-number{display:grid;place-items:center;flex-shrink:0;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--go1),var(--go2));color:#fff;font-size:28px;font-weight:800}
+.chapter-head small{font-size:12px;font-weight:700;color:var(--blue)}.chapter-head h2{margin:2px 0 4px;font-size:24px;letter-spacing:-.6px}.chapter-head p{margin:0;color:var(--muted);font-size:14px;max-width:52ch}
+.chapter-goals{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:center}.chapter-goals li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.chapter-goals li svg{color:var(--muted);flex-shrink:0}.chapter-goals li.done{color:var(--muted);text-decoration:line-through}.chapter-goals li.done svg{color:var(--green)}
+.chapter-meter{flex:1;max-width:140px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}.chapter-meter b{display:block;height:100%;background:var(--blue);border-radius:3px}
+.chapter-unlock{grid-column:1/-1;margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--sky);font-size:13px;font-weight:600}
+@media(max-width:800px){.chapter-card{grid-template-columns:1fr}}
