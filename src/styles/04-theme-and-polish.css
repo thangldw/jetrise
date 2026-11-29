@@ -231,3 +231,12 @@ h1,h2,h3{letter-spacing:-.018em}
 .achievement-grid li.got{opacity:1;border-color:#F5B700}.achievement-grid li:not(.got) .achievement-medal{background:#E9E2CC;color:#8a826a;box-shadow:none}
 .achievement-grid .achievement-medal{width:44px;height:44px}.achievement-grid b{font-size:13px}.achievement-grid small{font-size:11px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.achievement-toast{animation:none}}
+
+/* Tier-up celebration */
+.tier-up{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#0c1a33cc;backdrop-filter:blur(4px);overflow:hidden}
+.tier-card{position:relative;z-index:1;width:min(440px,calc(100vw - 32px));text-align:center;background:#FBF7EC;color:#14213D;border:3px solid #14213D;border-radius:22px;padding:34px 28px 26px;box-shadow:0 10px 0 #14213D;animation:achv-pop .6s cubic-bezier(.3,1.6,.5,1)}
+.tier-card small{display:block;margin-top:14px;font-weight:700;color:#A3216F}.tier-card h2{margin:4px 0 10px;font:700 40px "Barlow Condensed","Arial Narrow",sans-serif}.tier-card p{margin:0 0 20px;color:#4b5a74}
+.tier-medal{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#F5B700 55%,#b97f00);color:#14213D;box-shadow:inset 0 -5px 0 #0003}
+.tier-confetti i{position:absolute;top:-20px;left:var(--x);width:10px;height:16px;background:var(--c);border-radius:2px;animation:confetti 2.8s var(--d) linear infinite}
+@keyframes confetti{to{transform:translateY(110vh) rotate(540deg)}}@keyframes achv-pop{from{opacity:0;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.tier-confetti{display:none}.tier-card{animation:none}}

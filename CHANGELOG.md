@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0
+
+- Reaching a higher airline standing tier for the first time shows a full-screen promotion card with confetti, a chime and the next tier goal.
+- Fix: the achievement toast from 0.18.0 was mounted only on the founding screen; it now runs in the main game.
+
 ## 0.18.0
 
 - 13 achievements derived from career state (routes, operating days, passengers, million-dollar day, fleet size, contracts, rescues, hubs); older careers unlock retroactively without save changes.
