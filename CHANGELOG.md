@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+
+- Network map restyled as a daytime aeronautical chart: Natural Earth 1:50m coastlines (simplified), cream land, chart-blue sea and graticule, magenta airways (selected route solid), chart-style markers; night glow and city lights removed.
+- New aircraft art: top-down airliner with drop shadow on the map, and a detailed side view (tail and cheatline in livery colour, windows, wing, engines) on fleet cards.
+
 ## 0.13.0
 
 - Game look: descriptive subtitles, metric captions, guided-mode hint and aircraft footnotes are hidden; KPI cards become dark HUD tiles with large numbers; rounder cards and pill tabs.

@@ -156,3 +156,30 @@ h1,h2,h3{letter-spacing:-.018em}
 .workspace-panel,.management-card{border-radius:18px}
 .management-tabs button{border-radius:999px}
 .aircraft-utilization>small,.aircraft-profitability p:not(.aircraft-profit-value):not(.negative),.aircraft-profitability>small{display:none}
+
+/* Chart map: daytime aeronautical-chart look for the network map */
+.chart-network{--sea:#BCDCE2!important;--land:#F1E8CF!important;--chart-ink:#14213D!important;--airway:#A3216F!important;background:var(--sea)!important;color:var(--chart-ink)!important}
+.chart-network:before,.chart-network.night-network .network-atmosphere{display:none!important}
+.chart-network.night-network .geo-plane .geo-land path{fill:var(--land)!important;stroke:#8C7E5E!important;stroke-width:.7!important}
+.chart-network.night-network .geo-plane .geo-graticule line{stroke:#93BDC6!important;stroke-width:.6!important;opacity:1!important}
+.chart-network.night-network .geo-plane .geo-night{fill:#14213D!important;opacity:.07!important}
+.chart-network.night-network .network-arc .arc-glow{display:none!important}
+.chart-network.night-network .network-arc .arc-track{stroke:var(--airway)!important;stroke-width:2!important;stroke-dasharray:7 5!important;opacity:.75!important}
+.chart-network.night-network .network-arc.active .arc-track{stroke-width:3.5!important;stroke-dasharray:none!important;opacity:1!important}
+.chart-network.night-network .geo-plane .live-aircraft use,.chart-network.night-network .geo-plane .live-aircraft path{filter:none!important}
+.chart-network.night-network .map-exact-endpoints circle{fill:var(--chart-ink)!important}
+.chart-network.night-network .network-map-marker{background:#FBF7EC!important;color:var(--chart-ink)!important;border:2px solid var(--chart-ink)!important;box-shadow:0 3px 0 #14213D33!important;border-radius:999px!important}
+.chart-network.night-network .network-map-marker.selected{background:var(--chart-ink)!important;color:#FBF7EC!important}
+.chart-network.night-network .network-map-marker .map-marker-dot{background:var(--airway)!important;box-shadow:none!important}
+.chart-network.night-network .map-hub-marker{background:var(--chart-ink)!important;color:#FBF7EC!important}
+.chart-network.night-network .geo-title,.chart-network.night-network .geo-title p,.chart-network.night-network .geo-title small,.chart-network.night-network .geo-caption,.chart-network.night-network .live-clock,.chart-network.night-network .live-clock span,.chart-network.night-network .live-clock small,.chart-network.night-network .network-route-readout,.chart-network.night-network .network-route-readout small,.chart-network.night-network .network-route-readout p{color:var(--chart-ink)!important}
+.chart-network.night-network .network-route-readout b{color:var(--chart-ink)!important}
+.chart-network.night-network .map-view-controls{background:#FBF7ECcc!important;border:2px solid var(--chart-ink)!important}.chart-network.night-network .map-view-controls button{color:var(--chart-ink)!important}.chart-network.night-network .map-view-controls button[aria-pressed=true]{background:var(--chart-ink)!important;color:#FBF7EC!important}
+.chart-network.night-network .map-pick-button{background:#FBF7EC!important;color:var(--chart-ink)!important;border:2px solid var(--chart-ink)!important}
+.chart-network.night-network .network-route-icon{background:var(--chart-ink)!important;color:#FBF7EC!important}
+
+.chart-network .network-city-lights{display:none}
+.chart-network.night-network:after{display:none}
+.chart-network.night-network .geo-plane>svg{mask-image:none}
+.chart-network .geo-caption{display:none}
+.aircraft-emblem.aircraft-emblem-livery{width:168px!important;height:64px!important}
