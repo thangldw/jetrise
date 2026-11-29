@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.2
+
+- The 509 kB coastline data is now a separate chunk loaded on demand and shared by the network map, the day replay and the title screen. The main bundle drops from 2,582 kB to 2,075 kB (844 kB to 653 kB gzip); maps draw the sea first and the land a moment later on a cold load.
+
 ## 0.40.1
 
 - The day replay uses the same light sea, lifted white land and ink labels as the network map, with blue routes, an orange flown trail and an orange progress bar, replacing the old night palette.

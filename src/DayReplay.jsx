@@ -1,7 +1,7 @@
 import {useI18n} from './i18n.jsx';
 import React, {useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {CloudFog, CloudLightning, FastForward, Pause, Play, Prohibit} from '@phosphor-icons/react';
-import {WORLD_LAND} from './data/world-land.js';
+import {useWorldLand} from './use-world-land.js';
 import {getAirport} from './network.js';
 import {frameNetwork} from './map-framing.js';
 import {rivalOperation} from './strategy.js';
@@ -17,6 +17,7 @@ const WEATHER = {fog: {label: 'Sương mù', Icon: CloudFog}, storm: {label: 'B�
 const percent = share => Math.round(share * 100);
 
 export function DayReplay({game, rows, report, Button, onDone}) {
+ const WORLD_LAND=useWorldLand();
   const {t: tx, number} = useI18n();
   const uid = useId().replace(/:/g, '');
   const replay = useMemo(() => {
