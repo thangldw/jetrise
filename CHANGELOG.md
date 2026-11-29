@@ -5,9 +5,13 @@
 - Strategy office opens on a new "How to play" tab: a four-step game loop with the next step highlighted, a tile per tab explaining its purpose, and quick tips.
 - Strategy tabs carry icons; long intro paragraphs on Contracts, Market and Campaign collapse behind a "How it works" toggle.
 
+## 0.10.2
+
+- Auto scheduler no longer repeats a route within a day and adds no turnaround gap; aircraft that keep existing flights now always get a weekly check. With more aircraft than routes, extra aircraft stay idle until another route is opened.
+
 ## 0.10.1
 
-- Auto scheduler now publishes fixed timetables: one whole-hour departure repeated daily or on T2-T4-T6-CN, T3-T5-T7-CN, T2-T4-T7 or T3-T5-CN patterns, with a 1 h turnaround per aircraft and 2 h headway per route.
+- Auto scheduler now publishes fixed timetables: one whole-hour departure repeated daily or on T2-T4-T6-CN, T3-T5-T7-CN, T2-T4-T7 or T3-T5-CN patterns, and at most one departure per route per day (no turnaround gap added; aircraft may fly back-to-back).
 
 ## 0.10.0
 

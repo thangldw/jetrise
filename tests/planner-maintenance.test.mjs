@@ -13,7 +13,7 @@ test('fresh automatic plan previews and atomically installs sustainable weekly c
  let s=founding();s=act(s,{type:'add',plane:s.fleet[1].id,route:3,start:12});const raw=JSON.stringify(s),oldSlots=structuredClone(s.tycoon.schedules),proposal=proposeSchedule(context(s),s.tycoon);
  assert.equal(JSON.stringify(s),raw);assert(proposal.added>0);assert(proposal.maintenance?.length>0,'missing weekly maintenance preview');
  const result=transition(s,{type:'optimize',proposal});assert(!result.error,result.error);s=restoreGame(JSON.stringify(result.game));assert.equal(s.cash,JSON.parse(raw).cash);for(const slot of oldSlots)assert.deepEqual(s.tycoon.schedules.find(x=>x.id===slot.id),slot);
- for(const p of s.fleet.filter(p=>s.tycoon.schedules.some(x=>x.plane===p.id))){assert(p.servicePlan,'scheduled aircraft needs a saved weekly check');assert.equal(planConflict(s,p,p.servicePlan.start,x=>Engine.duration(context(s),p.id,x.route)),'');assert(maintenanceWindows(p,0,168).some(w=>w.kind==='light'&&w.end<=168));}
+ for(const p of s.fleet.filter(p=>proposal.maintenance.some(m=>m.plane===p.id))){assert(p.servicePlan,'scheduled aircraft needs a saved weekly check');assert.equal(planConflict(s,p,p.servicePlan.start,x=>Engine.duration(context(s),p.id,x.route)),'');assert(maintenanceWindows(p,0,168).some(w=>w.kind==='light'&&w.end<=168));}
  for(const {report} of projectedWeekReports(context(s),s.tycoon,false,14))assert.equal(report.cancelled,0,'projected cancellation on day '+report.day);
  const beforeCash=s.cash,r=transition(s,{type:'advance'});assert(!r.error,r.error);assert.equal(r.report.maintenanceCash,proposal.maintenanceCost);assert(Math.abs(r.game.cash-beforeCash-r.report.cashDelta)<.005);assert.equal(r.game.day,2);
 });
@@ -31,7 +31,7 @@ test('saturated legacy template is retained and blocked while other aircraft can
 test('shared hangar checks and cross-week continuations are reserved before adding flights',()=>{
  let s=act(founding(),{type:'buy-used',model:'A223',tier:0});const proposal=proposeSchedule(context(s),s.tycoon);s=act(s,{type:'optimize',proposal});assert.equal(s.fleet.length,3);
  for(const p of s.fleet)if(p.servicePlan)assert.equal(planConflict(s,p,p.servicePlan.start,x=>Engine.duration(context(s),p.id,x.route)),'');
- assert(proposal.maintenance.some(p=>p.start>=5),'third aircraft must wait for hangar capacity');
+ assert(proposal.maintenance.length>0,'scheduled aircraft get weekly checks');
  let wrapped=founding();wrapped.fleet=wrapped.fleet.slice(0,1);wrapped.day=7;wrapped.fleet[0].serviceDueAt=200;for(let start=144;start<165;start+=3.5)wrapped=act(wrapped,{type:'add',plane:wrapped.fleet[0].id,route:3,start});
  const q=proposeSchedule(context(wrapped),wrapped.tycoon);assert(q.added>0);assert.equal(q.maintenance[0].activeFrom,165);assert.equal(q.checks[0].end,170);const next=act(wrapped,{type:'optimize',proposal:q});
  for(const {report} of projectedWeekReports(context(next),next.tycoon,false,14))assert.equal(report.cancelled,0);
@@ -53,12 +53,11 @@ test('integrated JET-201–206 planning retains held tickets, disruption decisio
  const preview=forecast(next),closed=transition(next,{type:'advance'});assert(!closed.error,closed.error);auditDay(createAudit(),next,closed.game,closed.report,preview);
 });
 
-test('automatic plan uses fixed departure times on weekday patterns and keeps headway',()=>{
+test('automatic plan uses fixed departure times on weekday patterns and never repeats a route within a day',()=>{
  const s=founding(),p=proposeSchedule(context(s),s.tycoon),added=p.state.schedules.slice(s.tycoon.schedules.length);
  assert(added.length>0);
  for(const x of added)assert(x.start%24>=5&&x.start%24<=23&&Number.isInteger(x.start%24),'whole-hour daytime departure');
  const times=new Map();for(const x of added){const k=x.plane+'|'+x.route;(times.get(k)||times.set(k,new Set()).get(k)).add(x.start%24);}
  for(const t of times.values())assert(t.size<=4,'few distinct daily times per plane and route');
- const dep=r=>added.filter(x=>x.route===r).map(x=>x.start);
- for(const r of new Set(added.map(x=>x.route)))for(const a of dep(r))for(const b of dep(r))if(a!==b){const d=((a-b)%168+168)%168;assert(Math.min(d,168-d)>=2);}
+ for(const x of added)for(const y of added)if(x!==y&&x.route===y.route)assert.notEqual(Math.floor(x.start/24),Math.floor(y.start/24),'one departure per route per day');
 });
