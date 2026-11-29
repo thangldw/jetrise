@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0
+
+- 13 achievements derived from career state (routes, operating days, passengers, million-dollar day, fleet size, contracts, rescues, hubs); older careers unlock retroactively without save changes.
+- A gold medal toast with a chime pops for each new unlock; the How to play tab shows the full badge board with locked badges greyed.
+
 ## 0.17.0
 
 - Fleet cards restyled as flight-progress strips (ink border, livery tab, dashed divider) with a 7-day row showing departures per weekday.

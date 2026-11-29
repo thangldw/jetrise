@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {Compass,Graph,CalendarDots,Play,Handshake,ChartLineUp,Lifebuoy,Flag,Airplane,Sword,Check,Question,ClipboardText,ListBullets} from '@phosphor-icons/react';
 import {useI18n} from './i18n.jsx';
+import {AchievementGrid} from './Achievements.jsx';
 
 /** Collapsed "?" help: keeps explanatory paragraphs one tap away instead of always on screen. */
 export function Hint({children,label='Cách dùng'}){
@@ -38,6 +39,7 @@ export function StrategyGuide({game,go,open}){
       <h3>{tx("Mỗi tab dùng để làm gì")}</h3>
       <div className="guide-tiles">{TILES.map(([id,name,desc])=>{const Icon=TAB_ICONS[id];return <button key={id} className="guide-tile" onClick={()=>go(id)}><Icon size={26} weight="duotone"/><b>{tx(name)}</b><small>{tx(desc)}</small></button>;})}</div>
     </section>
+    <AchievementGrid game={game}/>
     <section className="guide-tips" aria-label={tx("Mẹo nhanh")}>
       <h3>{tx("Mẹo nhanh")}</h3>
       <ul><li>{tx("Lãi tăng khi ghế đầy: chỉnh giá trước, thêm chuyến sau.")}</li><li>{tx("Giữ 1 máy bay dự phòng để cứu chuyến khi có sự cố.")}</li><li>{tx("Giai đoạn suy thoái: giảm chuyến, giữ tiền mặt.")}</li></ul>
