@@ -45,3 +45,11 @@ test('old personalized careers keep their wallet, fleet, routes and completed st
 test('corrupt founding progress, sequence and pending identities do not enter a playable save',()=>{
  const s=ready();for(const edit of [x=>x.founding.stage='unknown',x=>x.nextAircraftNumber=101,x=>x.airline.abbreviation='ZZ',x=>x.orders.push({id:'AA-101',model:'A320',deliverDay:3,hub:'HAN'}),x=>{x.founding.stage='fleet';x.day=2;}]){const bad=structuredClone(s);edit(bad);assert.throws(()=>restoreGame(JSON.stringify(bad)));}
 });
+test('route suggestions vary by roll and by airline, and stay stable for the same inputs',()=>{
+ const key=q=>[...q.domestic,...q.international].map(c=>c.route.to).join();
+ const make=name=>{let s=createGame();const r=transition(s,{type:'setup',name,logo:'wing',color:'#123abc',origin:'HND',models:['B38M','B738']});return context(transition(r.game,{type:'founding-next'}).game);};
+ const a=make('Sakura Link');assert.equal(key(suggestedRoutes(a)),key(suggestedRoutes(a)));
+ const rolls=new Set([0,1,2,3,4,5].map(n=>key(suggestedRoutes(a,n))));assert(rolls.size>1,'rerolling changes the offer');
+ const names=new Set(['Sakura Link','Genkai Wings','Demo Air','Aurora','Blue Crane'].map(n=>key(suggestedRoutes(make(n)))));assert(names.size>1,'different airlines get different offers');
+ for(const n of [0,1,2]){const q=suggestedRoutes(a,n);assert.equal(q.domestic.length,2);assert.equal(q.international.length,1);assert.notEqual(q.domestic[0].route.to,q.domestic[1].route.to);}
+});

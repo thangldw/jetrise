@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.0
+
+- First-route suggestions are no longer the same three every time: two domestic routes are drawn from the six best candidates and one international from the five best, seeded by the airline's name, colour, hub and starting fleet, so the offer is stable within a career but differs between careers.
+- A "Suggest other routes" button redraws the offer.
+
 ## 0.31.4
 
 - Fix: the top bar of founding steps 2 and 3 (fleet, first route) was dark with dark text. It is now a light sticky bar; cards and buttons on those steps follow the new look.
