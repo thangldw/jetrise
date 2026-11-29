@@ -1,6 +1,6 @@
 import {chooseWeeklyGoal} from './weekly-review.js';
 import {applyDilemma} from './dilemmas.js';
-import {startingCapital} from './valuation.js';
+import {startingCapital,modelLock} from './valuation.js';
 // Insolvent: no flights left and still unable to pay today's fixed costs, so no day can run.
 export const RESTRUCTURE_SHARE=.15;
 export const insolvent=s=>!!s.setupComplete&&(!s.founding||s.founding.stage==='done')&&!s.tycoon.schedules.length&&s.cash+1e-6<dayCashRequired(forecast(s));
@@ -166,7 +166,7 @@ export function transition(current,action){
    if(s.setupComplete||s.day!==1)throw Error('Hãng đã được thiết lập. Chỉ lập hãng mới khi bắt đầu lại.');
    const airline={name:String(action.name||'').trim(),logo:action.logo,color:action.color,origin:action.origin,personalized:true};validateAirline(airline);
    if(!Array.isArray(action.models)||action.models.length!==2||new Set(action.models).size!==2||action.models.some(k=>!STARTING_MODELS.includes(k)))throw Error('Cần hai mẫu máy bay tầm trung khác nhau từ lượt random.');
-   airline.abbreviation=abbreviation(airline.name);s.airline=airline;s.setupComplete=true;s.cash=100000000;s.economyVersion=2;s.gameplay={...newGameplay(s.day),cycle:true,crew:true};s.hq=createHQ();s.hq.hubs={[airline.origin]:{hangar:1}};s.orders=[];s.nextAircraftNumber=101;
+   airline.abbreviation=abbreviation(airline.name);s.airline=airline;s.setupComplete=true;s.cash=100000000;s.economyVersion=2;s.gameplay={...newGameplay(s.day),cycle:true,crew:true,unlocks:true};s.hq=createHQ();s.hq.hubs={[airline.origin]:{hangar:1}};s.orders=[];s.nextAircraftNumber=101;
    s.fleet=action.models.map(type=>normalizePlane({id:reserveAircraftId(s),hub:airline.origin,type,wear:0,route:null,freq:1,fare:145,cabin:'dense'},s.day));
    s.hq.staff={pilots:8,cabin:s.fleet.reduce((n,p)=>n+Math.ceil(TYPES[p.type].seats/50),0),tech:4,ground:5};s.tycoon=Engine.create(context(s));s.openedRoutes=[];s.founding={stage:'fleet'};
    message='Đã thành lập '+airline.name+' · cấp $100.000.000 và 2 máy bay tầm trung. Chuẩn bị đội bay trước khi chọn tuyến.';
@@ -211,7 +211,7 @@ export function transition(current,action){
   }else if(action.type==='prices'){
    if(!s.openedRoutes.includes(action.route)||!Array.isArray(action.values)||action.values.length!==3||action.values.some(n=>!Number.isInteger(n)||n<20||n>10000))throw Error('Giá vé phải là số nguyên từ $20 đến $10.000.');if(s.tycoon.priceDays[action.route]===s.day)throw Error('Tuyến đã đổi giá hôm nay. Chờ sang ngày tiếp theo.');if(s.cash<5000)throw Error('Cần $5.000 để áp dụng bảng giá.');s.cash-=5000;s.tycoon.prices[action.route]=action.values;s.tycoon.priceDays[action.route]=s.day;message='Đã áp dụng giá vé cho cả ba hạng ghế.';
   }else if(['buy','buy-used','lease'].includes(action.type)){
-   if(!Object.hasOwn(TYPES,action.model))throw Error('Mẫu máy bay không tồn tại.');const t=c.types[action.model];if(s.fleet.length+s.orders.length>=fleetCapacity(s))throw Error('Đội bay và đơn đặt đã đủ '+fleetCapacity(s)+' chiếc. Mở thêm hub hoặc nâng hangar để tăng giới hạn.');
+   if(!Object.hasOwn(TYPES,action.model))throw Error('Mẫu máy bay không tồn tại.');const t=c.types[action.model];{const lock=modelLock(s,t,c.types);if(lock)throw Error('Mẫu này mở khóa khi hãng đạt bậc '+lock.name+'.');}if(s.fleet.length+s.orders.length>=fleetCapacity(s))throw Error('Đội bay và đơn đặt đã đủ '+fleetCapacity(s)+' chiếc. Mở thêm hub hoặc nâng hangar để tăng giới hạn.');
    if(action.type==='buy'){if(s.cash<t.price)throw Error('Ngân quỹ chưa đủ.');s.cash-=t.price;s.orders.push({id:reserveAircraftId(s),model:action.model,deliverDay:s.day+deliveryDays(t),hub:s.airline.origin});message='Đã đặt '+t.name+'. Giao đầu ngày '+(s.day+deliveryDays(t))+'.';}
    else {
     const ages=[5,12,20],wears=[20,45,70],tier=action.tier??0;if(action.type==='buy-used'&&(!Number.isInteger(tier)||!ages[tier]))throw Error('Chọn mức tuổi hợp lệ.');

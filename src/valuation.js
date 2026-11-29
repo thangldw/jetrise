@@ -26,3 +26,13 @@ export function standing(s, types) {
   const floor = TIERS[index].multiple * base, target = next ? next.multiple * base : null;
   return {value, tier: TIERS[index], next, target, progress: next ? Math.max(0, Math.min(1, (value.total - floor) / (target - floor))) : 1};
 }
+
+// Progression: careers founded with gameplay.unlocks buy larger aircraft as the airline climbs standing tiers.
+export const UNLOCK_SEATS = [200, 260, 350, 450, Infinity];
+export const requiredTier = type => TIERS[UNLOCK_SEATS.findIndex(max => type.seats <= max)];
+/** The tier that still has to be reached before this model can be bought or leased, or null. */
+export function modelLock(s, type, types) {
+  if (!s.gameplay?.unlocks) return null;
+  const need = requiredTier(type), have = TIERS.indexOf(standing(s, types).tier);
+  return TIERS.indexOf(need) > have ? need : null;
+}

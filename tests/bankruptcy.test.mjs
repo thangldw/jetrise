@@ -10,3 +10,12 @@ test('an airline with no flights that cannot pay fixed costs is insolvent and ma
  assert.equal(restoreGame(JSON.stringify(s)).gameplay.restructured,true);
  s={...s,cash:0};assert(insolvent(s));assert(transition(s,{type:'restructure'}).error,'only once');
 });
+import {modelLock,requiredTier} from '../src/valuation.js';
+import {typesFor} from '../src/game.js';
+test('new careers unlock larger aircraft by tier; legacy careers are not gated',()=>{
+ const s=founding(),types=typesFor(s),big=Object.entries(types).find(([,t])=>t.seats>350);
+ assert.equal(s.gameplay.unlocks,true);assert(modelLock(s,big[1],types));
+ assert(transition(s,{type:'lease',model:big[0]}).error);
+ const legacy={...s,gameplay:{...s.gameplay,unlocks:undefined}};assert.equal(modelLock(legacy,big[1],types),null);
+ assert.equal(requiredTier({seats:180}).id,'startup');
+});
