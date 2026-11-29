@@ -296,3 +296,8 @@ h1,h2,h3{letter-spacing:-.018em}
 .title-play{font-size:18px!important;box-shadow:0 5px 0 #14213D}
 .title-lang{margin-top:18px;display:flex;justify-content:center}
 @media(prefers-reduced-motion:reduce){.title-jet{animation:none;left:62%;top:22%}}
+/* Flap legibility: only digits sit on tiles; symbols and words are plain amber text */
+.flap{align-items:center;gap:1px}.flap i{font-size:20px;min-width:16px;height:28px}
+.flap .flap-sep{font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#F5B700;padding:0 1px}
+.flap .flap-gap{width:6px}
+.flap i:after{background:#0005}
