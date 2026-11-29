@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0
+
+- Today's fog and storms show as drifting cloud icons (fog lines, storm cloud with lightning) above the affected airports, over a dashed impact ring; static under reduced motion.
+
 ## 0.24.0
 
 - Hub marker on the map carries a control-tower icon and a parked-aircraft chip (aircraft based at the hub minus those airborne).

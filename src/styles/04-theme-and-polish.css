@@ -269,3 +269,7 @@ h1,h2,h3{letter-spacing:-.018em}
 .chart-network .map-hub-marker .hub-parked svg{display:block!important;width:16px!important;height:16px!important}
 .chart-network .network-map-marker.map-hub-marker{width:auto!important;max-width:none!important;overflow:visible!important;white-space:nowrap}
 .chart-network .map-hub-marker .hub-parked{display:inline-flex!important;color:#14213D!important;margin-top:0!important}
+.chart-network .weather-icon use{animation:weather-drift 3.2s ease-in-out infinite;transform-box:fill-box}
+.chart-network .weather-icon .replay-weather{fill:#14213D10;stroke:#14213D55;stroke-dasharray:3 3}
+@keyframes weather-drift{50%{transform:translate(2%,-3%)}}
+@media(prefers-reduced-motion:reduce){.chart-network .weather-icon use{animation:none}}
