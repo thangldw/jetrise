@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0
+
+- Split-flap HUD digits flip when cash or day change; a +/− cash chip rises under the board after each day, with a cash chime when sound is on.
+- The day result headline counts up to the profit.
+
 ## 0.15.0
 
 - HUD: cash and day render as a split-flap departure board.
