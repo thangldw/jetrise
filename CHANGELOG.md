@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.0
+
+- Network map: light blue sea, lifted white land, one stable colour per route (selected route thicker with a glow), white pill markers with route-coloured rings, floating white controls.
+- Title screen, promotion card, achievement toast and decision card follow the new look.
+
 ## 0.28.0
 
 - New visual system: cool light surfaces, near-black text, blue for primary actions, orange only for Run day; white cards with soft shadows; segmented tabs. Dark tokens updated to match.
