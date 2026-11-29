@@ -39,3 +39,11 @@ test('researched ten-day forecast reconciles with daily flight profit and contra
 test('empty flights do not unlock the first passenger flight chapter',()=>{const s=fixture();s.gameplay.stats.flights=2;s.gameplay.stats.pax=0;assert.equal(campaignStatus(s)[0].ready,false);});
 
 test('projection returns expired short leases and removes their weekly slots just as actual settlement does',()=>{let s=fixture();const id=slot(s);s=act(s,{type:'recover-flight',slot:id,day:1,mode:'lease'});const pid=s.fleet.at(-1).id;s=act(s,{type:'add',plane:pid,route:0,start:30});const projection=projectedWeekReports(context(s),s.tycoon,false,10);assert(!projection.slice(3).some(x=>x.report.rows.some(r=>r.plane===pid)||x.report.cancellations.some(r=>r.plane===pid)));});
+test('a wet lease takes over every round the grounded aircraft cannot fly during the lease',()=>{
+ let s=fixture();const first=slot(s),later=slot(s,s.fleet[0].id,16),next=slot(s,s.fleet[0].id,30);s.fleet[0].fault='Hydraulics';
+ assert.equal(forecast(s).cancellations.length,2,'grounded aircraft cancels both of today''s rounds');
+ s=act(s,{type:'recover-flight',slot:first,day:1,mode:'lease'});const pid=s.fleet.at(-1).id;
+ assert.deepEqual(s.tycoon.exceptions.map(e=>[e.slot,e.day,e.plane]).sort(),[[first,1,pid],[later,1,pid],[next,2,pid]].sort());
+ assert.equal(forecast(s).cancellations.length,0);
+ restoreGame(JSON.stringify(s));
+});

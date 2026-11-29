@@ -47,7 +47,17 @@ export function recoverFlight(s,ctx,a){
   if(s.fleet.length+s.orders.length>=fleetCapacity(s))throw Error('Đội bay và đơn đặt đã đủ '+fleetCapacity(s)+' chiếc. Mở thêm hub hoặc nâng hangar để tăng giới hạn.');
   const q=recoveryLeaseQuote(ctx,original);if(s.cash<q.upfront)throw Error('Không đủ tiền cọc và phí lease ngày đầu.');
   const id=reserveAircraftId(s),p=normalizePlane({id,type:original.type,hub:original.hub,wear:0,ageDays:365,lease:{deposit:q.deposit,rate:q.rate,remaining:3,paidDay:s.day,term:3}},s.day);
-  s.cash-=q.upfront;s.hq.prepaidRent+=q.rate;s.fleet.push(p);s.tycoon.cabins[id]=[...s.tycoon.cabins[original.id]];e.plane=id;message='Đã thuê '+id+' trong 3 ngày và cứu lượt ngày '+a.day+'. Phí '+q.rate+' USD/ngày, hoàn cọc khi trả máy bay.';
+  s.cash-=q.upfront;s.hq.prepaidRent+=q.rate;s.fleet.push(p);s.tycoon.cabins[id]=[...s.tycoon.cabins[original.id]];e.plane=id;
+  // The wet-leased aircraft also takes over the grounded aircraft's other rounds during the lease, not only the one clicked.
+  const extra=[];
+  for(let day=a.day;day<=s.day+2;day++)for(const x of s.tycoon.schedules){
+   if(x.plane!==base.plane||Math.floor(x.start/24)!==(day-1)%7||(x.id===base.id&&day===a.day)||(day===a.day&&x.start<base.start))continue;
+   if(s.tycoon.exceptions.some(o=>o.slot===x.id&&o.day===day))continue;
+   if(!flightUnavailable(structuredClone(original),day,x.start%24,Engine.duration(ctx,x.plane,x.route),s.day))continue;
+   const cover={slot:x.id,day,fee:0,plane:id};s.tycoon.exceptions.push(cover);
+   try{validateRecoveries({...ctx,fleet:s.fleet},{...s.tycoon,exceptions:[...s.tycoon.exceptions,e]});extra.push(cover);}catch{s.tycoon.exceptions.pop();}
+  }
+  message='Đã thuê '+id+' trong 3 ngày và cứu lượt ngày '+a.day+(extra.length?' cùng '+extra.length+' lượt khác của '+original.id:'')+'. Phí '+q.rate+' USD/ngày, hoàn cọc khi trả máy bay.';
  }else throw Error('Chọn phương án xử lý.');
  s.tycoon.exceptions.push(e);validateRecoveries({...ctx,fleet:s.fleet},s.tycoon);return message;
 }
