@@ -1,5 +1,5 @@
 import {ACHIEVEMENTS} from './achievements.js';
-import {validateChoices} from './dilemmas.js';
+import {validateChoices,choiceBoost} from './dilemmas.js';
 import {validateWeeklyGoal} from './weekly-review.js';
 // Synthetic, deterministic gameplay. No wall-clock rewards or external economy.
 export const RESEARCH_FEE = 5000;
@@ -100,7 +100,7 @@ export function weatherFactor(ctx,from,to,day){
  if(!ctx.gameplay)return 1;
  return WEATHER_EFFECT[weatherKind(from,day)]*WEATHER_EFFECT[weatherKind(to,day)];
 }
-export function demandEventFactor(ctx,day){return economyPhase(ctx,day).demand*eventFactor(ctx,day,'tourism',{forecast:!!ctx.projecting})*eventFactor(ctx,day,'low',{forecast:!!ctx.projecting})*eventFactor(ctx,day,'storm',{forecast:!!ctx.projecting});}
+export function demandEventFactor(ctx,day){return choiceBoost(ctx.gameplay,day)*economyPhase(ctx,day).demand*eventFactor(ctx,day,'tourism',{forecast:!!ctx.projecting})*eventFactor(ctx,day,'low',{forecast:!!ctx.projecting})*eventFactor(ctx,day,'storm',{forecast:!!ctx.projecting});}
 export function campaignStatus(s){const g=s.gameplay;if(!g)return [];return CAMPAIGN.map((c,i)=>{let value=c.metric==='flights'?(g.stats.pax>0?1:0):c.metric==='profitableRoutes'?g.stats.profitableRoutes.length:c.metric==='hubs'?g.stats.hubs.filter(h=>s.hq.hubs[h]).length:g.stats[c.metric];const eligible=value>=c.target&&(c.id!=='resilience'||g.stats.profit>0);return {...c,value,claimed:g.claimed.includes(c.id),locked:i>g.claimed.length,ready:i===g.claimed.length&&eligible};});}
 export function settleGameplay(s,report,ctx){const g=s.gameplay;g.contracts=report.contractState;g.stats.days++;if(report.flights)g.stats.operatingDays++;g.stats.flights+=report.flights;g.stats.pax+=report.pax;g.stats.profit+=report.profit;g.stats.contracts+=report.contractResults.filter(c=>c.status==='won').length;const profits={};for(const r of report.rows){profits[r.route]=(profits[r.route]||0)+r.profit;if(r.pax&&!g.stats.hubs.includes(ctx.routes[r.route].from))g.stats.hubs.push(ctx.routes[r.route].from);if(r.recovery&&!report.legAccounting)g.stats.recovered++;}for(const [route,profit] of Object.entries(profits))if(profit>0&&!g.stats.profitableRoutes.includes(Number(route)))g.stats.profitableRoutes.push(Number(route));
  report.aircraft=Object.fromEntries(s.fleet.map(p=>{const rows=report.rows.filter(r=>r.plane===p.id);return [p.id,{revenue:rows.reduce((n,r)=>n+r.revenue,0),profit:rows.reduce((n,r)=>n+r.profit,0),pax:rows.reduce((n,r)=>n+r.pax,0)}];}));

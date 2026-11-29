@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.35.0
+
+- Three new daily decisions change network demand for a few days: an ad campaign (+8% for 5 days), a rival fare cut (match for +5%, or hold fares and lose 5%, for 4 days) and a festival (+10% for 3 days). The running effect is stored as gameplay.boost (optional, validated) and applied in the demand model.
+
 ## 0.34.0
 
 - Schedule page opens with two cards: Auto-schedule (shows aircraft with no flights; one tap computes the proposal and scrolls to it) and profit over the last 7 closed days with a bar per day.

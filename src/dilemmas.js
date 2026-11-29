@@ -14,7 +14,15 @@ export const DILEMMAS = [
     options: [{key: 'accept', label: 'Nhận charter', cash: 9, wearOne: 8}, {key: 'decline', label: 'Từ chối'}]},
   {id: 'staff-bonus', title: 'Công đoàn đề nghị thưởng nóng', text: 'Thưởng cho tổ bay giúp họ cẩn thận hơn: máy bay ít hao mòn hơn.',
     options: [{key: 'accept', label: 'Chi thưởng', cash: -3, wearAll: -3}, {key: 'decline', label: 'Để sau'}]},
+  {id: 'ad-campaign', title: 'Hãng quảng cáo chào chiến dịch 5 ngày', text: 'Quảng cáo phủ khắp các thành phố trong mạng bay, kéo thêm khách.',
+    options: [{key: 'accept', label: 'Chạy quảng cáo', cash: -5, boost: {days: 5, factor: 1.08}}, {key: 'decline', label: 'Bỏ qua'}]},
+  {id: 'price-war', title: 'Đối thủ bất ngờ giảm giá vé', text: 'Giảm theo thì tốn tiền nhưng giữ khách; đứng yên thì mất một phần khách vài ngày.',
+    options: [{key: 'accept', label: 'Khuyến mãi theo', cash: -3, boost: {days: 4, factor: 1.05}}, {key: 'decline', label: 'Giữ giá', boost: {days: 4, factor: .95}}]},
+  {id: 'festival', title: 'Lễ hội lớn sắp diễn ra', text: 'Thêm nhân viên mặt đất và quầy vé để đón lượng khách tăng trong 3 ngày.',
+    options: [{key: 'accept', label: 'Tăng cường phục vụ', cash: -2, boost: {days: 3, factor: 1.1}}, {key: 'decline', label: 'Giữ nguyên'}]},
 ];
+/** Demand multiplier from the last dilemma choice, while it is still running. */
+export const choiceBoost = (gameplay, day) => { const b = gameplay?.boost; return b && day >= b.from && day <= b.until ? b.factor : 1; };
 
 /** Today's dilemma, or null when none is due or it was already answered. */
 export function dilemmaFor(s) {
@@ -31,12 +39,14 @@ export function applyDilemma(s, id, key) {
   if (!o) throw Error('Quyết định này không còn hiệu lực.');
   s.cash += o.amount;
   if (o.wearAll) for (const p of s.fleet) p.wear = Math.max(0, Math.min(100, p.wear + o.wearAll));
+  if (o.boost) s.gameplay.boost = {from: s.day, until: s.day + o.boost.days - 1, factor: o.boost.factor};
   if (o.wearOne) { const p = [...s.fleet].sort((a, b) => a.wear - b.wear)[0]; p.wear = Math.min(100, p.wear + o.wearOne); }
   s.gameplay.choices = [{day: s.day, id, option: key}, ...(s.gameplay.choices || [])].slice(0, 40);
   return d.title + ': ' + o.label;
 }
 
 export function validateChoices(g, day) {
+  if (g.boost !== undefined && (!g.boost || !Number.isInteger(g.boost.from) || !Number.isInteger(g.boost.until) || g.boost.from < 1 || g.boost.from > day || g.boost.until < g.boost.from || g.boost.until > g.boost.from + 13 || !(g.boost.factor >= .8 && g.boost.factor <= 1.2))) throw Error('Invalid gameplay progress');
   if (g.choices === undefined) return;
   if (!Array.isArray(g.choices) || g.choices.length > 40 || g.choices.some(c => !c || !Number.isInteger(c.day) || c.day < 1 || c.day > day || !DILEMMAS.some(d => d.id === c.id && d.options.some(o => o.key === c.option)))) throw Error('Invalid gameplay progress');
 }
