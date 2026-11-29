@@ -1,0 +1,80 @@
+/* ===== Modern theme (v3). Loaded last: tokens, shell (HUD + dock), surfaces. ===== */
+:root{--font:"Be Vietnam Pro","Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP","Noto Sans CJK JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --ink:#0F172A;--midnight:#0F172A;--paper:#FFFFFF;--soft:#F3F6FB;--muted:#64748B;--line:#E2E8F0;--blue:#1677FF;--green:#0E9F6E;--sky:#E8F1FF;--track:#E2E8F0;
+ --cta:#1677FF;--cta-hover:#0F5FD6;--cta-ink:#FFFFFF;--go1:#FF8A3D;--go2:#FF5A36;--radius:16px;
+ --shadow:0 6px 20px rgba(30,58,107,.08),0 1px 2px rgba(30,58,107,.06);--shadow-lg:0 14px 40px rgba(30,58,107,.16),0 2px 4px rgba(30,58,107,.08);
+ font-family:var(--font);font-feature-settings:"tnum";color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#E8EEF9;--midnight:#0B1220;--paper:#131C2E;--soft:#0B1220;--muted:#94A3B8;--line:#25324A;--sky:#16233B;--track:#25324A;--shadow:0 6px 20px rgba(0,0,0,.35);--shadow-lg:0 14px 40px rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--ink:#E8EEF9;--midnight:#0B1220;--paper:#131C2E;--soft:#0B1220;--muted:#94A3B8;--line:#25324A;--sky:#16233B;--track:#25324A;--shadow:0 6px 20px rgba(0,0,0,.35);--shadow-lg:0 14px 40px rgba(0,0,0,.5)}
+html,body{background:var(--soft)}
+body,button,input,select,textarea{font-family:var(--font)}
+
+/* Shell: floating HUD */
+.game-shell{background:var(--soft);min-height:100vh}
+.game-shell .topbar{position:sticky;top:0;z-index:45;display:flex;align-items:stretch;gap:10px;padding:14px 20px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.game-shell .topbar:before{content:"";position:absolute;inset:0;background:linear-gradient(var(--soft) 55%,transparent);pointer-events:none;z-index:-1}
+.game-shell .topbar .brand,.game-shell .hud-stat,.game-shell .top-icon,.game-shell .topbar .language-select{background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;color:var(--ink)}
+.game-shell .topbar .brand{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;font-weight:700;font-size:16px;text-decoration:none}
+.game-shell .topbar .brand svg{width:36px;height:36px;padding:7px;border-radius:11px;background:linear-gradient(135deg,var(--go1),var(--go2));color:#fff;fill:#fff}
+.game-shell .top-right{display:flex;align-items:stretch;gap:10px;margin-left:auto}
+.game-shell .hud-stat{position:relative;display:flex;flex-direction:column;justify-content:center;padding:6px 16px;min-width:0}
+.game-shell .hud-stat small{font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}
+.game-shell .hud-stat b{font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.25;white-space:nowrap}
+.game-shell .top-icon{width:48px;min-height:48px;display:grid;place-items:center;color:var(--ink)}
+.game-shell .top-icon:hover{border-color:var(--blue);color:var(--blue)}
+.game-shell .topbar .button.run-day{border:0;border-radius:16px;padding:0 22px;min-height:48px;background:linear-gradient(135deg,var(--go1),var(--go2));color:#fff;font-weight:800;font-size:15px;box-shadow:0 10px 24px rgba(255,90,54,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.game-shell .topbar .button.run-day:hover{filter:brightness(1.05);background:linear-gradient(135deg,var(--go1),var(--go2))}
+.game-shell .top-save{position:absolute;right:22px;top:100%;margin:-6px 0 0;font-size:11px;color:var(--muted);background:none}
+.cash-pop{left:10px;font:800 15px var(--font);border-radius:999px;padding:3px 10px;background:var(--green)}
+
+/* Shell: dock */
+@media(min-width:900px){
+.game-shell .workspace-nav{position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-wrap:nowrap;width:max-content;max-width:calc(100vw - 24px);gap:4px;padding:7px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);backdrop-filter:blur(14px)}
+.game-shell .workspace-nav button{position:relative;display:flex;flex-direction:row;align-items:center;gap:8px;width:auto;min-height:46px;padding:0 16px;border:0;border-radius:15px;background:none;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
+.game-shell .workspace-nav button svg{width:20px;height:20px}
+.game-shell .workspace-nav button:hover{background:var(--soft);color:var(--ink)}
+.game-shell .workspace-nav button[aria-current=page]{background:var(--ink);color:var(--paper)}
+.game-shell .workspace-nav button[aria-current=page] svg{color:inherit}
+.game-shell .workspace-main{padding-bottom:120px}
+}
+.coach-mark{background:var(--ink);color:var(--paper);border:0;border-radius:12px;font:600 13px/1.2 var(--font);box-shadow:var(--shadow-lg)}
+.coach-mark:after{border-top-color:var(--ink)}
+@media(max-width:899px){.coach-mark:after{border-top-color:transparent;border-bottom-color:var(--ink)}}
+
+/* Surfaces and type */
+.game-shell .workspace-main{background:transparent;max-width:1480px;margin:0 auto;padding-left:24px;padding-right:24px}
+.game-shell .workspace-main h1,.game-shell .workspace-main h2,.game-shell .workspace-main h3,.game-shell .workspace-main h4{font-family:var(--font);font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+.game-shell .workspace-page-heading h1{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.8px}
+.game-shell .workspace-main .workspace-panel,.game-shell .workspace-main .management-card,.game-shell .workspace-main .guide-tile,.game-shell .workspace-main .guide-quest li,.game-shell .workspace-main .hq-actions button,.game-shell .workspace-main .achievement-grid li,.game-shell .workspace-main .fleet-workspace-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.game-shell .management-tabs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;background:color-mix(in srgb,var(--ink) 7%,var(--soft));border:0;border-radius:14px}
+.game-shell .management-tabs button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;background:none;color:var(--muted);font-weight:600;font-size:13px;min-height:36px;padding:0 14px;box-shadow:none}
+.game-shell .management-tabs button[aria-pressed=true],.game-shell .management-tabs button[aria-current=page],.game-shell .management-tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.14)}
+.game-shell .button{border-radius:12px;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.game-shell .button.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(22,119,255,.28)}
+.game-shell .button.primary:hover{background:var(--cta-hover)}
+.game-shell .button:disabled{opacity:.5;box-shadow:none}
+
+/* Metric tiles */
+.game-shell .workspace-metrics{gap:12px;background:none;border:0}
+.game-shell .workspace-metrics>div{position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
+.game-shell .workspace-metrics>div span{color:var(--muted);font-size:12px;font-weight:600}
+.game-shell .workspace-metrics strong{font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
+.game-shell .workspace-metrics .metric-icon{color:var(--blue)}
+
+/* Fleet cards */
+.game-shell .fleet-workspace-card .aircraft-emblem-livery{background:var(--soft)!important;border:0!important;border-radius:12px!important}
+.fleet-week li{background:var(--soft);color:var(--muted)}.fleet-week li.on{background:var(--blue);color:#fff}
+
+.game-shell .topbar .language-select{display:flex;align-items:center;gap:6px;padding:0 10px}
+.game-shell .topbar .language-select select{background:none;border:0;box-shadow:none;color:var(--ink);font-weight:600}
+/* Setup checklist as a light quest card */
+.game-shell .setup-checklist{--nav-ink:var(--muted);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px}
+.game-shell .setup-checklist progress,.game-shell .setup-checklist progress::-webkit-progress-bar{background:var(--track)}
+.game-shell .setup-checklist progress::-webkit-progress-value{background:var(--blue)}.game-shell .setup-checklist progress::-moz-progress-bar{background:var(--blue)}
+.game-shell .setup-checklist li{border-radius:12px;padding:6px 10px}
+.game-shell .setup-checklist li.current,.game-shell .setup-checklist li[aria-current]{background:var(--sky)}
+.game-shell .workspace-main .gameplay-hero{background:linear-gradient(135deg,#1677FF,#7C5CFF);border:0;border-radius:20px;color:#fff}
+.game-shell .workspace-main .gameplay-hero h2,.game-shell .workspace-main .gameplay-hero h3,.game-shell .workspace-main .gameplay-hero small,.game-shell .workspace-main .gameplay-hero p,.game-shell .workspace-main .gameplay-hero strong,.game-shell .workspace-main .gameplay-hero span{color:#fff}
+.achievement-grid li:not(.got) .achievement-medal{background:var(--soft);color:var(--muted)}
+.guide-tile svg,.hq-actions svg{color:var(--blue)}.hq-count{background:var(--ink);color:var(--paper)}
+.guide-quest li.current{border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(22,119,255,.15)!important}.guide-quest li.current .guide-badge{background:var(--blue)}
