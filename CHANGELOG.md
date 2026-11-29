@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.39.0
+
+- After a day closes, each destination marker on the network map pops a chip with that route's profit for the day (green gain, red loss, compact figures). The chips stay until the next day closes; they are session-only, built from the day's settlement rows.
+
 ## 0.38.0
 
 - Five chapters, one per standing tier (Takeoff, Reaching the region, National carrier, Across the continent, Worldwide), each with a short story line and objectives drawn from the achievement rules plus the next tier. The HQ overview opens with the current chapter card; for careers with tier unlocks it names the aircraft the next chapter unlocks.
