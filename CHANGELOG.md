@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0
+
+- Hub marker on the map carries a control-tower icon and a parked-aircraft chip (aircraft based at the hub minus those airborne).
+- Major destination airports get a larger, haloed dot.
+
 ## 0.23.0
 
 - New careers (gameplay.unlocks, set at founding) unlock larger aircraft as the airline climbs standing tiers: up to 200 cabin units at start-up, 260 regional, 350 national, 450 continental, all at global. Existing careers are not gated.
