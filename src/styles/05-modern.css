@@ -258,3 +258,22 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .map-profit.loss{background:#E11D48}
 @keyframes profit-pop{0%{opacity:0;transform:translate(-50%,14px) scale(.6)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.map-profit{animation:none}}
+
+/* Day replay in the light map palette */
+.day-replay .replay-map{background:linear-gradient(135deg,#CFE2FB,#E6F0FD);border:1px solid var(--line);border-radius:18px}
+.day-replay .replay-land{filter:drop-shadow(0 .35px .5px rgba(91,127,184,.45))}
+.day-replay .replay-land path{fill:#FCFDFF!important;stroke:#C9D6EA!important}
+.day-replay .replay-arc{stroke:#1677FF;stroke-opacity:.45;stroke-width:1.6;stroke-dasharray:none}
+.day-replay .replay-trail{stroke:#FF5A36;stroke-width:3}
+.day-replay .replay-airport circle{fill:#fff;stroke:#1677FF;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.day-replay .replay-airport.hub circle{fill:#0F172A;stroke:#0F172A}
+.day-replay .replay-airport text,.day-replay .replay-airport.hub text{fill:#0F172A;stroke:#fff}
+.day-replay .replay-aircraft path{fill:#fff;stroke:#0F172A;stroke-width:.6;vector-effect:non-scaling-stroke}
+.day-replay .replay-aircraft text{fill:#0F172A;stroke:#fff}
+.day-replay .replay-progress{background:rgba(15,23,42,.1)}.day-replay .replay-progress>i{background:linear-gradient(90deg,var(--go1),var(--go2))}
+.day-replay .replay-arc.rival{stroke:#7C5CFF;stroke-opacity:.35;stroke-dasharray:2 4}
+.day-replay .replay-aircraft.rival path{fill:#7C5CFF}.day-replay .replay-aircraft.rival-1 path{fill:#E056C1}
+.day-replay .replay-weather{fill:#64748B;fill-opacity:.12;stroke:#64748B;stroke-opacity:.5}
+.day-replay .replay-weather.storm{fill:#7C5CFF;fill-opacity:.14;stroke:#7C5CFF}
+.day-replay .replay-popup{fill:#0E9F6E;stroke:#fff}
+.day-replay .replay-clock strong{font:800 40px var(--font);letter-spacing:-1.5px}
