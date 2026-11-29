@@ -144,4 +144,11 @@ export const messages = {
   'Giữ nguyên': {en: 'Leave as is', ja: '現状維持'},
   'Tối đa mỗi tuyến / ngày': {en: 'Max per route / day', ja: '1路線あたり1日の上限'},
   '{0} chuyến': {en: '{0} flights', ja: '{0}便'},
+  'Tin đối thủ': {en: 'Rival watch', ja: 'ライバル動向'},
+  'Giá rẻ': {en: 'Low-cost', ja: '格安'},
+  'Tuyến': {en: 'Route', ja: '路線'},
+  'Giá so với chuẩn': {en: 'Fare vs. base', ja: '基準比運賃'},
+  'Lấp đầy tuần': {en: 'Load this week', ja: '今週の搭乗率'},
+  'Lãi tuần': {en: 'Profit this week', ja: '今週の利益'},
+  'Xem cạnh tranh': {en: 'Open competition', ja: '競争を見る'},
 };

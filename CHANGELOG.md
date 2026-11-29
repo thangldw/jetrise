@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.37.0
+
+- When AI competition is on, the HQ overview shows a Rival watch card: each rival with its style (Swift Air low-cost, Aurelia premium, as already set in the rules), current route, fare level, weekly load and profit, and its latest notice.
+
 ## 0.36.0
 
 - The auto-scheduler takes a per-route daily maximum of 1, 2 or 3 departures (default 1), chosen next to the rebuild/keep toggle. Departures on the same route stay at least 2 hours apart, so spare aircraft can be used when there are few routes.

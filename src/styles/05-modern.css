@@ -232,3 +232,13 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .route-tiles b.positive{color:var(--green)}.route-tiles b.negative{color:#E11D48}
 @media(max-width:700px){.schedule-quick{grid-template-columns:1fr}}
 .per-day-choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.per-day-choice>span{font-size:13px;font-weight:600;color:var(--muted)}
+
+/* Rival watch */
+.rival-news{margin:0 0 18px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.rival-news h3{margin:0 0 10px;font-size:16px}.rival-news ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}
+.rival-news li{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,2fr);gap:14px;align-items:center;padding:12px;border-radius:14px;background:var(--soft)}
+.rival-badge{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:#fff;font-weight:800;font-size:18px}
+.rival-news li b{display:block;font-size:15px}.rival-news li em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-left:6px}
+.rival-news li small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.rival-news dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}.rival-news dt{font-size:11px;color:var(--muted)}.rival-news dd{margin:0;font-weight:700;font-size:14px}.rival-news dd.negative{color:#E11D48}
+@media(max-width:800px){.rival-news li{grid-template-columns:auto 1fr}.rival-news dl{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}}
