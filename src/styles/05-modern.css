@@ -252,3 +252,9 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .chapter-meter{flex:1;max-width:140px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}.chapter-meter b{display:block;height:100%;background:var(--blue);border-radius:3px}
 .chapter-unlock{grid-column:1/-1;margin:6px 0 0;padding:8px 12px;border-radius:12px;background:var(--sky);font-size:13px;font-weight:600}
 @media(max-width:800px){.chapter-card{grid-template-columns:1fr}}
+
+/* Yesterday's profit per route, popping out of each destination marker */
+.map-profit{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;padding:3px 9px;border-radius:999px;color:#fff;background:var(--green);box-shadow:0 4px 10px rgba(15,23,42,.2);animation:profit-pop .7s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none}
+.map-profit.loss{background:#E11D48}
+@keyframes profit-pop{0%{opacity:0;transform:translate(-50%,14px) scale(.6)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.map-profit{animation:none}}
