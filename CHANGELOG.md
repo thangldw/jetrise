@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0
+
+- "Fuel my next build" button on the title screen (next to the language select) and in Settings; opens a dialog with the Ko-fi and ShopeePay QR codes, localised vi/en/ja.
+
 ## 0.40.3
 
 - Title screen map is centred on the player's home (career hub, or the main hub of the market detected from timezone/language) with a few thin route arcs instead of one thick arc.

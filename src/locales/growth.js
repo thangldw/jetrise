@@ -162,4 +162,13 @@ export const messages = {
   'Xuyên lục địa': {en: 'Across the continent', ja: '大陸横断'},
   'Thân rộng vào đội hình. Mỗi ngày là một phép thử về quy mô.': {en: 'Widebodies join the line-up. Every day now tests your scale.', ja: 'ワイドボディ機が加わります。毎日が規模の試練です。'},
   'Bản đồ thế giới phủ màu hãng bạn. Giữ vững ngôi đầu.': {en: 'The world map wears your colours. Stay on top.', ja: '世界地図があなたの色に染まります。首位を守りましょう。'},
+  'Tiếp sức cho dự án mới': {en: 'Fuel my next build', ja: '次の開発を応援する'},
+  'Bạn thấy game hay? Tiếp sức cho dự án mới.': {en: 'Enjoying the game? Fuel my next build.', ja: '楽しめましたか？次の開発を応援する。'},
+  'Góp phần trang trải chi phí AI và hosting để tôi tiếp tục phát triển JetRise.': {en: 'Help cover AI credits and hosting so I can keep building JetRise.', ja: 'JetRiseの開発を続けるため、AIの利用料やサーバー費用へのご支援をお願いします。'},
+  'Quốc tế': {en: 'Global', ja: '海外から'},
+  'Việt Nam': {en: 'Vietnam', ja: 'ベトナム国内'},
+  'Mã QR ủng hộ qua Ko-fi': {en: 'QR code to support on Ko-fi', ja: 'Ko-fiで支援するQRコード'},
+  'Mã QR ShopeePay để ủng hộ tự nguyện': {en: 'ShopeePay QR for voluntary support', ja: '任意の支援用ShopeePay QRコード'},
+  'Ủng hộ nhà phát triển': {en: 'Support the developer', ja: '開発者を応援'},
+  'Đóng': {en: 'Close', ja: '閉じる'},
 };
