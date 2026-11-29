@@ -290,3 +290,20 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .title-lang .language-select{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;color:#475569;box-shadow:none}
 .title-lang .language-select select{background:none;border:0;color:#0F172A;font-weight:600;font-family:var(--font)}
 .title-lang .language-select svg{color:#64748B}
+
+/* Support ("Fuel my next build"): same light pill as the language select; ink + blue only, no orange */
+.title-lang{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.support-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;color:#0F172A;font:600 14px var(--font);cursor:pointer}
+.support-pill svg{color:var(--blue)}.support-pill:hover{border-color:var(--blue);color:var(--blue)}
+.setting-row .support-pill{background:var(--soft);border-color:var(--line);color:var(--ink);flex-shrink:0}
+.support-dialog{width:min(520px,calc(100% - 32px));padding:0;border:0;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-lg);font-family:var(--font)}
+.support-dialog::backdrop{background:rgba(15,23,42,.55)}
+.support-shell{position:relative;padding:26px 24px 24px}
+.support-shell h2{margin:0 44px 6px 0;font:800 22px/1.25 var(--font);letter-spacing:-.4px}.support-shell>p{margin:0;color:var(--muted,#64748B);font-size:14px}
+.support-close{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer}.support-close:hover{background:var(--soft)}
+.support-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.support-options figure{margin:0;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}
+.support-options figcaption{margin-bottom:8px;color:#0F172A;font:700 13px var(--font)}
+.support-options img{display:block;width:100%;height:auto;border-radius:6px}
+@media(max-width:420px){.support-options{grid-template-columns:1fr}.support-options figure{max-width:240px;margin:auto}}
+.support-shell{text-align:left}

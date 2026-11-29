@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useRef} from 'react';
 import {Play,BookOpen} from '@phosphor-icons/react';
 import {useI18n,LanguageSelect} from './i18n.jsx';
+import {SupportButton} from './Support.jsx';
 import {useWorldLand} from './use-world-land.js';
 import {JET_DEFS} from './GeoNetwork.jsx';
 import {getAirport,airportList} from './network.js';
@@ -35,7 +36,7 @@ export function TitleScreen({game,onStart,onGuide}){
   <div className="title-card">
    <h1>Jet<span>Rise</span></h1><p>{tx("Xây hãng bay của bạn, từ 2 máy bay đến toàn cầu.")}</p>
    <div className="title-actions"><button ref={start} className="button primary title-play" onClick={onStart}><Play size={22} weight="fill"/>{fresh?tx("Lập hãng mới"):tx("Tiếp tục {0}",{0:game.airline?.name||''})}</button>{!fresh&&<button className="button" onClick={onGuide}><BookOpen size={20}/>{tx("Cách chơi")}</button>}</div>
-   <div className="title-lang"><LanguageSelect/></div>
+   <div className="title-lang"><LanguageSelect/><SupportButton/></div>
   </div>
  </div>;
 }
