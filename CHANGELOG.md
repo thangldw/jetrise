@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.1
+
+- The day replay uses the same light sea, lifted white land and ink labels as the network map, with blue routes, an orange flown trail and an orange progress bar, replacing the old night palette.
+
 ## 0.40.0
 
 - The low drone is replaced by synthesised background music while sound is on: a slow four-chord pad with a bass note and a sparse high arpeggio, scheduled ahead of the audio clock. No audio files are added; it pauses during the day replay and follows the volume setting.
