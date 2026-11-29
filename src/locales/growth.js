@@ -121,4 +121,5 @@ export const messages = {
   'Giá phổ thông': {en: 'Economy fare', ja: 'エコノミー運賃'},
   'Mục tiêu tiếp theo': {en: 'Next goal', ja: '次の目標'},
   'Xếp hạng hãng': {en: 'Airline standing', ja: '会社ランク'},
+  'Gợi ý tuyến khác': {en: 'Suggest other routes', ja: '別の路線を提案'},
 };
