@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+
+- Fleet cards restyled as flight-progress strips (ink border, livery tab, dashed divider) with a 7-day row showing departures per weekday.
+
 ## 0.16.0
 
 - Split-flap HUD digits flip when cash or day change; a +/− cash chip rises under the board after each day, with a cash chime when sound is on.
