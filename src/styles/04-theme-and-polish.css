@@ -150,11 +150,7 @@ h1,h2,h3{letter-spacing:-.018em}
 
 /* Game look: drop descriptive subtitles and helper lines; information stays in titles, numbers and icons */
 .guided-hint,.panel-heading>span,.workspace-page-heading p,.panel-heading p,.workspace-metrics small,.decision-list small,.network-context p,.fleet-overview-heading p,.workspace-empty p,.setup-checklist small{display:none}
-.workspace-page-heading h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.5px}
-.workspace-metrics>div{background:linear-gradient(160deg,var(--midnight),#1d3a6e);color:#fff;border:0;border-radius:18px}
-.workspace-metrics>div span{color:#c9d6f0}.workspace-metrics strong{font-size:34px;color:#fff}.workspace-metrics .metric-icon{color:var(--sand)}
-.workspace-panel,.management-card{border-radius:18px}
-.management-tabs button{border-radius:999px}
+
 .aircraft-utilization>small,.aircraft-profitability p:not(.aircraft-profit-value):not(.negative),.aircraft-profitability>small{display:none}
 
 /* Chart map: daytime aeronautical-chart look for the network map */
@@ -184,46 +180,10 @@ h1,h2,h3{letter-spacing:-.018em}
 .chart-network .geo-caption{display:none}
 .aircraft-emblem.aircraft-emblem-livery{width:168px!important;height:64px!important}
 
-/* HUD: split-flap departure-board readouts */
-.resource.flap-board{background:#1B1E23;border:0;border-radius:10px;padding:6px 10px;gap:12px;box-shadow:0 4px 0 #0006}
-.resource.flap-board .resource-divider{background:#ffffff26}
-.flap{display:inline-flex;gap:2px}.flap i{font:700 18px/1 "Barlow Condensed","Arial Narrow",sans-serif;font-style:normal;color:#F5B700;background:linear-gradient(#2a2e35 50%,#23272d 50%);min-width:15px;height:26px;padding:0 1px;display:inline-grid;place-items:center;border-radius:3px;position:relative}
-.flap i:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000a}.flap i.gap{background:none;min-width:5px}
-
-/* Dock: main sections as a bottom tile bar */
-@media(min-width:900px){
-.game-shell .workspace-nav{position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;padding:10px;background:#0c1a33ee;border:1px solid #ffffff22;border-radius:20px;box-shadow:0 14px 40px #0918364d;backdrop-filter:blur(8px)}
-.game-shell .workspace-nav button{position:relative;flex-direction:column;gap:6px;width:104px;min-height:74px;padding:10px 6px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a;color:#dbe4f3;font-size:12px;font-weight:600}
-.game-shell .workspace-nav button:hover{background:#ffffff1f}
-.game-shell .workspace-nav button[aria-current=page]{background:#FBF7EC;color:#14213D;border-color:#FBF7EC}
-.game-shell .workspace-nav button[aria-current=page] svg{color:var(--coral)}
-.workspace-main{padding-bottom:130px}
-}
-.coach-mark{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#FBF7EC;color:#14213D;border:2px solid #14213D;border-radius:10px;padding:8px 12px;font:600 13px/1.2 inherit;font-style:normal;pointer-events:none;animation:coach-bob 1.6s ease-in-out infinite}
-.coach-mark:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#14213D}
-@keyframes coach-bob{50%{transform:translate(-50%,-4px)}}
-@media(max-width:899px){.coach-mark{bottom:auto;top:calc(100% + 10px)}.coach-mark:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#14213D}}
-@media(prefers-reduced-motion:reduce){.coach-mark{animation:none}}
-.resource.flap-board{position:relative}
-.flap i:not(.gap){animation:flap-in .42s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes flap-in{0%{transform:rotateX(90deg);filter:brightness(1.8)}100%{transform:none}}
-.cash-pop{position:absolute;left:12px;top:100%;margin-top:6px;font:800 20px "Barlow Condensed","Arial Narrow",sans-serif;padding:2px 10px;border-radius:8px;background:#0E7A3E;color:#fff;pointer-events:none;animation:cash-rise 2.4s ease-out forwards;white-space:nowrap}
-.cash-pop.loss{background:#B42318}
-@keyframes cash-rise{0%{opacity:0;transform:translateY(-6px) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.08)}70%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(22px)}}
-@media(prefers-reduced-motion:reduce){.flap i:not(.gap),.cash-pop{animation:none}.cash-pop{opacity:0}}
-
-/* Fleet cards as flight-progress strips */
-.fleet-workspace-card{border:2px solid #14213D!important;border-left:10px solid var(--coral)!important;border-radius:10px!important;background:#FBF7EC!important;box-shadow:0 4px 0 #14213D1f!important}
-.fleet-workspace-card .aircraft-emblem-livery{background:transparent!important;border:0!important;border-right:2px dashed #14213D55!important;border-radius:0!important}
-.fleet-workspace-card h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.5px}
-.fleet-week{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0;padding:0}
-.fleet-week li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:6px;background:#E9E2CC;color:#6b6450}
-.fleet-week li.on{background:#14213D;color:#FBF7EC}.fleet-week small{font-size:10px;font-weight:600}.fleet-week b{font-size:14px;min-height:16px}
-
 /* Achievements */
-.achievement-toast{position:fixed;z-index:80;top:86px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;background:#14213D;color:#FBF7EC;border:2px solid #F5B700;border-radius:16px;box-shadow:0 16px 40px #0918364d;animation:achv-in .5s cubic-bezier(.3,1.5,.5,1)}
-.achievement-toast small{color:#F5B700;font-weight:700;font-size:12px}.achievement-toast b{display:block;font:700 22px "Barlow Condensed","Arial Narrow",sans-serif}.achievement-toast p{margin:0;font-size:12px;opacity:.8}
-.achievement-medal{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#F5B700 55%,#b97f00);color:#14213D;flex-shrink:0;box-shadow:inset 0 -3px 0 #0003}
+.achievement-toast{position:fixed;z-index:80;top:86px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;background:var(--ink);color:var(--paper);border:2px solid #F5B700;border-radius:16px;box-shadow:0 16px 40px #0918364d;animation:achv-in .5s cubic-bezier(.3,1.5,.5,1)}
+.achievement-toast small{color:#F5B700;font-weight:700;font-size:12px}.achievement-toast b{display:block;font:700 22px var(--font)}.achievement-toast p{margin:0;font-size:12px;opacity:.8}
+.achievement-medal{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#F5B700 55%,#b97f00);color:var(--ink);flex-shrink:0;box-shadow:inset 0 -3px 0 #0003}
 @keyframes achv-in{from{opacity:0;transform:translate(-50%,-20px) scale(.9)}}
 .achievement-count{font-size:13px;color:var(--muted);font-weight:600}
 .achievement-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -234,70 +194,70 @@ h1,h2,h3{letter-spacing:-.018em}
 
 /* Tier-up celebration */
 .tier-up{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#0c1a33cc;backdrop-filter:blur(4px);overflow:hidden}
-.tier-card{position:relative;z-index:1;width:min(440px,calc(100vw - 32px));text-align:center;background:#FBF7EC;color:#14213D;border:3px solid #14213D;border-radius:22px;padding:34px 28px 26px;box-shadow:0 10px 0 #14213D;animation:achv-pop .6s cubic-bezier(.3,1.6,.5,1)}
-.tier-card small{display:block;margin-top:14px;font-weight:700;color:#A3216F}.tier-card h2{margin:4px 0 10px;font:700 40px "Barlow Condensed","Arial Narrow",sans-serif}.tier-card p{margin:0 0 20px;color:#4b5a74}
-.tier-medal{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#F5B700 55%,#b97f00);color:#14213D;box-shadow:inset 0 -5px 0 #0003}
+.tier-card{position:relative;z-index:1;width:min(440px,calc(100vw - 32px));text-align:center;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:34px 28px 26px;box-shadow:var(--shadow-lg);animation:achv-pop .6s cubic-bezier(.3,1.6,.5,1)}
+.tier-card small{display:block;margin-top:14px;font-weight:700;color:var(--blue)}.tier-card h2{margin:4px 0 10px;font:700 40px var(--font)}.tier-card p{margin:0 0 20px;color:var(--muted)}
+.tier-medal{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe28a,#F5B700 55%,#b97f00);color:var(--ink);box-shadow:inset 0 -5px 0 #0003}
 .tier-confetti i{position:absolute;top:-20px;left:var(--x);width:10px;height:16px;background:var(--c);border-radius:2px;animation:confetti 2.8s var(--d) linear infinite}
 @keyframes confetti{to{transform:translateY(110vh) rotate(540deg)}}@keyframes achv-pop{from{opacity:0;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.tier-confetti{display:none}.tier-card{animation:none}}
 
 /* Daily dilemma */
-.dilemma-card{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:0 0 18px;padding:18px 20px;background:#FBF7EC;border:2px solid #14213D;border-left:10px solid #F5B700;border-radius:14px;box-shadow:0 5px 0 #14213D22}
-.dilemma-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#F5B700;color:#14213D}
-.dilemma-body small{font-weight:700;color:#A3216F;font-size:12px}.dilemma-body h2{margin:2px 0 4px;font:700 24px "Barlow Condensed","Arial Narrow",sans-serif}.dilemma-body p{margin:0;color:#4b5a74;font-size:14px}
-.dilemma-options{display:flex;gap:10px}.dilemma-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:170px;padding:12px 14px;border:2px solid #14213D;border-radius:12px;background:#fff;color:#14213D;cursor:pointer;text-align:left}
-.dilemma-option.accept{background:#14213D;color:#FBF7EC}.dilemma-option small{font-size:12px;opacity:.8}.dilemma-option:hover{transform:translateY(-1px)}
+.dilemma-card{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:0 0 18px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-left:10px solid #F5B700;border-radius:14px;box-shadow:var(--shadow-lg)}
+.dilemma-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#F5B700;color:var(--ink)}
+.dilemma-body small{font-weight:700;color:var(--blue);font-size:12px}.dilemma-body h2{margin:2px 0 4px;font:700 24px var(--font)}.dilemma-body p{margin:0;color:var(--muted);font-size:14px}
+.dilemma-options{display:flex;gap:10px}.dilemma-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:170px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.dilemma-option.accept{background:var(--ink);color:var(--paper)}.dilemma-option small{font-size:12px;opacity:.8}.dilemma-option:hover{transform:translateY(-1px)}
 @media(max-width:860px){.dilemma-card{grid-template-columns:auto 1fr}.dilemma-options{grid-column:1/-1;flex-wrap:wrap}.dilemma-option{flex:1}}
 
 /* Rival airways on the map */
 .chart-network .geo-plane .rival-airways path{fill:none;stroke-width:3;stroke-dasharray:1 5;stroke-linecap:round;opacity:1}
-.rival-legend{position:absolute;z-index:4;right:24px;top:110px;list-style:none;margin:0;padding:8px 12px;display:flex;flex-direction:column;gap:6px;background:#FBF7ECe6;border:2px solid #14213D;border-radius:10px;font-size:12px;font-weight:600;color:#14213D}
-.rival-legend li{display:flex;align-items:center;gap:8px}.rival-legend i{width:18px;height:4px;border-radius:2px}.rival-legend b{margin-left:4px;padding:1px 7px;border-radius:999px;background:#A3216F;color:#fff;font-size:11px}
+.rival-legend{position:absolute;z-index:4;right:24px;top:110px;list-style:none;margin:0;padding:8px 12px;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:600;color:var(--ink)}
+.rival-legend li{display:flex;align-items:center;gap:8px}.rival-legend i{width:18px;height:4px;border-radius:2px}.rival-legend b{margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--blue);color:#fff;font-size:11px}
 
 /* Cash crisis and bankruptcy */
 .bankrupt .tier-medal{background:radial-gradient(circle at 35% 30%,#f3b0a8,#B42318 60%,#7a1810);color:#fff}
 .bankrupt-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.bankrupt-note{margin:14px 0 0!important;font-size:12px}
-.model-lock{width:fit-content;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#14213D;color:#F5B700;font-weight:700;font-size:11px}
-.tier-unlocks{padding:10px 12px;border:2px dashed #14213D55;border-radius:10px;font-size:13px}
+.model-lock{width:fit-content;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--ink);color:#F5B700;font-weight:700;font-size:11px}
+.tier-unlocks{padding:10px 12px;border:2px dashed rgba(15,23,42,.33);border-radius:10px;font-size:13px}
 .aircraft-market article .aircraft-silhouette,article>.aircraft-silhouette{width:120px;height:44px;flex-shrink:0}
 .chart-network .map-hub-marker{gap:6px;padding:6px 10px 6px 8px!important}
 .hub-tower{width:20px;height:20px;color:#F5B700}
-.hub-parked{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:1px 6px 1px 2px;border-radius:999px;background:#FBF7EC;color:#14213D;font-weight:700;font-size:11px}.hub-parked svg{width:16px;height:16px;transform:rotate(90deg)}
-.chart-network .network-map-marker .map-marker-dot.major{width:12px!important;height:12px!important;box-shadow:0 0 0 3px #A3216F33!important}
+.hub-parked{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:1px 6px 1px 2px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:11px}.hub-parked svg{width:16px;height:16px;transform:rotate(90deg)}
+.chart-network .network-map-marker .map-marker-dot.major{width:12px!important;height:12px!important;box-shadow:0 0 0 3px var(--blue)33!important}
 .chart-network .map-hub-marker .hub-tower{display:block!important;width:20px!important;height:20px!important;flex-shrink:0}
 .chart-network .map-hub-marker .hub-parked{font-size:11px!important;margin-left:4px!important;width:auto!important;height:auto!important;overflow:visible!important}
 .chart-network .map-hub-marker .hub-parked svg{display:block!important;width:16px!important;height:16px!important}
 .chart-network .network-map-marker.map-hub-marker{width:auto!important;max-width:none!important;overflow:visible!important;white-space:nowrap}
-.chart-network .map-hub-marker .hub-parked{display:inline-flex!important;color:#14213D!important;margin-top:0!important}
+.chart-network .map-hub-marker .hub-parked{display:inline-flex!important;color:var(--ink)!important;margin-top:0!important}
 .chart-network .weather-icon use{animation:weather-drift 3.2s ease-in-out infinite;transform-box:fill-box}
-.chart-network .weather-icon .replay-weather{fill:#14213D10;stroke:#14213D55;stroke-dasharray:3 3}
+.chart-network .weather-icon .replay-weather{fill:rgba(15,23,42,.06);stroke:rgba(15,23,42,.33);stroke-dasharray:3 3}
 @keyframes weather-drift{50%{transform:translate(2%,-3%)}}
 @media(prefers-reduced-motion:reduce){.chart-network .weather-icon use{animation:none}}
-
-/* Unified chart-paper theme across workspaces */
-.game-shell{--paper:#FBF7EC;--chart-ink:#14213D;--chart-paper:#F1ECDD}
-.game-shell .workspace-main{background:var(--chart-paper)}
-.game-shell .workspace-main h1,.game-shell .workspace-main h2,.game-shell .workspace-main h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.2px}
-.game-shell .workspace-page-heading h1{font-size:clamp(32px,3.4vw,46px)}
-.game-shell .workspace-main .workspace-panel,.game-shell .workspace-main .management-card,.game-shell .workspace-main .guide-tile,.game-shell .workspace-main .guide-quest li,.game-shell .workspace-main .hq-actions button,.game-shell .workspace-main .achievement-grid li{background:var(--paper);border:2px solid var(--chart-ink);box-shadow:0 4px 0 #14213D1a}
-.game-shell .workspace-main .management-tabs button{border:2px solid var(--chart-ink);background:var(--paper);color:var(--chart-ink)}
-.game-shell .workspace-main .management-tabs button[aria-pressed=true],.game-shell .workspace-main .management-tabs button[aria-current=page],.game-shell .workspace-main .management-tabs button[aria-selected=true]{background:var(--chart-ink);color:var(--paper)}
-.game-shell .workspace-main .achievement-grid li:not(.got){border-color:#14213D44;box-shadow:none}
 
 /* Title screen */
 .title-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#BCDCE2}
 .title-map{position:absolute;inset:0;width:100%;height:100%}
-.title-jet{position:absolute;width:120px;height:120px;left:-140px;top:62%;transform:rotate(60deg);animation:title-fly 9s linear infinite;filter:drop-shadow(10px 14px 0 #14213D22)}
+.title-jet{position:absolute;width:120px;height:120px;left:-140px;top:62%;transform:rotate(60deg);animation:title-fly 9s linear infinite;filter:drop-shadow(10px 14px 0 rgba(15,23,42,.13))}
 @keyframes title-fly{0%{left:-140px;top:70%}100%{left:calc(100% + 140px);top:18%}}
-.title-card{position:relative;text-align:center;padding:36px 44px 30px;background:#FBF7EC;border:3px solid #14213D;border-radius:24px;box-shadow:0 10px 0 #14213D;max-width:calc(100vw - 32px)}
-.title-card h1{margin:0;font:700 clamp(64px,10vw,120px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;color:#14213D;letter-spacing:-1px}
-.title-card>p{margin:10px 0 24px;color:#4b5a74;font-size:16px}
+.title-card{position:relative;text-align:center;padding:36px 44px 30px;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px)}
+.title-card h1{margin:0;font:700 clamp(64px,10vw,120px)/.9 var(--font);color:var(--ink);letter-spacing:-1px}
+.title-card>p{margin:10px 0 24px;color:var(--muted);font-size:16px}
 .title-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.title-actions .button{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;font-size:16px}
-.title-play{font-size:18px!important;box-shadow:0 5px 0 #14213D}
+.title-play{font-size:18px!important;box-shadow:var(--shadow-lg)}
 .title-lang{margin-top:18px;display:flex;justify-content:center}
 @media(prefers-reduced-motion:reduce){.title-jet{animation:none;left:62%;top:22%}}
-/* Flap legibility: only digits sit on tiles; symbols and words are plain amber text */
-.flap{align-items:center;gap:1px}.flap i{font-size:20px;min-width:16px;height:28px}
-.flap .flap-sep{font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#F5B700;padding:0 1px}
-.flap .flap-gap{width:6px}
-.flap i:after{background:#0005}
+
+/* Coach mark */
+.coach-mark{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 13px/1.2 inherit;font-style:normal;pointer-events:none;animation:coach-bob 1.6s ease-in-out infinite}
+.coach-mark:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--ink)}
+@keyframes coach-bob{50%{transform:translate(-50%,-4px)}}
+@media(max-width:899px){.coach-mark{bottom:auto;top:calc(100% + 10px)}.coach-mark:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){.coach-mark{animation:none}}
+.resource.flap-board{position:relative}
+.flap i:not(.gap){animation:flap-in .42s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes flap-in{0%{transform:rotateX(90deg);filter:brightness(1.8)}100%{transform:none}}
+.cash-pop{position:absolute;left:12px;top:100%;margin-top:6px;font:800 20px var(--font);padding:2px 10px;border-radius:8px;background:#0E7A3E;color:#fff;pointer-events:none;animation:cash-rise 2.4s ease-out forwards;white-space:nowrap}
+.cash-pop.loss{background:#B42318}
+@keyframes cash-rise{0%{opacity:0;transform:translateY(-6px) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.08)}70%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(22px)}}
+@media(prefers-reduced-motion:reduce){.flap i:not(.gap),.cash-pop{animation:none}.cash-pop{opacity:0}}
+

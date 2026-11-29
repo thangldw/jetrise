@@ -7,6 +7,7 @@ import "./styles/01-foundation.css";
 import "./styles/02-workspaces.css";
 import "./styles/03-redesign-v2.css";
 import "./styles/04-theme-and-polish.css";
+import "./styles/05-modern.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

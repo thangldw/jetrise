@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.0
+
+- New visual system: cool light surfaces, near-black text, blue for primary actions, orange only for Run day; white cards with soft shadows; segmented tabs. Dark tokens updated to match.
+- HUD is a row of floating cards (brand, cash, weekday and day, alerts) replacing the navy bar and split-flap board; the dock is a white floating pill bar.
+- Typeface: Be Vietnam Pro 400-800 self-hosted (Latin, Latin Extended, Vietnamese; SIL OFL); Japanese falls through to Hiragino Sans / Yu Gothic UI / Noto Sans JP. Barlow Condensed removed.
+
 ## 0.27.1
 
 - HUD board: only digits sit on flap tiles; $, separators and the day label are plain amber text; larger digits and a fainter split line.
