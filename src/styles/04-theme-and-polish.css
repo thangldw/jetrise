@@ -126,3 +126,16 @@ h1,h2,h3{letter-spacing:-.018em}
 @media(max-width:760px){.replay-clock strong{font-size:30px}.replay-hud dd{font-size:16px}.replay-map{aspect-ratio:4/3}.replay-speed{order:-1;flex-basis:100%}.replay-speed button{flex:1}.replay-controls .button{flex:1 1 140px;white-space:nowrap}}
 .network-weather{pointer-events:none}
 .network-weather-legend{position:absolute;left:16px;bottom:76px;z-index:2;padding:6px 10px;border-radius:8px;background:rgba(8,20,36,.72);color:#dbe7f3}
+
+/* Strategy guide and game-like tab bar */
+.management-tabs button{display:inline-flex;align-items:center;gap:7px}
+.hint{margin:0 0 10px}.hint-toggle{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px dashed var(--line);border-radius:999px;background:none;color:var(--muted);font-size:12px;cursor:pointer}.hint-toggle[aria-expanded=true]{color:var(--ink);border-style:solid}.hint p{margin:8px 0 0;font-size:13px;color:var(--muted);max-width:70ch}
+.strategy-guide{display:grid;gap:22px}.strategy-guide h3{font-size:15px;margin:0 0 12px}
+.guide-quest ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.guide-quest li{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);flex-wrap:wrap}.guide-quest li.current{border-color:var(--coral);box-shadow:0 0 0 3px #ff6b4a22}.guide-quest li.done{opacity:.7}
+.guide-badge{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--midnight);flex-shrink:0}.guide-quest li.current .guide-badge{background:var(--coral);color:#fff}.guide-quest li.done .guide-badge{background:#dff5e8;color:#1b7a43}
+.guide-quest li b{display:block;font-size:14px}.guide-quest li small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.guide-quest li .button{width:100%}.guide-done{margin:12px 0 0;color:var(--muted);font-size:13px}
+.guide-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.guide-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:left;cursor:pointer;color:var(--ink);transition:transform .15s,border-color .15s}.guide-tile:hover,.guide-tile:focus-visible{transform:translateY(-2px);border-color:var(--coral)}.guide-tile svg{color:var(--coral)}.guide-tile b{font-size:14px}.guide-tile small{color:var(--muted);font-size:12px;line-height:1.4}
+.guide-tips ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.guide-tips li{padding:8px 14px;border-radius:999px;background:var(--soft);font-size:12px}
+@media(prefers-reduced-motion:reduce){.guide-tile{transition:none}.guide-tile:hover{transform:none}}

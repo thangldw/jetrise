@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+
+- Strategy office opens on a new "How to play" tab: a four-step game loop with the next step highlighted, a tile per tab explaining its purpose, and quick tips.
+- Strategy tabs carry icons; long intro paragraphs on Contracts, Market and Campaign collapse behind a "How it works" toggle.
+
 ## 0.10.2
 
 - Auto scheduler no longer repeats a route within a day and adds no turnaround gap; aircraft that keep existing flights now always get a weekly check. With more aircraft than routes, extra aircraft stay idle until another route is opened.
