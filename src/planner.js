@@ -63,10 +63,10 @@ function prepareMaintenance(ctx,state){
  return {ctx:trial,plans,blocked,ready};
 }
 const PATTERNS=[[0,1,2,3,4,5,6],[0,2,4,6],[1,3,5,6],[0,2,5],[1,3,6]],SINGLES=[0,1,2,3,4,5,6].map(d=>[d]),wrap=h=>(h%168+168)%168;
-// Same aircraft keeps 1 h turnaround; one route keeps departures at least 2 h apart.
-const spaced=(state,planning,pid,route,start)=>{const d=Engine.duration(planning,pid,route);return state.schedules.every(x=>{if(x.plane===pid)return wrap(x.start-start)>=d+1&&wrap(start-x.start)>=Engine.duration(planning,pid,x.route)+1;if(x.route!==route)return true;return Math.min(wrap(x.start-start),wrap(start-x.start))>=2;});};
+// One departure per route per weekday: the planner never repeats a destination within a day.
+const spaced=(state,planning,pid,route,start)=>state.schedules.every(x=>x.route!==route||Math.floor(x.start/24)!==Math.floor(start/24));
 function greedySchedule(ctx,original,start0,planes,prepared,late=false,rebuild=false){
- const limit=rebuild?480:80,times=Array.from({length:10},(_,i)=>late?23-2*i:5+2*i),state=structuredClone(start0),planning=prepared.ctx,date=weekday=>ctx.day+((weekday-(ctx.day-1)%7+7)%7),beforeMaintenanceCost=maintenanceFee(ctx),before=projectedWeekProfit(ctx,original)-beforeMaintenanceCost;let added=0,currentProfit=projectedWeekProfit(planning,state);
+ const limit=rebuild?480:80,times=Array.from({length:19},(_,i)=>late?23-i:5+i),state=structuredClone(start0),planning=prepared.ctx,date=weekday=>ctx.day+((weekday-(ctx.day-1)%7+7)%7),beforeMaintenanceCost=maintenanceFee(ctx),before=projectedWeekProfit(ctx,original)-beforeMaintenanceCost;let added=0,currentProfit=projectedWeekProfit(planning,state);
  for(const plane of planes.filter(p=>prepared.ready.has(p.id))){
   // Fixed timetable: one departure time repeated on a weekday pattern, as real airlines publish it.
   for(let guard=0;guard<40&&added<limit;guard++){
@@ -93,7 +93,7 @@ function greedySchedule(ctx,original,start0,planes,prepared,late=false,rebuild=f
    currentProfit=best.after;added+=best.starts.length;
   }
  }
- const addedPlanes=new Set(state.schedules.slice(start0.schedules.length).map(s=>s.plane)),maintenance=prepared.plans.filter(p=>addedPlanes.has(p.plane)),final=maintenanceContext(ctx,state,maintenance),maintenanceCost=maintenanceFee(final),after=projectedWeekProfit(final,state)-maintenanceCost;
+ const blockedIds=new Set(prepared.blocked.map(b=>b.plane)),addedPlanes=new Set(state.schedules.map(s=>s.plane).filter(id=>!blockedIds.has(id))),maintenance=prepared.plans.filter(p=>addedPlanes.has(p.plane)),final=maintenanceContext(ctx,state,maintenance),maintenanceCost=maintenanceFee(final),after=projectedWeekProfit(final,state)-maintenanceCost;
  const checks=final.fleet.filter(p=>addedPlanes.has(p.id)).map(p=>{const w=maintenanceWindows(p,atDay(ctx.day),atDay(ctx.day)+WEEK*2).find(w=>w.kind==='light');return {plane:p.id,start:w.start,end:w.end,existing:!!ctx.fleet.find(x=>x.id===p.id).servicePlan,fee:Math.round(repairCost(final,p.id)*.35)};});
  return {state,added,removed:original.schedules.length-start0.schedules.length,before,after,beforeMaintenanceCost,maintenanceCost,maintenance,checks,blocked:prepared.blocked};
 }
@@ -117,7 +117,7 @@ export function applyProposal(ctx,original,proposal){
  if(!proposal||proposal.basis!==plannerBasis(ctx,original))throw Error('Phương án đã cũ. Tính lại theo tiến độ mới nhất.');
  const base=proposal.rebuild?rebuildBase(ctx,original):original,planning=maintenanceContext(ctx,base,proposal.maintenance),state=structuredClone(base),existing=new Set(base.schedules.map(s=>s.id)),extra=proposal.state?.schedules?.filter(s=>!existing.has(s.id));
  if(!Array.isArray(extra)||!extra.length||extra.length>(proposal.rebuild?480:80)||proposal.state.schedules.length!==base.schedules.length+extra.length||base.schedules.some(s=>!proposal.state.schedules.some(x=>JSON.stringify(x)===JSON.stringify(s))))throw Error('Phương án không hợp lệ.');
- if(proposal.maintenance.some(p=>!extra.some(s=>s.plane===p.plane)))throw Error('Ca bảo dưỡng không thuộc máy bay được bổ sung chuyến.');
+ if(proposal.maintenance.some(p=>!proposal.state.schedules.some(s=>s.plane===p.plane)))throw Error('Ca bảo dưỡng không thuộc máy bay có lịch.');
  for(const s of extra){const p=planning.fleet.find(p=>p.id===s.plane);if(!p?.servicePlan||!timelyCheck(planning,p)||planConflict({...planning,tycoon:base},p,p.servicePlan.start,x=>Engine.duration(planning,p.id,x.route)))throw Error('Máy bay chưa có ca bảo dưỡng tuần hợp lệ.');if(s.id!==state.nextId)throw Error('Mã chuyến đề xuất không hợp lệ.');const result=Engine.add(planning,state,s.plane,s.route,s.start);if(result.error)throw Error(result.error);}
  maintenanceContext(ctx,state,proposal.maintenance);
  if(projectedWeekProfit(planning,state)-maintenanceFee(planning)<=projectedWeekProfit(ctx,original)-maintenanceFee(ctx))throw Error('Phương án không tăng lợi nhuận dự kiến.');
