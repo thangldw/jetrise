@@ -82,4 +82,7 @@ export const messages = {
   'Cứu 1 chuyến sắp huỷ': {en: 'Rescue an at-risk flight', ja: '欠航危機の便を救済'},
   'Hub thứ hai': {en: 'Second hub', ja: '第2ハブ'},
   'Khai thác từ 2 hub': {en: 'Operate from 2 hubs', ja: '2拠点から運航'},
+  'Thăng hạng': {en: 'Promoted', ja: '昇格'},
+  'Mục tiêu tiếp theo: {0} (giá trị hãng gấp {1} lần vốn ban đầu).': {en: 'Next goal: {0} (airline value {1}× starting capital).', ja: '次の目標：{0}（企業価値が初期資本の{1}倍）。'},
+  'Bạn đã đạt bậc cao nhất.': {en: 'You have reached the top tier.', ja: '最高ランクに到達しました。'},
 };
