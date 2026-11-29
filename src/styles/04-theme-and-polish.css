@@ -248,3 +248,8 @@ h1,h2,h3{letter-spacing:-.018em}
 .dilemma-options{display:flex;gap:10px}.dilemma-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:170px;padding:12px 14px;border:2px solid #14213D;border-radius:12px;background:#fff;color:#14213D;cursor:pointer;text-align:left}
 .dilemma-option.accept{background:#14213D;color:#FBF7EC}.dilemma-option small{font-size:12px;opacity:.8}.dilemma-option:hover{transform:translateY(-1px)}
 @media(max-width:860px){.dilemma-card{grid-template-columns:auto 1fr}.dilemma-options{grid-column:1/-1;flex-wrap:wrap}.dilemma-option{flex:1}}
+
+/* Rival airways on the map */
+.chart-network .geo-plane .rival-airways path{fill:none;stroke-width:3;stroke-dasharray:1 5;stroke-linecap:round;opacity:1}
+.rival-legend{position:absolute;z-index:4;right:24px;top:110px;list-style:none;margin:0;padding:8px 12px;display:flex;flex-direction:column;gap:6px;background:#FBF7ECe6;border:2px solid #14213D;border-radius:10px;font-size:12px;font-weight:600;color:#14213D}
+.rival-legend li{display:flex;align-items:center;gap:8px}.rival-legend i{width:18px;height:4px;border-radius:2px}.rival-legend b{margin-left:4px;padding:1px 7px;border-radius:999px;background:#A3216F;color:#fff;font-size:11px}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.0
+
+- When AI competition is on, rival routes appear on the network map as dotted airways in each rival's colour (offset so shared markets stay visible), with a legend counting markets contested with your network.
+
 ## 0.20.0
 
 - About one day in three (from day 3) a two-option decision card appears on the HQ overview: early fleet check, bulk ticket block, sports charter or crew bonus. Effects are immediate (cash and aircraft wear), scaled to starting capital, deterministic per day, and recorded in gameplay.choices (optional, validated on restore; older saves load unchanged).

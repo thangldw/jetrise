@@ -103,4 +103,5 @@ export const messages = {
   'Thưởng cho tổ bay giúp họ cẩn thận hơn: máy bay ít hao mòn hơn.': {en: 'A crew bonus means more careful flying: less wear.', ja: '乗務員への賞与で運航が丁寧になり、摩耗が減ります。'},
   'Chi thưởng': {en: 'Pay the bonus', ja: '賞与を支給'},
   'Để sau': {en: 'Later', ja: '後で'},
+  '{0} tuyến cạnh tranh': {en: '{0} contested', ja: '競合 {0} 路線'},
 };

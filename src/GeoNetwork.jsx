@@ -8,6 +8,7 @@ import {clusterMapMarkers} from './map-markers.js';
 import {MapRoutePicker} from './MapRoutePicker.jsx';
 import {airportWeather} from './day-replay.js';
 import {context,Engine,DAYS} from './game.js';
+import {RIVAL_NAMES} from './strategy.js';
 import {airborneAt,alongPath,greatCircle,scheduledLegs,subsolar,terminator} from './live-map.js';
 
 // One game hour every 2.5 s; the map shows a static noon under reduced motion.
@@ -41,6 +42,9 @@ export function GeoNetwork({game,routes,route,setRoute}){
  const flying=airborneAt(legs,hour).map(l=>({...l,...alongPath(pathOf(l.from,l.to),l.t)}));
  const sun=subsolar(game.day,hour,origin.lon),{line,darkPole}=terminator(sun,4),poleY=darkPole>0?0:500;
  const night=[-1000,0,1000].map(off=>`M ${line[0].lon/360*1000+500+off} ${poleY} `+line.map(p=>`L ${(p.lon/360*1000+500+off).toFixed(1)} ${((90-p.lat)/180*500).toFixed(1)}`).join(' ')+` L ${line.at(-1).lon/360*1000+500+off} ${poleY} Z`).join(' ');
+ // Rival airlines' routes, drawn as thin coloured airways; contested markets are counted in the legend.
+ const RIVAL_COLORS={swift:'#2B6CB0',aurelia:'#0E7A3E'},mk=(a,b)=>[a,b].sort().join('|'),mine=new Set(game.openedRoutes.map(i=>routes[i]&&mk(routes[i].from,routes[i].to)));
+ const rivalLines=(game.strategy?.rivals||[]).flatMap(rv=>{const pairs=[...(rv.route!=null&&routes[rv.route]?[routes[rv.route]]:[]),...(rv.network?.routes||[])];return [...new Map(pairs.map(p=>[mk(p.from,p.to),p])).values()].filter(p=>getAirport(game,p.from)&&getAirport(game,p.to)).map(p=>({id:rv.id,from:p.from,to:p.to,contested:mine.has(mk(p.from,p.to))}));});
  const clock=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');
  return <section className="world geo-network night-network chart-network" aria-label={tx("Sơ đồ mạng bay toàn cầu")}>
   <div className="network-atmosphere" aria-hidden="true"/>
@@ -54,6 +58,7 @@ export function GeoNetwork({game,routes,route,setRoute}){
   <path className="geo-night" d={night}/>
   <g className="network-city-lights">{lights.map((p,i)=><g key={p.iata}><circle cx={p.x} cy={p.y} r={box.w*.005} fill={`url(#${uid}light)`} opacity=".2"/><circle cx={p.x} cy={p.y} r={box.w*(i%4===0?.00085:.00055)} fill={i%3?'#aacfe0':'#f8cf8f'} opacity={.45+i%4*.12}/></g>)}</g>
   {visible.map(({r,i})=><g key={r.code} className={i===route?'network-arc active':'network-arc'}><path className="arc-glow" filter={`url(#${uid}glow)`} d={arc(r.to)} vectorEffect="non-scaling-stroke"/><path className="arc-track" d={arc(r.to)} vectorEffect="non-scaling-stroke"/>{i===route&&!legs.length&&<g className="map-motion"><animateMotion path={arc(r.to)} dur="12s" repeatCount="indefinite" rotate="auto"/><use href="#jr-jet-top" x={-box.w*.028} y={-box.w*.028} width={box.w*.056} height={box.w*.056} transform="rotate(90)"/></g>}</g>)}
+  <g className="rival-airways">{rivalLines.map((l,i)=><path key={l.id+i} d={pathOf(l.from,l.to).map((p,j)=>(j?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' ')} stroke={RIVAL_COLORS[l.id]} transform={`translate(${box.w*(l.id==='swift'?.006:-.006)} ${box.w*(l.id==='swift'?-.004:.004)})`} vectorEffect="non-scaling-stroke"/>)}</g>
   <g className="network-weather">{weather.map(w=>{const p=frame.raw(getAirport(game,w.code));return <circle key={w.code} className={'replay-weather '+w.kind} cx={p.x} cy={p.y} r={box.w*.014} vectorEffect="non-scaling-stroke"/>;})}</g>
   <g className="live-aircraft">{flying.map(f=><g key={f.id} transform={`translate(${f.x.toFixed(2)} ${f.y.toFixed(2)}) rotate(${f.angle.toFixed(1)}) scale(${(box.w*.0021).toFixed(4)})`} className={f.route===route?'active':''}><use href="#jr-jet-top" x="-16" y="-16" width="32" height="32" transform="rotate(90)"/></g>)}</g>
   <g className="map-exact-endpoints">{[origin,...visible.map(({r})=>getAirport(game,r.to))].map(a=>{const p=frame.raw(a);return <circle key={a.iata} cx={p.x} cy={p.y} r={box.w*.003} fill={a.iata===origin.iata?'#ffdfa5':'#9ee8ef'}/>;})}</g>
@@ -65,6 +70,7 @@ export function GeoNetwork({game,routes,route,setRoute}){
   })}</div>
   <div className="live-clock" aria-live="off"><b>{clock}</b><span>{tx(DAYS[(game.day-1)%7])}</span><small>{tx("{0} máy bay đang bay",{0:tx(flying.length)})}</small></div>
   <div className="network-scene-footer"><div className="network-route-readout"><span className="network-route-icon"><AirplaneTilt size={22} weight="fill"/></span><div><small>{tx("TUYẾN ĐANG CHỌN")}</small><b>{tx(origin.iata)}<span>↔</span>{tx(destination.iata)}</b><p>{tx("{0} km · {1}",{0:tx(r.km.toLocaleString(locale)),1:game.openedRoutes.includes(route)?tx("Đã mở khai thác"):tx("Chưa mở tuyến")})}</p></div></div><button ref={pickerButton} className="map-pick-button" aria-haspopup="dialog" onClick={openPicker}><ListBullets size={19}/><span>{tx("Chọn tuyến")}</span><b>{tx(visible.length)}</b></button></div>
+  {rivalLines.length>0&&<ul className="rival-legend">{Object.keys(RIVAL_COLORS).filter(id=>rivalLines.some(l=>l.id===id)).map(id=>{const c=rivalLines.filter(l=>l.id===id&&l.contested).length;return <li key={id}><i style={{background:RIVAL_COLORS[id]}}/>{RIVAL_NAMES[id]}{c>0&&<b>{tx("{0} tuyến cạnh tranh",{0:c})}</b>}</li>;})}</ul>}
   {weather.length>0&&<ul className="replay-legend network-weather-legend">{weather.map(w=><li key={w.code} className={'weather-'+w.kind}>{tx("{0} tại {1} · nhu cầu {2}%",{0:tx(w.kind==='storm'?'Bão':'Sương mù'),1:w.code,2:w.demand})}</li>)}</ul>}
   <p className="geo-caption">{tx("Bản đồ đêm minh họa · {0} · Bấm cụm để chọn từng tuyến",{0:global?tx("Toàn cầu"):tx("Tự căn theo mạng bay")})}</p>
   {picker&&<MapRoutePicker game={game} entries={visible} route={route} origin={origin.iata} initialIndices={picker.indices} returnTo={picker.returnTo} fallback={pickerButton} onSelect={i=>{setRoute(i);setPicker(null);}} onClose={()=>setPicker(null)}/>}
