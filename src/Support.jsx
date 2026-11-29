@@ -7,7 +7,7 @@ const ASSETS=import.meta.env.BASE_URL+'assets/';
 export function SupportButton({className='support-pill'}){
  const {t:tx}=useI18n(),dialog=useRef(null);
  return <>
-  <button type="button" className={className} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><GasPump size={18} weight="fill"/><span>{tx("Tiếp sức cho dự án mới")}</span></button>
+  <button type="button" className={className} aria-label={tx("Tiếp sức cho dự án mới")} title={tx("Tiếp sức cho dự án mới")} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}><GasPump size={18} weight="fill"/><span>{tx("Tiếp sức cho dự án mới")}</span></button>
   <dialog ref={dialog} className="support-dialog" aria-labelledby="support-title" onClick={e=>e.target===dialog.current&&dialog.current.close()}>
    <div className="support-shell">
     <button type="button" className="support-close" aria-label={tx("Đóng")} onClick={()=>dialog.current?.close()}><X size={20}/></button>

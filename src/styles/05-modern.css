@@ -307,3 +307,8 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .support-options img{display:block;width:100%;height:auto;border-radius:6px}
 @media(max-width:420px){.support-options{grid-template-columns:1fr}.support-options figure{max-width:240px;margin:auto}}
 .support-shell{text-align:left}
+/* HUD support trigger: labelled on wide screens, icon-only (like its neighbours) when the bar gets tight */
+.game-shell .top-icon.support-hud{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 14px;font:600 14px var(--font);cursor:pointer;white-space:nowrap}
+.game-shell .top-icon.support-hud svg{color:var(--blue)}
+@media(max-width:1500px){.game-shell .top-icon.support-hud{width:48px;padding:0;justify-content:center}.game-shell .top-icon.support-hud span{display:none}}
+@media(max-width:760px){.game-shell .top-icon.support-hud{width:44px}}
