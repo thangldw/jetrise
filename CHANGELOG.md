@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.3
+
+- Title screen map is centred on the player's home (career hub, or the main hub of the market detected from timezone/language) with a few thin route arcs instead of one thick arc.
+- Title palette unified (ink + blue map, orange only on the wordmark accent and play button); language select restyled as a light pill.
+
 ## 0.40.2
 
 - The 509 kB coastline data is now a separate chunk loaded on demand and shared by the network map, the day replay and the title screen. The main bundle drops from 2,582 kB to 2,075 kB (844 kB to 653 kB gzip); maps draw the sea first and the land a moment later on a cold load.

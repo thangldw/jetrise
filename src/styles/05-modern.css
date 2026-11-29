@@ -277,3 +277,16 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .day-replay .replay-weather.storm{fill:#7C5CFF;fill-opacity:.14;stroke:#7C5CFF}
 .day-replay .replay-popup{fill:#0E9F6E;stroke:#fff}
 .day-replay .replay-clock strong{font:800 40px var(--font);letter-spacing:-1.5px}
+
+/* Title screen v2: one palette (ink + blue map, orange only on the wordmark accent and the main button) */
+.title-screen{background:#DCE9FB}.title-map{filter:none}.title-land{filter:drop-shadow(0 .4px .6px rgba(91,127,184,.4))}
+.title-screen:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(220,233,251,0) 30%,rgba(220,233,251,.75) 100%);pointer-events:none}
+.title-card{z-index:2;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:38px 46px 26px}
+.title-card h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#0F172A;letter-spacing:-3px}
+.title-card h1 span{color:var(--go2)}
+.title-card>p{color:#475569;font-weight:500}
+.title-jet{z-index:1;width:84px;height:84px}
+.title-lang{margin-top:16px}
+.title-lang .language-select{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;color:#475569;box-shadow:none}
+.title-lang .language-select select{background:none;border:0;color:#0F172A;font-weight:600;font-family:var(--font)}
+.title-lang .language-select svg{color:#64748B}
