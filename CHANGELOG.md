@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.33.0
+
+- Unlocked achievements (gameplay.achievements) and the best standing tier (gameplay.tierBest) are recorded in the save when a day closes or a route, aircraft or recovery is added, validated on restore, and no longer kept in browser storage. Toasts and the promotion card fire when the save gains one during a session; loading a career never replays old ones.
+
 ## 0.32.1
 
 - Phone: HUD fits two rows (cash and day, then controls and Run day), bottom nav has a readable active state, metric values no longer wrap mid-number, labels clear the corner icon.
