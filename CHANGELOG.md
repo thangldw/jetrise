@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.0
+
+- All workspaces share the chart look: paper background, cream panels with ink borders and offset shadow, ink pill tabs, and Barlow Condensed headings.
+- Barlow Condensed 600/700 (latin, latin-ext, Vietnamese; SIL OFL 1.1) is self-hosted so it works offline and in a desktop build.
+
 ## 0.25.0
 
 - Today's fog and storms show as drifting cloud icons (fog lines, storm cloud with lightning) above the affected airports, over a dashed impact ring; static under reduced motion.
