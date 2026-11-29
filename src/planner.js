@@ -63,9 +63,9 @@ function prepareMaintenance(ctx,state){
  return {ctx:trial,plans,blocked,ready};
 }
 const PATTERNS=[[0,1,2,3,4,5,6],[0,2,4,6],[1,3,5,6],[0,2,5],[1,3,6]],SINGLES=[0,1,2,3,4,5,6].map(d=>[d]),wrap=h=>(h%168+168)%168;
-// One departure per route per weekday: the planner never repeats a destination within a day.
-const spaced=(state,planning,pid,route,start)=>state.schedules.every(x=>x.route!==route||Math.floor(x.start/24)!==Math.floor(start/24));
-function greedySchedule(ctx,original,start0,planes,prepared,late=false,rebuild=false){
+// At most `perDay` departures per route per weekday (1 by default), at least 2 h apart.
+const spaced=(state,planning,pid,route,start,perDay=1)=>{const same=state.schedules.filter(x=>x.route===route&&Math.floor(x.start/24)===Math.floor(start/24));return same.length<perDay&&same.every(x=>Math.abs(x.start-start)>=2);};
+function greedySchedule(ctx,original,start0,planes,prepared,late=false,rebuild=false,perDay=1){
  const limit=rebuild?480:80,times=Array.from({length:19},(_,i)=>late?23-i:5+i),state=structuredClone(start0),planning=prepared.ctx,date=weekday=>ctx.day+((weekday-(ctx.day-1)%7+7)%7),beforeMaintenanceCost=maintenanceFee(ctx),before=projectedWeekProfit(ctx,original)-beforeMaintenanceCost;let added=0,currentProfit=projectedWeekProfit(planning,state);
  for(const plane of planes.filter(p=>prepared.ready.has(p.id))){
   // Fixed timetable: one departure time repeated on a weekday pattern, as real airlines publish it.
@@ -77,7 +77,7 @@ function greedySchedule(ctx,original,start0,planes,prepared,late=false,rebuild=f
     const starts=days.map(d=>d*24+t);
     for(const route of ctx.openedRoutes){
      const base=state.nextId,len=state.schedules.length;let ok=true;
-     for(const s of starts){if(!spaced(state,planning,plane.id,route,s)||Engine.slotError(planning,state,plane.id,route,s)){ok=false;break;}state.schedules.push({id:state.nextId++,plane:plane.id,route,start:s});}
+     for(const s of starts){if(!spaced(state,planning,plane.id,route,s,perDay)||Engine.slotError(planning,state,plane.id,route,s)){ok=false;break;}state.schedules.push({id:state.nextId++,plane:plane.id,route,start:s});}
      if(ok){
       const target=ctx.hq?.targets?.[route];
       if(!(target&&days.every(d=>{const day=date(d),offered=Engine.capacity(planning,state,route,day),need=Engine.demand(planning,state,route,day);return target.every((x,i)=>offered[i]>=Math.min(x,need[i]));}))){
@@ -107,9 +107,10 @@ function rebuildBase(ctx,original){
  const base=structuredClone(original);base.schedules=base.schedules.filter(x=>keepPlanes.has(x.plane)||keepSlots.has(x.id));
  return base;
 }
-export function proposeSchedule(ctx,original,{rebuild=false}={}){
+export function proposeSchedule(ctx,original,{rebuild=false,perDay=1}={}){
+ perDay=[1,2,3].includes(perDay)?perDay:1;
  const start=rebuild?rebuildBase(ctx,original):original,prepared=prepareMaintenance(ctx,start),ordered=ctx.fleet.filter(p=>!p.reserve).sort((a,b)=>ctx.types[b.type].seats-ctx.types[a.type].seats||a.id.localeCompare(b.id)),strategies=[['capacity-first',ordered,false],['small-first',[...ordered].reverse(),false],['late-departures',ordered,true]];
- const proposals=strategies.map(([name,planes,late])=>({...greedySchedule(ctx,original,start,planes,prepared,late,rebuild),name}));
+ const proposals=strategies.map(([name,planes,late])=>({...greedySchedule(ctx,original,start,planes,prepared,late,rebuild,perDay),name}));
  proposals.sort((a,b)=>b.after-a.after||a.name.localeCompare(b.name));const best=proposals[0];
  return {...best,rebuild,basis:plannerBasis(ctx,original),alternatives:proposals.map(p=>({name:p.name,added:p.added,profit:p.after}))};
 }
