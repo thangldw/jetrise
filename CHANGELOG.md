@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.1
+
+- Phone: HUD fits two rows (cash and day, then controls and Run day), bottom nav has a readable active state, metric values no longer wrap mid-number, labels clear the corner icon.
+- Dark mode: active dock item, standing ladder, guide badges and decision options have proper contrast.
+- Japanese checked on the main pages (system Japanese font fallback renders).
+
 ## 0.32.0
 
 - First-route suggestions are no longer the same three every time: two domestic routes are drawn from the six best candidates and one international from the five best, seeded by the airline's name, colour, hub and starting fleet, so the offer is stable within a career but differs between careers.

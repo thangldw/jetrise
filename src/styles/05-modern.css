@@ -195,3 +195,28 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .launch-office .button.primary{background:linear-gradient(135deg,var(--go1),var(--go2));border:0;color:#fff;border-radius:14px;box-shadow:0 10px 24px rgba(255,90,54,.3)}
 .launch-office .management-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .launch-office h1,.launch-office h2,.launch-office h3{font-family:var(--font);font-weight:800;letter-spacing:-.5px}
+
+/* Audit fixes: dark-mode contrast and phone layout */
+@media(min-width:900px){.game-shell .workspace-nav button[aria-current=page],.game-shell .workspace-nav>button[aria-current=page]{color:var(--paper)!important}}
+@media(max-width:899px){.game-shell .workspace-nav button[aria-current=page],.game-shell .workspace-nav>button[aria-current=page]{color:var(--blue)!important;background:var(--sky)}.game-shell .workspace-nav{background:var(--paper);border-top:1px solid var(--line)}.game-shell .workspace-nav button{color:var(--muted)}}
+.standing-ladder li.current{background:var(--blue);border-color:var(--blue);color:#fff}
+.standing-ladder li.reached{background:color-mix(in srgb,var(--green) 14%,var(--paper));border-color:color-mix(in srgb,var(--green) 35%,var(--paper))}
+.guide-quest li.done .guide-badge{background:color-mix(in srgb,var(--green) 18%,var(--paper));color:var(--green)}
+.guide-badge{background:var(--soft);color:var(--ink)}
+.dilemma-option{background:var(--paper);color:var(--ink)}
+@media(max-width:899px){
+ .game-shell .topbar{flex-wrap:wrap;gap:8px;padding:10px 12px}
+ .game-shell .topbar .brand{display:none}
+ .game-shell .top-right{width:100%;flex-wrap:wrap;gap:8px;margin:0}
+ .game-shell .hud-stat{flex:1 1 40%;padding:5px 12px}.game-shell .hud-stat b{font-size:17px}.hud-week{display:none}
+ .game-shell .top-icon{width:44px;min-height:44px}
+ .game-shell .topbar .language-select{order:5;padding:0 6px}
+ .game-shell .topbar .button.run-day{order:9;flex:1 1 120px;min-height:44px;padding:0 14px}
+ .game-shell .top-save{display:none}
+ .game-shell .workspace-main{padding-left:12px;padding-right:12px}
+ .game-shell .workspace-metrics strong,.operation-metrics strong{font-size:clamp(18px,5.6vw,26px);overflow-wrap:normal;word-break:normal}
+ .game-shell .workspace-page-heading h1{font-size:24px}
+ .modern-map.night-network .live-clock small,.modern-map.night-network .geo-title p{display:none}
+}
+
+.game-shell .workspace-metrics>div>span{display:block;padding-right:34px}
