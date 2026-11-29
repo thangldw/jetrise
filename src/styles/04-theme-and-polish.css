@@ -240,3 +240,11 @@ h1,h2,h3{letter-spacing:-.018em}
 .tier-confetti i{position:absolute;top:-20px;left:var(--x);width:10px;height:16px;background:var(--c);border-radius:2px;animation:confetti 2.8s var(--d) linear infinite}
 @keyframes confetti{to{transform:translateY(110vh) rotate(540deg)}}@keyframes achv-pop{from{opacity:0;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.tier-confetti{display:none}.tier-card{animation:none}}
+
+/* Daily dilemma */
+.dilemma-card{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:0 0 18px;padding:18px 20px;background:#FBF7EC;border:2px solid #14213D;border-left:10px solid #F5B700;border-radius:14px;box-shadow:0 5px 0 #14213D22}
+.dilemma-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#F5B700;color:#14213D}
+.dilemma-body small{font-weight:700;color:#A3216F;font-size:12px}.dilemma-body h2{margin:2px 0 4px;font:700 24px "Barlow Condensed","Arial Narrow",sans-serif}.dilemma-body p{margin:0;color:#4b5a74;font-size:14px}
+.dilemma-options{display:flex;gap:10px}.dilemma-option{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:170px;padding:12px 14px;border:2px solid #14213D;border-radius:12px;background:#fff;color:#14213D;cursor:pointer;text-align:left}
+.dilemma-option.accept{background:#14213D;color:#FBF7EC}.dilemma-option small{font-size:12px;opacity:.8}.dilemma-option:hover{transform:translateY(-1px)}
+@media(max-width:860px){.dilemma-card{grid-template-columns:auto 1fr}.dilemma-options{grid-column:1/-1;flex-wrap:wrap}.dilemma-option{flex:1}}

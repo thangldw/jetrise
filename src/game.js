@@ -1,4 +1,5 @@
 import {chooseWeeklyGoal} from './weekly-review.js';
+import {applyDilemma} from './dilemmas.js';
 import {advanceAction,guardAdvanceSales,validateAdvanceSales} from './advance-sales.js';
 import {applyDecisionComparison} from './decision-comparison.js';
 import {enableRivalNetwork,enableRivalHubs,validateRivalNetwork} from './rival-network.js';
@@ -151,6 +152,8 @@ export function transition(current,action){
    const i=(s.tycoon.exceptions||[]).findIndex(e=>e.day===action.day&&e.slot===action.slot);if(i<0)throw Error('Phương án không còn tồn tại.');s.tycoon.exceptions.splice(i,1);message='Đã gỡ phương án riêng lượt; dùng lại lịch tuần. Máy bay lease vẫn được thuê đến khi trả.';logDecision(s,message);
   }else if(action.type==='recover-flight'){
    message=recoverFlight(s,c,action);logDecision(s,message);
+  }else if(action.type==='dilemma'){
+   message=applyDilemma(s,action.id,action.option);logDecision(s,message);
   }else if(action.type==='campaign-claim'){
    const goal=campaignStatus(s).find(g=>g.id===action.id);if(!goal?.ready)throw Error('Mục tiêu chưa đạt hoặc đã nhận thưởng.');s.cash+=goal.reward;s.gameplay.claimed.push(goal.id);message='Hoàn thành '+goal.name+' · thưởng '+money(goal.reward)+'.';logDecision(s,message);
   }else if(action.type==='setup'){
