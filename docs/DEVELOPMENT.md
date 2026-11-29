@@ -33,7 +33,7 @@ Tests live in `tests/*.test.mjs` and run against the rule modules directly, with
 - Put rules in the plain modules under `src/`, not in components, and change state only through `transition` in `src/game.js`.
 - Forecast and settlement must keep sharing one implementation.
 - Follow the save compatibility rules in [ARCHITECTURE.md](ARCHITECTURE.md#compatibility-rules). A change that makes an existing save fail to load is a bug.
-- Engine messages are written in Vietnamese. When you add or change one, add its English and Japanese entries in `src/locales.js`; the language tests check that the catalogs stay in step.
+- Engine messages are written in Vietnamese. When you add or change one, add its English and Japanese entries to a catalog in `src/locales/`; the language tests check that the catalogs stay in step.
 
 ## Continuous integration and publishing
 

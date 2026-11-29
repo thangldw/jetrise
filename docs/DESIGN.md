@@ -1,6 +1,6 @@
 # Interface design
 
-This document describes the structure and conventions of the JETRISE interface as it is built today.
+This document describes the structure and conventions of the JetRise interface as it is built today.
 
 ## Principles
 
@@ -11,7 +11,9 @@ This document describes the structure and conventions of the JETRISE interface a
 
 ## Structure
 
-A sticky top bar holds the airline mark and name, the five destinations, treasury and day, alerts, sound, settings, language and the run-day action.
+A title screen opens each browser session: the wordmark over a map centred on the player's home (the career's hub, or the main hub of the detected market), with Continue or Found an airline, language and the support button.
+
+In the game, the top bar is a row of floating cards: the airline mark and name, language, cash, weekday and day with week dots, a ring showing progress to the next standing tier, support, alerts, sound, settings and the run-day action. The five workspaces are a floating dock at the bottom of the screen.
 
 | Workspace | Purpose | Opens on |
 | --- | --- | --- |
@@ -27,20 +29,20 @@ Until the first day has been run, Headquarters shows a short checklist derived f
 
 ## Responsive behaviour
 
-- Below 1240px the navigation wraps to a second row.
-- At 760px it becomes a bottom navigation bar that respects the safe area, and the airline name is hidden beside its mark.
+- Below 1500px the support button in the top bar shows its icon only.
+- At 760px the top bar becomes two rows (cash and day, then controls and Run day), the dock becomes a full-width bottom navigation bar that respects the safe area, and the airline name is hidden beside its mark.
 - Pages scroll with the document. Only wide charts and tables scroll horizontally inside their own area.
 
 ## Visual language
 
-- **Palette.** Midnight navy, ivory and sand surfaces.
-- **Primary action.** Amber (`--cta`) with dark text. It does not depend on the airline colour, so contrast is constant.
+- **Palette.** Cool light surfaces, white cards with soft shadows and near-black text. Blue marks primary actions and selection; the orange gradient is reserved for Run day, the title-screen play button and the wordmark accent. Dark tokens mirror the same roles.
+- **Routes.** Each route keeps one stable colour on the map and in the schedule grid.
 - **Airline colour.** Chosen per career; used only for identity and selection, never for primary actions.
-- **Type.** The system Arial / Segoe UI stack. No remote fonts are loaded.
+- **Type.** Be Vietnam Pro 400 to 800, self-hosted (Latin, Latin Extended, Vietnamese). Japanese falls through to Hiragino Sans, Yu Gothic UI or Noto Sans JP on the player's system. No remote fonts are loaded.
 - **Icons.** Phosphor Icons.
-- **Imagery.** The map backdrop and aircraft renders are pre-rendered illustrations. The map is not navigation-grade; only routes and markers are interactive.
+- **Imagery.** Maps are drawn as SVG from Natural Earth coastlines: light blue sea, lifted white land, pill markers. Aircraft are vector art in the livery colour. The map is not navigation-grade; only routes and markers are interactive.
 
-Colours and spacing are CSS custom properties in `src/styles/`.
+Colours and spacing are CSS custom properties in `src/styles/`; the current look lives in `05-modern.css`, which loads last.
 
 ## Controls
 
@@ -61,4 +63,4 @@ Colours and spacing are CSS custom properties in `src/styles/`.
 - Invalid fields set `aria-invalid` and the first error receives focus.
 - Pressing `R` outside a form field opens the run-day briefing.
 - The interface follows the system light or dark setting; `data-theme="light"` or `"dark"` on the root element forces one.
-- Motion respects `prefers-reduced-motion`. Sound is off until the player turns it on.
+- Motion respects `prefers-reduced-motion`. Sound is off until the player turns it on; with sound on, synthesised background music plays and pauses during the day replay.

@@ -1,6 +1,6 @@
 # Architecture
 
-JETRISE is a static single-page application built with React 19 and Vite. It has no server component: the simulation, forecasts and persistence all run in the browser.
+JetRise is a static single-page application built with React 19 and Vite. It has no server component: the simulation, forecasts and persistence all run in the browser.
 
 ## Layout
 
@@ -9,9 +9,11 @@ JETRISE is a static single-page application built with React 19 and Vite. It has
 | `index.html`, `src/main.jsx` | Entry point; mounts `App` inside the i18n provider |
 | `src/*.jsx` | React components: the app shell, the five workspaces and their panels and dialogs |
 | `src/*.js` | Game rules as plain JavaScript modules with no React or DOM dependency |
-| `src/data/` | Airport catalog, localized airport names and the world outline |
-| `src/styles/*.css` | All styling, split into four ordered files (foundation, workspaces, redesign v2, theme and polish). Import order in `src/main.jsx` is the cascade order, so keep it |
-| `public/assets/` | Static images used by the map and aircraft previews |
+| `src/data/` | Airport catalog, localized airport names and the world outline. The outline (`world-land.js`) is a separate chunk loaded on demand through `use-world-land.js` |
+| `src/locales/` | English and Japanese catalogs, split by area and merged in `src/locales.js` |
+| `src/assets/fonts/` | Self-hosted Be Vietnam Pro |
+| `src/styles/*.css` | All styling, split into six ordered files (fonts, foundation, workspaces, redesign v2, theme and polish, modern). Import order in `src/main.jsx` is the cascade order, so keep it |
+| `public/assets/` | Static images: aircraft and cabin art, and the support QR codes |
 | `tests/` | Node test-runner suites and save fixtures |
 | `scripts/` | Release validation and long-run simulation tools |
 
@@ -38,6 +40,9 @@ The whole career is one plain JSON-serialisable object. `src/game.js` owns it:
 | Strategy systems | `strategy.js`, `rival-terms.js`, `rival-network.js`, `gameplay.js`, `opportunities.js`, `positioning.js`, `research.js`, `customer-strategy.js` |
 | Per-leg accounting and connections | `leg-ledger.js`, `leg-settlement.js`, `live-leg-economy.js`, `connection-core.js`, `overnight-connections.js`, `advance-sales.js` |
 | Slots and disruption | `airport-slots.js`, `slot-market.js`, `slot-auction.js`, `disruption-recovery.js`, `recovery.js` |
+| Progression and events | `valuation.js` (standing tiers and unlocks), `chapters.js`, `achievements.js`, `dilemmas.js`, `scenarios.js` (founding scenarios and market detection) |
+| Map presentation | `map-framing.js`, `map-markers.js`, `live-map.js`, `route-colors.js` |
+| Sound | `audio.js` (synthesised cues and music; no audio files) |
 | Day replay (presentation only) | `day-replay.js`, `replay-setting.js` |
 | Persistence | `save-store.js` |
 | Language | `language.js`, `locales.js`, `i18n.jsx` |
@@ -59,6 +64,9 @@ Saves live in `localStorage` under keys derived from `SAVE_KEY` (`jetrise-career
 | `SAVE_KEY:<system>:<id>` | Backup taken when an optional system was activated, used for rollback. Systems include `slot-auction` and `rival-hubs` |
 | `jetrise.language` | Interface language; independent of the career |
 | `jetrise.replay` | Whether the day replay plays; independent of the career |
+| `jetrise.volume`, `jetrise.guided`, `jetrise.lastExportDay` | Volume, guided mode and the export reminder; independent of the career |
+
+`sessionStorage` holds `jetrise-title-seen`, so the title screen opens once per browser session.
 
 `src/save-store.js` is the only module that writes saves. It verifies each write by reading it back, takes a cross-tab lock, and refuses to write if another tab has changed the save since this tab loaded it. A failed write never replaces the current career.
 
@@ -69,7 +77,7 @@ Exported save files bundle the current save, the previous save and the reachable
 Players' careers exist only in their browsers, so these must hold for every change:
 
 - Do not change the value of `SAVE_KEY` or the root `schema: 1` marker.
-- New state must be optional fields that old saves load without. Never rewrite or reinterpret existing fields.
+- New state must be optional fields that old saves load without. Never rewrite or reinterpret existing fields. Examples under `gameplay`: `cycle`, `crew`, `unlocks`, `restructured`, `choices`, `boost`, `achievements` and `tierBest`, each validated in `restoreGame`.
 - Do not renumber route indices or change aircraft registrations.
 - Systems that change accounting must stay opt-in and keep their activation backup and rollback.
 - `tests/fixtures/saves/pre-jet-schema1.json` is a frozen old-format save. It must keep loading; do not regenerate it.
