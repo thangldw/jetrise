@@ -260,3 +260,12 @@ h1,h2,h3{letter-spacing:-.018em}
 .model-lock{width:fit-content;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#14213D;color:#F5B700;font-weight:700;font-size:11px}
 .tier-unlocks{padding:10px 12px;border:2px dashed #14213D55;border-radius:10px;font-size:13px}
 .aircraft-market article .aircraft-silhouette,article>.aircraft-silhouette{width:120px;height:44px;flex-shrink:0}
+.chart-network .map-hub-marker{gap:6px;padding:6px 10px 6px 8px!important}
+.hub-tower{width:20px;height:20px;color:#F5B700}
+.hub-parked{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:1px 6px 1px 2px;border-radius:999px;background:#FBF7EC;color:#14213D;font-weight:700;font-size:11px}.hub-parked svg{width:16px;height:16px;transform:rotate(90deg)}
+.chart-network .network-map-marker .map-marker-dot.major{width:12px!important;height:12px!important;box-shadow:0 0 0 3px #A3216F33!important}
+.chart-network .map-hub-marker .hub-tower{display:block!important;width:20px!important;height:20px!important;flex-shrink:0}
+.chart-network .map-hub-marker .hub-parked{font-size:11px!important;margin-left:4px!important;width:auto!important;height:auto!important;overflow:visible!important}
+.chart-network .map-hub-marker .hub-parked svg{display:block!important;width:16px!important;height:16px!important}
+.chart-network .network-map-marker.map-hub-marker{width:auto!important;max-width:none!important;overflow:visible!important;white-space:nowrap}
+.chart-network .map-hub-marker .hub-parked{display:inline-flex!important;color:#14213D!important;margin-top:0!important}

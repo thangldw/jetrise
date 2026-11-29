@@ -111,4 +111,5 @@ export const messages = {
   'Hãng đã dùng hết lần tái cấu trúc.': {en: 'The one-time restructuring has been used.', ja: '再建はすでに使用済みです。'},
   'Mở khóa ở bậc {0}': {en: 'Unlocks at {0}', ja: '{0}で解放'},
   'Mẫu mới mở khóa: {0}': {en: 'Newly unlocked aircraft: {0}', ja: '新たに解放された機材：{0}'},
+  '{0} máy bay đang đậu': {en: '{0} aircraft parked', ja: '駐機中 {0}機'},
 };
