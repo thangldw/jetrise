@@ -273,3 +273,13 @@ h1,h2,h3{letter-spacing:-.018em}
 .chart-network .weather-icon .replay-weather{fill:#14213D10;stroke:#14213D55;stroke-dasharray:3 3}
 @keyframes weather-drift{50%{transform:translate(2%,-3%)}}
 @media(prefers-reduced-motion:reduce){.chart-network .weather-icon use{animation:none}}
+
+/* Unified chart-paper theme across workspaces */
+.game-shell{--paper:#FBF7EC;--chart-ink:#14213D;--chart-paper:#F1ECDD}
+.game-shell .workspace-main{background:var(--chart-paper)}
+.game-shell .workspace-main h1,.game-shell .workspace-main h2,.game-shell .workspace-main h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.2px}
+.game-shell .workspace-page-heading h1{font-size:clamp(32px,3.4vw,46px)}
+.game-shell .workspace-main .workspace-panel,.game-shell .workspace-main .management-card,.game-shell .workspace-main .guide-tile,.game-shell .workspace-main .guide-quest li,.game-shell .workspace-main .hq-actions button,.game-shell .workspace-main .achievement-grid li{background:var(--paper);border:2px solid var(--chart-ink);box-shadow:0 4px 0 #14213D1a}
+.game-shell .workspace-main .management-tabs button{border:2px solid var(--chart-ink);background:var(--paper);color:var(--chart-ink)}
+.game-shell .workspace-main .management-tabs button[aria-pressed=true],.game-shell .workspace-main .management-tabs button[aria-current=page],.game-shell .workspace-main .management-tabs button[aria-selected=true]{background:var(--chart-ink);color:var(--paper)}
+.game-shell .workspace-main .achievement-grid li:not(.got){border-color:#14213D44;box-shadow:none}
