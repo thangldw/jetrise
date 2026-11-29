@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.1
+
+- "Fuel my next build" is now in the top bar: labelled on wide screens, icon-only when the bar is tight (and on phones).
+
 ## 0.41.0
 
 - "Fuel my next build" button on the title screen (next to the language select) and in Settings; opens a dialog with the Ko-fi and ShopeePay QR codes, localised vi/en/ja.
