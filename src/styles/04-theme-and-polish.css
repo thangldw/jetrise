@@ -183,3 +183,24 @@ h1,h2,h3{letter-spacing:-.018em}
 .chart-network.night-network .geo-plane>svg{mask-image:none}
 .chart-network .geo-caption{display:none}
 .aircraft-emblem.aircraft-emblem-livery{width:168px!important;height:64px!important}
+
+/* HUD: split-flap departure-board readouts */
+.resource.flap-board{background:#1B1E23;border:0;border-radius:10px;padding:6px 10px;gap:12px;box-shadow:0 4px 0 #0006}
+.resource.flap-board .resource-divider{background:#ffffff26}
+.flap{display:inline-flex;gap:2px}.flap i{font:700 18px/1 "Barlow Condensed","Arial Narrow",sans-serif;font-style:normal;color:#F5B700;background:linear-gradient(#2a2e35 50%,#23272d 50%);min-width:15px;height:26px;padding:0 1px;display:inline-grid;place-items:center;border-radius:3px;position:relative}
+.flap i:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000a}.flap i.gap{background:none;min-width:5px}
+
+/* Dock: main sections as a bottom tile bar */
+@media(min-width:900px){
+.game-shell .workspace-nav{position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;padding:10px;background:#0c1a33ee;border:1px solid #ffffff22;border-radius:20px;box-shadow:0 14px 40px #0918364d;backdrop-filter:blur(8px)}
+.game-shell .workspace-nav button{position:relative;flex-direction:column;gap:6px;width:104px;min-height:74px;padding:10px 6px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff1a;color:#dbe4f3;font-size:12px;font-weight:600}
+.game-shell .workspace-nav button:hover{background:#ffffff1f}
+.game-shell .workspace-nav button[aria-current=page]{background:#FBF7EC;color:#14213D;border-color:#FBF7EC}
+.game-shell .workspace-nav button[aria-current=page] svg{color:var(--coral)}
+.workspace-main{padding-bottom:130px}
+}
+.coach-mark{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#FBF7EC;color:#14213D;border:2px solid #14213D;border-radius:10px;padding:8px 12px;font:600 13px/1.2 inherit;font-style:normal;pointer-events:none;animation:coach-bob 1.6s ease-in-out infinite}
+.coach-mark:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#14213D}
+@keyframes coach-bob{50%{transform:translate(-50%,-4px)}}
+@media(max-width:899px){.coach-mark{bottom:auto;top:calc(100% + 10px)}.coach-mark:after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#14213D}}
+@media(prefers-reduced-motion:reduce){.coach-mark{animation:none}}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+
+- HUD: cash and day render as a split-flap departure board.
+- Main sections move to a floating bottom dock of icon tiles (desktop); the header keeps brand, alerts and Run day.
+- Coach mark: a short bobbing pointer above the dock tile for the next core step (open a first route, then schedule aircraft).
+
 ## 0.14.0
 
 - Network map restyled as a daytime aeronautical chart: Natural Earth 1:50m coastlines (simplified), cream land, chart-blue sea and graticule, magenta airways (selected route solid), chart-style markers; night glow and city lights removed.
