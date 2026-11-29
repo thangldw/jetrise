@@ -1,6 +1,7 @@
 import {chooseWeeklyGoal} from './weekly-review.js';
 import {applyDilemma} from './dilemmas.js';
-import {startingCapital,modelLock} from './valuation.js';
+import {startingCapital,modelLock,standing,TIERS} from './valuation.js';
+import {ACHIEVEMENTS,unlockedAchievements} from './achievements.js';
 // Insolvent: no flights left and still unable to pay today's fixed costs, so no day can run.
 export const RESTRUCTURE_SHARE=.15;
 export const insolvent=s=>!!s.setupComplete&&(!s.founding||s.founding.stage==='done')&&!s.tycoon.schedules.length&&s.cash+1e-6<dayCashRequired(forecast(s));
@@ -119,6 +120,13 @@ export const forecast=s=>{
 const forecastDay=s=>{const r=Engine.evaluate(context(s),s.tycoon,s.day),h=dailyHQ(r.slotMarketState?{...s,slotMarket:r.slotMarketState}:s,TYPES,routesFor(s));r.operatingNonfuel=r.nonfuel;Object.assign(r,h);r.maintenancePrepaid=s.hq.maintenancePaid||0;r.recurringMaintenance=s.fleet.flatMap(p=>maintenanceWindows(p,atDay(s.day),atDay(s.day+1)).filter(w=>w.kind==='light'&&w.start>=atDay(s.day)&&(!p.fault||(oneOff(p)?.end??Infinity)<=w.start)).map(w=>({plane:p.id,start:w.start,end:w.end,cost:Math.round(repairCost(s,p.id)*.35)})));r.maintenanceCash=r.recurringMaintenance.reduce((n,w)=>n+w.cost,0);r.maintenanceCost=r.maintenancePrepaid+r.maintenanceCash;r.nonfuel+=h.overhead+r.maintenanceCost;r.profit-=h.overhead+r.maintenanceCost;r.leaseRefunds=s.fleet.reduce((n,p)=>n+(p.lease?.remaining===1?p.lease.deposit:0),0);r.cashDelta+=r.leaseRefunds-r.maintenanceCash-h.overhead-h.principal+h.prepaidRent;return r;};
 export function routeInfo(s,ri,pid){const temp=structuredClone(s),plane=s.fleet.find(p=>p.id===pid),r=routesFor(s)[ri];temp.tycoon.schedules=plane&&plane.hub===r.from&&TYPES[plane.type].range>=r.km?[{id:1,plane:pid,route:ri,start:(s.day-1)%7*24}]:[];const estimate=Engine.evaluate(context(temp),temp.tycoon,temp.day),demand=Engine.demand(context(s),s.tycoon,ri,s.day),capacity=Engine.capacity(context(s),s.tycoon,ri,s.day);return {estimate,demand,capacity,remaining:demand.map((v,i)=>v-capacity[i])};}
 export const dayCashRequired=r=>(r.connections?.refund||0)+(r.advanceRefund||0)+r.nonfuel+(r.prepaidNonfuelDelta||0)+r.fuelPurchase+r.co2Purchase+r.principal-r.prepaidRent-(r.maintenancePrepaid??r.maintenanceCost??0)-(r.disruptionPrepaid||0);
+// Achievements and the best standing tier live in the save (not browser storage), so they travel with exports and a desktop build.
+function recordProgress(s){
+ if(!s.setupComplete)return;
+ const got=unlockedAchievements(s),have=s.gameplay.achievements||[];
+ if(got.some(id=>!have.includes(id)))s.gameplay.achievements=ACHIEVEMENTS.map(a=>a.id).filter(id=>have.includes(id)||got.includes(id));else if(!s.gameplay.achievements)s.gameplay.achievements=have;
+ s.gameplay.tierBest=Math.max(s.gameplay.tierBest||0,TIERS.indexOf(standing(s,typesFor(s)).tier));
+}
 export function transition(current,action){
  if(action.type==='decision-apply'){try{return {game:applyDecisionComparison(current,action.proposal),message:'Đã áp dụng phương án đã so sánh; chưa chạy ngày.',report:null};}catch(error){return {game:current,error:error.message};}}
  const s=structuredClone(current);s.gameplay??=newGameplay(s.day);s.hq.prepaidRent??=0;s.hq.maintenancePaid??=0;const c=context(s),routes=c.routes;let message='',report=null,rows=null;
@@ -234,6 +242,7 @@ export function transition(current,action){
   if(!Number.isFinite(s.cash)||!Number.isFinite(s.hq.prepaidRent)||(report&&['profit','cashDelta','nonfuel'].some(k=>!Number.isFinite(report[k]))))throw Error('Dữ liệu tài chính không hợp lệ. Tải lại phiên trước khi tiếp tục.');
   if(s.cash!==current.cash)s.hq.ledger.unshift({day:current.day,label:message.slice(0,120),amount:action.type==='setup'?100000000:s.cash-current.cash});s.hq.ledger=s.hq.ledger.slice(0,60);
   // Rows of the settled day are handed to the caller for the map replay only; they are never stored in the career.
+  if(['advance','unlock','buy','buy-used','lease','founding-finish','recover-flight'].includes(action.type))recordProgress(s);
   return {game:s,message,report,...(rows?{rows}:{})};
  }catch(e){return {game:current,error:e.message,...(e.advanceRefund?{advanceRefund:e.advanceRefund}:{})};}
 }

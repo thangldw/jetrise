@@ -4,14 +4,11 @@ import {useI18n} from './i18n.jsx';
 import {TIERS,standing,requiredTier} from './valuation.js';
 import {typesFor} from './game.js';
 
-const KEY='jetrise-tier-best';
-const read=()=>{try{const v=Number(localStorage.getItem(KEY));return Number.isFinite(v)&&localStorage.getItem(KEY)!==null?v:null;}catch{return null;}};
-const write=v=>{try{localStorage.setItem(KEY,String(v));}catch{}};
-
 /** Full-screen celebration the first time the airline reaches a higher standing tier. */
 export function TierUp({game}){
  const {t:tx}=useI18n(),s=standing(game,typesFor(game)),index=TIERS.indexOf(s.tier),[shown,setShown]=useState(null),button=useRef(null);
- useEffect(()=>{const best=read();if(best===null){write(index);return;}if(index>best){write(index);setShown(index);window.jetriseAudio?.cue('success');}},[index]);
+ const best=game.gameplay?.tierBest,before=useRef(best??null);
+ useEffect(()=>{if(best===undefined)return;const old=before.current;before.current=best;if(old!==null&&best>old){setShown(best);window.jetriseAudio?.cue('success');}},[best]);
  useEffect(()=>{if(shown!==null)button.current?.focus();},[shown]);
  if(shown===null)return null;
  const tier=TIERS[shown],next=TIERS[shown+1],fresh=game.gameplay?.unlocks?Object.values(typesFor(game)).filter(t=>requiredTier(t)===tier).map(t=>t.name):[];

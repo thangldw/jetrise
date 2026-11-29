@@ -8,3 +8,11 @@ test('achievements derive from state and tolerate missing stats',()=>{
  assert.deepEqual(unlockedAchievements({openedRoutes:[],fleet:[],tycoon:{history:[]}}),[]);
  assert.equal(new Set(ACHIEVEMENTS.map(a=>a.id)).size,ACHIEVEMENTS.length);
 });
+import {createGame,transition,restoreGame} from '../src/game.js';
+test('achievements and best tier are stored in the save and survive restore',()=>{
+ const act=(s,a)=>{const r=transition(s,a);assert(!r.error,r.error);return r.game;};
+ let s=act(createGame(),{type:'setup',name:'Badge Air',logo:'wing',color:'#123abc',origin:'HAN',models:['B38M','B738']});s=act(s,{type:'founding-next'});
+ s=act(s,{type:'unlock',route:3});assert(s.gameplay.achievements.includes('first-route'));assert.equal(s.gameplay.tierBest,0);
+ const back=restoreGame(JSON.stringify(s));assert.deepEqual(back.gameplay.achievements,s.gameplay.achievements);
+ assert.throws(()=>restoreGame(JSON.stringify({...s,gameplay:{...s.gameplay,achievements:['nope']}})));
+});

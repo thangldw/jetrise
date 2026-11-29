@@ -1,3 +1,4 @@
+import {ACHIEVEMENTS} from './achievements.js';
 import {validateChoices} from './dilemmas.js';
 import {validateWeeklyGoal} from './weekly-review.js';
 // Synthetic, deterministic gameplay. No wall-clock rewards or external economy.
@@ -27,6 +28,8 @@ export function restoreGameplay(s,routes){
  const ids=new Set();for(const c of g.contracts){if(!c||typeof c.id!=='string'||c.id.length>60||ids.has(c.id)||!int(c.route,0,routes.length-1)||!s.openedRoutes.includes(c.route)||!int(c.start,1,10006)||!int(c.end,c.start,c.start+6)||!int(c.target,1,10000)||!int(c.fare,1,10000)||!int(c.penalty,0,1e8)||!int(c.bonus,0,1e8)||!int(c.delivered,0,c.target)||!['active','won','lost'].includes(c.status))fail();ids.add(c.id);}
  for(const d of g.decisions)if(!d||!int(d.day,1,s.day)||typeof d.text!=='string'||d.text.length>200)fail();
  validateChoices(g,s.day);
+ if(g.achievements!==undefined&&(!Array.isArray(g.achievements)||g.achievements.length>ACHIEVEMENTS.length||new Set(g.achievements).size!==g.achievements.length||g.achievements.some(id=>!ACHIEVEMENTS.some(a=>a.id===id))))fail();
+ if(g.tierBest!==undefined&&!int(g.tierBest,0,4))fail();
  if(g.restructured!==undefined&&g.restructured!==true)fail();
  validateWeeklyGoal(s);
  return g;
