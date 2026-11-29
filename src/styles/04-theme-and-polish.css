@@ -139,3 +139,11 @@ h1,h2,h3{letter-spacing:-.018em}
 .guide-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);text-align:left;cursor:pointer;color:var(--ink);transition:transform .15s,border-color .15s}.guide-tile:hover,.guide-tile:focus-visible{transform:translateY(-2px);border-color:var(--coral)}.guide-tile svg{color:var(--coral)}.guide-tile b{font-size:14px}.guide-tile small{color:var(--muted);font-size:12px;line-height:1.4}
 .guide-tips ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.guide-tips li{padding:8px 14px;border-radius:999px;background:var(--soft);font-size:12px}
 @media(prefers-reduced-motion:reduce){.guide-tile{transition:none}.guide-tile:hover{transform:none}}
+
+/* Headquarters: HUD-style metrics and shortcut tiles */
+.workspace-metrics>div{position:relative}.workspace-metrics .metric-icon{position:absolute;top:14px;right:14px;color:var(--coral);opacity:.9}
+.hq-actions{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.hq-actions button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.hq-actions button:hover,.hq-actions button:focus-visible{transform:translateY(-2px);border-color:var(--coral);box-shadow:0 8px 20px #09183614}.hq-actions svg{color:var(--coral)}.hq-actions b{font-size:13px}
+.hq-count{position:absolute;top:12px;right:12px;min-width:26px;padding:2px 8px;border-radius:999px;background:var(--midnight);color:#fff;font-size:12px;font-weight:700;text-align:center}
+@media(prefers-reduced-motion:reduce){.hq-actions button{transition:none}.hq-actions button:hover{transform:none}}

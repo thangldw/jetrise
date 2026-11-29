@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0
+
+- Headquarters overview is less text-heavy: KPI cards carry icons, and the four text-only panels (alerts, compare, weekly review, scale) are replaced by one row of icon shortcut tiles with fleet and route counts.
+
 ## 0.11.0
 
 - Strategy office opens on a new "How to play" tab: a four-step game loop with the next step highlighted, a tile per tab explaining its purpose, and quick tips.
