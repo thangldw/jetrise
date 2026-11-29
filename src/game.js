@@ -1,5 +1,9 @@
 import {chooseWeeklyGoal} from './weekly-review.js';
 import {applyDilemma} from './dilemmas.js';
+import {startingCapital} from './valuation.js';
+// Insolvent: no flights left and still unable to pay today's fixed costs, so no day can run.
+export const RESTRUCTURE_SHARE=.15;
+export const insolvent=s=>!!s.setupComplete&&(!s.founding||s.founding.stage==='done')&&!s.tycoon.schedules.length&&s.cash+1e-6<dayCashRequired(forecast(s));
 import {advanceAction,guardAdvanceSales,validateAdvanceSales} from './advance-sales.js';
 import {applyDecisionComparison} from './decision-comparison.js';
 import {enableRivalNetwork,enableRivalHubs,validateRivalNetwork} from './rival-network.js';
@@ -152,6 +156,8 @@ export function transition(current,action){
    const i=(s.tycoon.exceptions||[]).findIndex(e=>e.day===action.day&&e.slot===action.slot);if(i<0)throw Error('Phương án không còn tồn tại.');s.tycoon.exceptions.splice(i,1);message='Đã gỡ phương án riêng lượt; dùng lại lịch tuần. Máy bay lease vẫn được thuê đến khi trả.';logDecision(s,message);
   }else if(action.type==='recover-flight'){
    message=recoverFlight(s,c,action);logDecision(s,message);
+  }else if(action.type==='restructure'){
+   if(!insolvent(s)||s.gameplay.restructured)throw Error('Không thể tái cấu trúc lúc này.');s.cash+=Math.round(startingCapital(s)*RESTRUCTURE_SHARE);s.gameplay.restructured=true;message='Tái cấu trúc: nhà đầu tư rót vốn cứu hãng. Đây là cơ hội duy nhất.';logDecision(s,message);
   }else if(action.type==='dilemma'){
    message=applyDilemma(s,action.id,action.option);logDecision(s,message);
   }else if(action.type==='campaign-claim'){
