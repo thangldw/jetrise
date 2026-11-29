@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.3
+
+- Fix: a recovery wet lease only replaced the one round that was clicked, so the grounded aircraft's other rounds were still cancelled. The leased aircraft now takes over every round the grounded aircraft cannot fly during the 3-day lease (later rounds that day and the next two days), where the leased aircraft is free and within its term.
+
 ## 0.31.2
 
 - Fix: operation metric tiles (ledger, strategy, dialogs) had a card background but no padding; they now have proper padding, sentence-case labels and larger values.
