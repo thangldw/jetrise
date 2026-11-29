@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.0
+
+- An airline with no flights left that cannot pay today's fixed costs is insolvent: a bankruptcy screen replaces the soft-lock.
+- One-time restructuring injects 15% of starting capital (gameplay.restructured, optional and validated); afterwards the only way out is to start over.
+
 ## 0.21.0
 
 - When AI competition is on, rival routes appear on the network map as dotted airways in each rival's colour (offset so shared markets stay visible), with a legend counting markets contested with your network.

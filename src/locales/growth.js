@@ -104,4 +104,9 @@ export const messages = {
   'Chi thưởng': {en: 'Pay the bonus', ja: '賞与を支給'},
   'Để sau': {en: 'Later', ja: '後で'},
   '{0} tuyến cạnh tranh': {en: '{0} contested', ja: '競合 {0} 路線'},
+  'Hãng đã phá sản': {en: 'Your airline is bankrupt', ja: '航空会社が破産しました'},
+  'Không còn chuyến bay và tiền mặt không đủ trả chi phí cố định hôm nay.': {en: 'No flights left, and cash cannot cover today\'s fixed costs.', ja: '運航便がなく、本日の固定費を支払う現金がありません。'},
+  'Tái cấu trúc (+{0})': {en: 'Restructure (+{0})', ja: '再建（+{0}）'},
+  'Nhà đầu tư chỉ cứu hãng một lần.': {en: 'Investors will rescue the airline only once.', ja: '投資家による救済は1回だけです。'},
+  'Hãng đã dùng hết lần tái cấu trúc.': {en: 'The one-time restructuring has been used.', ja: '再建はすでに使用済みです。'},
 };
