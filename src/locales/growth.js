@@ -53,4 +53,6 @@ export const messages = {
   'Lãi tăng khi ghế đầy: chỉnh giá trước, thêm chuyến sau.': {en: 'Profit rises with full seats: tune fares first, add flights later.', ja: '座席が埋まるほど利益増。まず運賃、次に増便。'},
   'Giữ 1 máy bay dự phòng để cứu chuyến khi có sự cố.': {en: 'Keep 1 spare aircraft to rescue flights during incidents.', ja: '障害時の救済用に予備機を1機確保。'},
   'Giai đoạn suy thoái: giảm chuyến, giữ tiền mặt.': {en: 'In a recession: cut flights, keep cash.', ja: '不況期は減便して現金を確保。'},
+  'Mở đường bay đầu tiên': {en: 'Open your first route', ja: '最初の路線を開設'},
+  'Xếp giờ bay cho máy bay': {en: 'Schedule your aircraft', ja: '機材の運航時刻を設定'},
 };
