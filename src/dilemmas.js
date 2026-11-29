@@ -1,0 +1,42 @@
+// Daily dilemmas: about one day in three a deterministic two-option decision appears. Effects are immediate
+// (cash and aircraft wear), so nothing is pending in the save; answered days are kept in gameplay.choices.
+import {startingCapital} from './valuation.js';
+
+const hash = (n, s) => { let h = 2166136261 ^ n; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const unit = s => startingCapital(s) / 1000; // 0.1% of starting capital
+
+export const DILEMMAS = [
+  {id: 'early-check', title: 'Kỹ sư đề xuất kiểm tra sớm', text: 'Kiểm tra toàn đội bay hôm nay giảm hao mòn, nhưng tốn chi phí ngay.',
+    options: [{key: 'accept', label: 'Kiểm tra ngay', cash: -4, wearAll: -5}, {key: 'decline', label: 'Để lịch cũ'}]},
+  {id: 'bulk-deal', title: 'Đại lý lữ hành muốn mua vé số lượng lớn', text: 'Nhận tiền ngay, nhưng phải bay thêm chuyến bổ sung làm máy bay hao mòn.',
+    options: [{key: 'accept', label: 'Bán lô vé', cash: 6, wearAll: 3}, {key: 'decline', label: 'Từ chối'}]},
+  {id: 'charter', title: 'Đội bóng thuê chuyến bay riêng', text: 'Hợp đồng charter trả cao, một máy bay sẽ hao mòn mạnh.',
+    options: [{key: 'accept', label: 'Nhận charter', cash: 9, wearOne: 8}, {key: 'decline', label: 'Từ chối'}]},
+  {id: 'staff-bonus', title: 'Công đoàn đề nghị thưởng nóng', text: 'Thưởng cho tổ bay giúp họ cẩn thận hơn: máy bay ít hao mòn hơn.',
+    options: [{key: 'accept', label: 'Chi thưởng', cash: -3, wearAll: -3}, {key: 'decline', label: 'Để sau'}]},
+];
+
+/** Today's dilemma, or null when none is due or it was already answered. */
+export function dilemmaFor(s) {
+  if (s.day < 3 || !s.fleet.length || s.gameplay?.choices?.some(c => c.day === s.day)) return null;
+  const h = hash(s.day, s.airline?.name || '');
+  if (h % 3) return null;
+  const d = DILEMMAS[(h >>> 4) % DILEMMAS.length], u = unit(s);
+  return {...d, day: s.day, options: d.options.map(o => ({...o, amount: Math.round((o.cash || 0) * u)}))};
+}
+
+/** Applies the chosen option in place and records it. Throws when the option is not on offer today. */
+export function applyDilemma(s, id, key) {
+  const d = dilemmaFor(s), o = d?.id === id && d.options.find(x => x.key === key);
+  if (!o) throw Error('Quyết định này không còn hiệu lực.');
+  s.cash += o.amount;
+  if (o.wearAll) for (const p of s.fleet) p.wear = Math.max(0, Math.min(100, p.wear + o.wearAll));
+  if (o.wearOne) { const p = [...s.fleet].sort((a, b) => a.wear - b.wear)[0]; p.wear = Math.min(100, p.wear + o.wearOne); }
+  s.gameplay.choices = [{day: s.day, id, option: key}, ...(s.gameplay.choices || [])].slice(0, 40);
+  return d.title + ': ' + o.label;
+}
+
+export function validateChoices(g, day) {
+  if (g.choices === undefined) return;
+  if (!Array.isArray(g.choices) || g.choices.length > 40 || g.choices.some(c => !c || !Number.isInteger(c.day) || c.day < 1 || c.day > day || !DILEMMAS.some(d => d.id === c.id && d.options.some(o => o.key === c.option)))) throw Error('Invalid gameplay progress');
+}

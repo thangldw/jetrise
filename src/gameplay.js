@@ -1,3 +1,4 @@
+import {validateChoices} from './dilemmas.js';
 import {validateWeeklyGoal} from './weekly-review.js';
 // Synthetic, deterministic gameplay. No wall-clock rewards or external economy.
 export const RESEARCH_FEE = 5000;
@@ -25,6 +26,7 @@ export function restoreGameplay(s,routes){
  if(g.stats.profitableRoutes.some(i=>!int(i,0,routes.length-1))||g.stats.hubs.some(h=>typeof h!=='string'||h.length!==3))fail();
  const ids=new Set();for(const c of g.contracts){if(!c||typeof c.id!=='string'||c.id.length>60||ids.has(c.id)||!int(c.route,0,routes.length-1)||!s.openedRoutes.includes(c.route)||!int(c.start,1,10006)||!int(c.end,c.start,c.start+6)||!int(c.target,1,10000)||!int(c.fare,1,10000)||!int(c.penalty,0,1e8)||!int(c.bonus,0,1e8)||!int(c.delivered,0,c.target)||!['active','won','lost'].includes(c.status))fail();ids.add(c.id);}
  for(const d of g.decisions)if(!d||!int(d.day,1,s.day)||typeof d.text!=='string'||d.text.length>200)fail();
+ validateChoices(g,s.day);
  validateWeeklyGoal(s);
  return g;
 }

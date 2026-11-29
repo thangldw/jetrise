@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0
+
+- About one day in three (from day 3) a two-option decision card appears on the HQ overview: early fleet check, bulk ticket block, sports charter or crew bonus. Effects are immediate (cash and aircraft wear), scaled to starting capital, deterministic per day, and recorded in gameplay.choices (optional, validated on restore; older saves load unchanged).
+
 ## 0.19.0
 
 - Reaching a higher airline standing tier for the first time shows a full-screen promotion card with confetti, a chime and the next tier goal.
