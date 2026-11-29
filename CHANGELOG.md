@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.4
+
+- Fix: the top bar of founding steps 2 and 3 (fleet, first route) was dark with dark text. It is now a light sticky bar; cards and buttons on those steps follow the new look.
+
 ## 0.31.3
 
 - Fix: a recovery wet lease only replaced the one round that was clicked, so the grounded aircraft's other rounds were still cancelled. The leased aircraft now takes over every round the grounded aircraft cannot fly during the 3-day lease (later rounds that day and the next two days), where the leased aircraft is free and within its term.

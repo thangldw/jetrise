@@ -182,3 +182,16 @@ dialog::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px)}
 .operation-metrics small{font-size:11px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;margin-bottom:4px}
 .operation-metrics strong{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--ink)}
 dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
+
+/* Founding steps 2–3: light top bar (was dark with dark text) */
+.launch-office{background:var(--soft)}
+.launch-top{background:color-mix(in srgb,var(--paper) 92%,transparent);border-bottom:1px solid var(--line);color:var(--ink);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.launch-top .brand,.launch-top .brand>span{color:var(--ink)}
+.launch-top .launch-treasury,.launch-top .launch-treasury small,.launch-top .launch-treasury b,.launch-top .launch-treasury strong,.launch-top .launch-treasury span{color:var(--ink)}
+.launch-top .launch-treasury small,.launch-top .launch-treasury span:first-child{color:var(--muted)}
+.launch-top .founding-roadmap li{color:var(--muted)}.launch-top .founding-roadmap [aria-current=step]{color:var(--ink)}
+.launch-top .founding-roadmap .done b{background:var(--green);border-color:var(--green);color:#fff}
+.launch-top .language-select{background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink)}.launch-top .language-select select{color:var(--ink);background:none;border:0}
+.launch-office .button.primary{background:linear-gradient(135deg,var(--go1),var(--go2));border:0;color:#fff;border-radius:14px;box-shadow:0 10px 24px rgba(255,90,54,.3)}
+.launch-office .management-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.launch-office h1,.launch-office h2,.launch-office h3{font-family:var(--font);font-weight:800;letter-spacing:-.5px}
