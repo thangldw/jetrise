@@ -211,3 +211,11 @@ h1,h2,h3{letter-spacing:-.018em}
 .cash-pop.loss{background:#B42318}
 @keyframes cash-rise{0%{opacity:0;transform:translateY(-6px) scale(.8)}12%{opacity:1;transform:translateY(0) scale(1.08)}70%{opacity:1;transform:translateY(10px)}100%{opacity:0;transform:translateY(22px)}}
 @media(prefers-reduced-motion:reduce){.flap i:not(.gap),.cash-pop{animation:none}.cash-pop{opacity:0}}
+
+/* Fleet cards as flight-progress strips */
+.fleet-workspace-card{border:2px solid #14213D!important;border-left:10px solid var(--coral)!important;border-radius:10px!important;background:#FBF7EC!important;box-shadow:0 4px 0 #14213D1f!important}
+.fleet-workspace-card .aircraft-emblem-livery{background:transparent!important;border:0!important;border-right:2px dashed #14213D55!important;border-radius:0!important}
+.fleet-workspace-card h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.5px}
+.fleet-week{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0;padding:0}
+.fleet-week li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:6px;background:#E9E2CC;color:#6b6450}
+.fleet-week li.on{background:#14213D;color:#FBF7EC}.fleet-week small{font-size:10px;font-weight:600}.fleet-week b{font-size:14px;min-height:16px}
