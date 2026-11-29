@@ -1,12 +1,13 @@
 import React,{useEffect,useRef} from 'react';
 import {Play,BookOpen} from '@phosphor-icons/react';
 import {useI18n,LanguageSelect} from './i18n.jsx';
-import {WORLD_LAND} from './data/world-land.js';
+import {useWorldLand} from './use-world-land.js';
 import {JET_DEFS} from './GeoNetwork.jsx';
 
 // Title card over a chart-style map of East Asia; one jet crosses the screen. Shown once per browser session.
 const VIEW='690 150 150 90';
 export function TitleScreen({game,onStart,onGuide}){
+ const WORLD_LAND=useWorldLand();
  const {t:tx}=useI18n(),start=useRef(null),fresh=!game.setupComplete||(game.founding&&game.founding.stage!=='done');
  useEffect(()=>{start.current?.focus();},[]);
  return <div className="title-screen">

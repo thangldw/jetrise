@@ -1,7 +1,7 @@
 import {useI18n} from './i18n.jsx';
 import React,{useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {AirplaneTilt,GlobeHemisphereEast,ListBullets,MapPin} from '@phosphor-icons/react';
-import {WORLD_LAND} from './data/world-land.js';
+import {useWorldLand} from './use-world-land.js';
 import {airportList,getAirport} from './network.js';
 import {frameNetwork} from './map-framing.js';
 import {clusterMapMarkers} from './map-markers.js';
@@ -27,6 +27,7 @@ function useGameClock(){
 }
 
 export function GeoNetwork({game,routes,route,setRoute,lastProfits}){
+ const WORLD_LAND=useWorldLand();
  const {t:tx,locale,airportLabel}=useI18n();
  const[aspect,setAspect]=useState(2);
  const[global,setGlobal]=useState(false),uid=useId().replace(/:/g,''),r=routes[route],origin=getAirport(game,r.from),destination=getAirport(game,r.to),visible=routes.map((r,i)=>({r,i})).filter(({r,i})=>r.from===origin.iata&&(game.openedRoutes.includes(i)||i===route)),frame=frameNetwork([origin,...visible.map(({r})=>getAirport(game,r.to))],origin,global,aspect),{box}=frame,hub=frame.point(origin),rawHub=frame.raw(origin);
