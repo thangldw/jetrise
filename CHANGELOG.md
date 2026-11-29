@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.1
+
+- Fix: the operations banner heading was dark text on a dark background. Headings now inherit their container's colour, and the banner uses the blue-violet gradient with white text.
+
 ## 0.31.0
 
 - Network map fills the stage on desktop with the route panel floating over it; the regional view is framed to the element's aspect ratio, so the map is no longer stretched.

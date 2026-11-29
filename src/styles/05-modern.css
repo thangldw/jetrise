@@ -43,7 +43,7 @@ body,button,input,select,textarea{font-family:var(--font)}
 
 /* Surfaces and type */
 .game-shell .workspace-main{background:transparent;max-width:1480px;margin:0 auto;padding-left:24px;padding-right:24px}
-.game-shell .workspace-main h1,.game-shell .workspace-main h2,.game-shell .workspace-main h3,.game-shell .workspace-main h4{font-family:var(--font);font-weight:800;letter-spacing:-.4px;color:var(--ink)}
+.game-shell .workspace-main h1,.game-shell .workspace-main h2,.game-shell .workspace-main h3,.game-shell .workspace-main h4{font-family:var(--font);font-weight:800;letter-spacing:-.4px}
 .game-shell .workspace-page-heading h1{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.8px}
 .game-shell .workspace-main .workspace-panel,.game-shell .workspace-main .management-card,.game-shell .workspace-main .guide-tile,.game-shell .workspace-main .guide-quest li,.game-shell .workspace-main .hq-actions button,.game-shell .workspace-main .achievement-grid li,.game-shell .workspace-main .fleet-workspace-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .game-shell .management-tabs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;background:color-mix(in srgb,var(--ink) 7%,var(--soft));border:0;border-radius:14px}
@@ -172,3 +172,7 @@ dialog::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px)}
 .onboarding .button.primary{background:linear-gradient(135deg,var(--go1),var(--go2));border:0;color:#fff;border-radius:14px;box-shadow:0 10px 24px rgba(255,90,54,.3)}
 .onboarding input,.onboarding select{border-radius:12px;border:1px solid var(--line)}
 .onboarding .language-select{background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink)}.onboarding .language-select select{color:var(--ink);background:none;border:0}
+
+/* Dark banners keep light text: headings inherit the banner colour instead of the page ink */
+.game-shell .workspace-main .command-banner{background:linear-gradient(135deg,#1677FF,#7C5CFF);border:0;border-radius:20px;color:#fff}
+.game-shell .workspace-main .command-banner h1,.game-shell .workspace-main .command-banner h2,.game-shell .workspace-main .command-banner p,.game-shell .workspace-main .command-banner small,.game-shell .workspace-main .command-banner span{color:#fff}
