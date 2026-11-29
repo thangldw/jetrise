@@ -231,3 +231,4 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .schedule-bars{display:flex;align-items:flex-end;gap:4px;height:32px;margin-top:auto}.schedule-bars i{flex:1;border-radius:3px;background:var(--green)}.schedule-bars i.loss{background:#E11D48}
 .route-tiles b.positive{color:var(--green)}.route-tiles b.negative{color:#E11D48}
 @media(max-width:700px){.schedule-quick{grid-template-columns:1fr}}
+.per-day-choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.per-day-choice>span{font-size:13px;font-weight:600;color:var(--muted)}

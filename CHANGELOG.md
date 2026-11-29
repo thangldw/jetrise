@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.0
+
+- The auto-scheduler takes a per-route daily maximum of 1, 2 or 3 departures (default 1), chosen next to the rebuild/keep toggle. Departures on the same route stay at least 2 hours apart, so spare aircraft can be used when there are few routes.
+
 ## 0.35.0
 
 - Three new daily decisions change network demand for a few days: an ad campaign (+8% for 5 days), a rival fare cut (match for +5%, or hold fares and lose 5%, for 4 days) and a festival (+10% for 3 days). The running effect is stored as gameplay.boost (optional, validated) and applied in the demand model.

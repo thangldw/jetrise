@@ -61,3 +61,9 @@ test('automatic plan uses fixed departure times on weekday patterns and never re
  for(const t of times.values())assert(t.size<=4,'few distinct daily times per plane and route');
  for(const x of added)for(const y of added)if(x!==y&&x.route===y.route)assert.notEqual(Math.floor(x.start/24),Math.floor(y.start/24),'one departure per route per day');
 });
+
+test('auto plan honours the chosen maximum departures per route per day',()=>{
+ const s=founding(),count=p=>{const m=new Map();for(const x of p.state.schedules.slice(s.tycoon.schedules.length)){const k=x.route+'|'+Math.floor(x.start/24);m.set(k,(m.get(k)||0)+1);}return Math.max(0,...m.values());};
+ const one=proposeSchedule(context(s),s.tycoon),two=proposeSchedule(context(s),s.tycoon,{perDay:2});
+ assert.equal(count(one),1);assert(count(two)<=2);assert(two.added>=one.added);
+});

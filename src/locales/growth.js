@@ -142,4 +142,6 @@ export const messages = {
   'Thêm nhân viên mặt đất và quầy vé để đón lượng khách tăng trong 3 ngày.': {en: 'Add ground staff and counters to capture three days of extra travellers.', ja: '地上係員とカウンターを増やし、3日間の旅行需要を取り込みます。'},
   'Tăng cường phục vụ': {en: 'Staff up', ja: '体制を強化'},
   'Giữ nguyên': {en: 'Leave as is', ja: '現状維持'},
+  'Tối đa mỗi tuyến / ngày': {en: 'Max per route / day', ja: '1路線あたり1日の上限'},
+  '{0} chuyến': {en: '{0} flights', ja: '{0}便'},
 };
