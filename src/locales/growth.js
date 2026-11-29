@@ -112,4 +112,7 @@ export const messages = {
   'Mở khóa ở bậc {0}': {en: 'Unlocks at {0}', ja: '{0}で解放'},
   'Mẫu mới mở khóa: {0}': {en: 'Newly unlocked aircraft: {0}', ja: '新たに解放された機材：{0}'},
   '{0} máy bay đang đậu': {en: '{0} aircraft parked', ja: '駐機中 {0}機'},
+  'Xây hãng bay của bạn, từ 2 máy bay đến toàn cầu.': {en: 'Build your airline, from two aircraft to the whole world.', ja: '2機から世界へ。あなたの航空会社を築こう。'},
+  'Lập hãng mới': {en: 'Found an airline', ja: '航空会社を設立'},
+  'Tiếp tục {0}': {en: 'Continue {0}', ja: '{0}を続ける'},
 };

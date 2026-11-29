@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0
+
+- A title screen opens each browser session: JetRise wordmark over a chart-style map with a magenta airway and a jet crossing the screen, Continue / Found an airline, How to play, and language choice. Static under reduced motion.
+
 ## 0.26.0
 
 - All workspaces share the chart look: paper background, cream panels with ink borders and offset shadow, ink pill tabs, and Barlow Condensed headings.

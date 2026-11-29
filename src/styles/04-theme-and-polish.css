@@ -283,3 +283,16 @@ h1,h2,h3{letter-spacing:-.018em}
 .game-shell .workspace-main .management-tabs button{border:2px solid var(--chart-ink);background:var(--paper);color:var(--chart-ink)}
 .game-shell .workspace-main .management-tabs button[aria-pressed=true],.game-shell .workspace-main .management-tabs button[aria-current=page],.game-shell .workspace-main .management-tabs button[aria-selected=true]{background:var(--chart-ink);color:var(--paper)}
 .game-shell .workspace-main .achievement-grid li:not(.got){border-color:#14213D44;box-shadow:none}
+
+/* Title screen */
+.title-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#BCDCE2}
+.title-map{position:absolute;inset:0;width:100%;height:100%}
+.title-jet{position:absolute;width:120px;height:120px;left:-140px;top:62%;transform:rotate(60deg);animation:title-fly 9s linear infinite;filter:drop-shadow(10px 14px 0 #14213D22)}
+@keyframes title-fly{0%{left:-140px;top:70%}100%{left:calc(100% + 140px);top:18%}}
+.title-card{position:relative;text-align:center;padding:36px 44px 30px;background:#FBF7EC;border:3px solid #14213D;border-radius:24px;box-shadow:0 10px 0 #14213D;max-width:calc(100vw - 32px)}
+.title-card h1{margin:0;font:700 clamp(64px,10vw,120px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;color:#14213D;letter-spacing:-1px}
+.title-card>p{margin:10px 0 24px;color:#4b5a74;font-size:16px}
+.title-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.title-actions .button{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;font-size:16px}
+.title-play{font-size:18px!important;box-shadow:0 5px 0 #14213D}
+.title-lang{margin-top:18px;display:flex;justify-content:center}
+@media(prefers-reduced-motion:reduce){.title-jet{animation:none;left:62%;top:22%}}
