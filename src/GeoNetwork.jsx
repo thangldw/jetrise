@@ -27,9 +27,10 @@ function useGameClock(){
 
 export function GeoNetwork({game,routes,route,setRoute}){
  const {t:tx,locale,airportLabel}=useI18n();
- const[global,setGlobal]=useState(false),uid=useId().replace(/:/g,''),r=routes[route],origin=getAirport(game,r.from),destination=getAirport(game,r.to),visible=routes.map((r,i)=>({r,i})).filter(({r,i})=>r.from===origin.iata&&(game.openedRoutes.includes(i)||i===route)),frame=frameNetwork([origin,...visible.map(({r})=>getAirport(game,r.to))],origin,global),{box}=frame,hub=frame.point(origin),rawHub=frame.raw(origin);
+ const[aspect,setAspect]=useState(2);
+ const[global,setGlobal]=useState(false),uid=useId().replace(/:/g,''),r=routes[route],origin=getAirport(game,r.from),destination=getAirport(game,r.to),visible=routes.map((r,i)=>({r,i})).filter(({r,i})=>r.from===origin.iata&&(game.openedRoutes.includes(i)||i===route)),frame=frameNetwork([origin,...visible.map(({r})=>getAirport(game,r.to))],origin,global,aspect),{box}=frame,hub=frame.point(origin),rawHub=frame.raw(origin);
  const plane=useRef(null),pickerButton=useRef(null),[size,setSize]=useState({w:400,h:240}),[picker,setPicker]=useState(null);
- useLayoutEffect(()=>{const observer=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width&&height)setSize({w:width,h:height});});observer.observe(plane.current);return()=>observer.disconnect();},[]);
+ useLayoutEffect(()=>{const observer=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width&&height){setSize({w:width,h:height});setAspect(Math.max(1,Math.min(3,Math.round(width/height*20)/20)));}});observer.observe(plane.current);return()=>observer.disconnect();},[]);
  const markers=clusterMapMarkers([{id:'hub-'+origin.iata,hub:true,...hub},...visible.map(({r,i})=>({id:'route-'+i,index:i,...frame.point(getAirport(game,r.to))}))],size.w,size.h);
  const openPicker=(event,indices=null)=>setPicker({indices,returnTo:event.currentTarget});
  const lights=airportList(game).filter(a=>a.major).map(a=>({...frame.raw(a),iata:a.iata})).filter(p=>p.x>box.x&&p.x<box.x+box.w&&p.y>box.y&&p.y<box.y+box.h).slice(0,320);
