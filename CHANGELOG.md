@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.2
+
+- README, GAMEPLAY, DESIGN and ARCHITECTURE updated for everything shipped since 0.10: founding scenarios, tier unlocks, fixed-timetable scheduler, progression and daily decisions, insolvency, the light theme, new modules and storage keys. New screenshots (title, network, headquarters).
+
 ## 0.41.1
 
 - "Fuel my next build" is now in the top bar: labelled on wide screens, icon-only when the bar is tight (and on phones).

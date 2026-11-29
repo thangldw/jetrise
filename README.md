@@ -1,28 +1,31 @@
-# JETRISE
+# JetRise
 
-JETRISE is a single-player airline-management game that runs entirely in the browser. Found an airline, buy and configure aircraft, open routes, build a weekly timetable, then run the airline one day at a time and reinvest what it earns.
+JetRise is a single-player airline-management game that runs entirely in the browser. Found an airline, buy and configure aircraft, open routes, build a weekly timetable, then run the airline one day at a time and reinvest what it earns.
 
-**[Play it on GitHub Pages](https://thangldw.github.io/jetrise/)** — no account, no install.
+**[Play it on GitHub Pages](https://thangldw.github.io/jetrise/)**. No account, no install.
 
-![Network workspace: route map with the home hub and three opened routes](docs/screenshot-network.png)
+![Title screen: the JetRise wordmark over a map centred on the player's home region](docs/screenshot-title.png)
 
 ## What is in the game
 
-- **Founding.** Pick a home airport from about 4,000 real airports, name the airline, choose a logo and colour, and start with $100 million and two aircraft.
-- **Fleet.** Thirteen Airbus, Boeing and Embraer types to buy new, buy used or lease, each with its own cabin layout, amenities and livery.
-- **Network.** Open routes from your hubs on a world map; passenger demand per airport pair is finite and shared by every flight on the route.
-- **Schedule.** A repeating 168-hour weekly timetable with 15-minute departures, maintenance windows and an automatic schedule proposal you can preview before applying.
-- **Operations.** Advance one day at a time: flights are settled, aircraft wear, faults ground planes, and the daily report separates profit from cash flow.
+- **Founding.** Start from a scenario for your own market (detected from timezone and language, with no network lookup) or pick any of about 4,000 real airports. Name the airline, choose a logo and colour, and start with $100 million and two aircraft.
+- **Fleet.** Nineteen Airbus, Boeing and Embraer types to buy new, buy used or lease, each with its own cabin layout, amenities and livery. Larger types unlock as the airline grows.
+- **Network.** Open routes from your hubs on a world map. Passenger demand per airport pair is finite and shared by every flight on the route; after each day the map shows what every route earned.
+- **Schedule.** A repeating weekly timetable with maintenance windows. The automatic scheduler proposes fixed daily departure times that you preview before applying.
+- **Operations.** Advance one day at a time: flights are settled, aircraft wear, faults ground planes, and a replay of the day plays on the map before the report opens.
+- **Progression.** Five standing tiers from start-up to global carrier, a chapter for each, achievements, and occasional two-option decisions that change cash, wear or demand.
 - **Strategy.** Optional layers you switch on when you want them: two AI rival airlines with three difficulty levels, contracts, market events, connecting passengers, airport slot rights, disruption recovery and customer loyalty.
 - **Languages.** Vietnamese, English and Japanese, switchable at any time.
 
 All prices, demand and operating costs are synthetic game values, not real airline data. The rivals are local AI, not other players. See [docs/GAMEPLAY.md](docs/GAMEPLAY.md) for the full rules.
 
-![Headquarters workspace on day one with the first-flight checklist](docs/screenshot-headquarters.png)
+![Network workspace: route map with the home hub, two routes and the route panel](docs/screenshot-network.png)
+
+![Headquarters on day two with the first chapter and the day's forecast](docs/screenshot-headquarters.png)
 
 ## How it works
 
-JETRISE is a static React site. There is no backend, account or telemetry: the simulation runs in the browser, heavier forecasts run in a Web Worker, and the career is saved in the browser's `localStorage`. The Save Manager exports and imports a career as a JSON file, which is the only way to move it between browsers or devices.
+JetRise is a static React site. There is no backend, account or telemetry: the simulation runs in the browser, heavier forecasts run in a Web Worker, and the career is saved in the browser's `localStorage`. The Save Manager exports and imports a career as a JSON file, which is the only way to move it between browsers or devices.
 
 ## Run it locally
 
@@ -40,14 +43,20 @@ npm test       # full test suite
 | --- | --- |
 | [docs/GAMEPLAY.md](docs/GAMEPLAY.md) | Game rules and systems, and what is deliberately not simulated |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code layout, state model, save format and compatibility rules |
-| [docs/DESIGN.md](docs/DESIGN.md) | Interface structure and interaction conventions |
+| [docs/DESIGN.md](docs/DESIGN.md) | Interface structure, visual language and interaction conventions |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Setup, tests, long-run validation and publishing to GitHub Pages |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Engine features that shipped as opt-in layers, and what is still open |
 | [docs/airport-display-names/](docs/airport-display-names/) | Sources and per-field provenance for localized airport names |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+
+## Support
+
+The game is free. The "Fuel my next build" button on the title screen, in the top bar and in Settings opens the voluntary support options (Ko-fi and ShopeePay).
 
 ## License and credits
 
 Code is released under the [Apache License 2.0](LICENSE).
 
-Airport data comes from [OurAirports](https://ourairports.com/data/) (public domain). Localized airport and city names are adapted from [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and Wikidata (CC0). The world outline comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain). Icons are [Phosphor Icons](https://phosphoricons.com/) (MIT).
+Airport data comes from [OurAirports](https://ourairports.com/data/) (public domain). Localized airport and city names are adapted from [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and Wikidata (CC0). The world outline comes from [Natural Earth](https://www.naturalearthdata.com/) (public domain). Icons are [Phosphor Icons](https://phosphoricons.com/) (MIT). The interface typeface is Be Vietnam Pro ([SIL Open Font License 1.1](src/assets/fonts/OFL-be-vietnam-pro.txt)), self-hosted.
 
-Aircraft type names are used descriptively; JETRISE is not affiliated with or endorsed by any aircraft manufacturer or airline.
+Aircraft type names are used descriptively; JetRise is not affiliated with or endorsed by any aircraft manufacturer or airline.
