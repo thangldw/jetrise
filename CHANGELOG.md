@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.0
+
+- The low drone is replaced by synthesised background music while sound is on: a slow four-chord pad with a bass note and a sparse high arpeggio, scheduled ahead of the audio clock. No audio files are added; it pauses during the day replay and follows the volume setting.
+
 ## 0.39.0
 
 - After a day closes, each destination marker on the network map pops a chip with that route's profit for the day (green gain, red loss, compact figures). The chips stay until the next day closes; they are session-only, built from the day's settlement rows.
