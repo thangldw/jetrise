@@ -109,4 +109,6 @@ export const messages = {
   'Tái cấu trúc (+{0})': {en: 'Restructure (+{0})', ja: '再建（+{0}）'},
   'Nhà đầu tư chỉ cứu hãng một lần.': {en: 'Investors will rescue the airline only once.', ja: '投資家による救済は1回だけです。'},
   'Hãng đã dùng hết lần tái cấu trúc.': {en: 'The one-time restructuring has been used.', ja: '再建はすでに使用済みです。'},
+  'Mở khóa ở bậc {0}': {en: 'Unlocks at {0}', ja: '{0}で解放'},
+  'Mẫu mới mở khóa: {0}': {en: 'Newly unlocked aircraft: {0}', ja: '新たに解放された機材：{0}'},
 };

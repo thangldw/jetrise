@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.23.0
+
+- New careers (gameplay.unlocks, set at founding) unlock larger aircraft as the airline climbs standing tiers: up to 200 cabin units at start-up, 260 regional, 350 national, 450 continental, all at global. Existing careers are not gated.
+- The aircraft market shows each model's side-view art and a lock badge with the tier needed; the promotion card lists models newly unlocked.
+
 ## 0.22.0
 
 - An airline with no flights left that cannot pay today's fixed costs is insolvent: a bankruptcy screen replaces the soft-lock.

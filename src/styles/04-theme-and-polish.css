@@ -257,3 +257,6 @@ h1,h2,h3{letter-spacing:-.018em}
 /* Cash crisis and bankruptcy */
 .bankrupt .tier-medal{background:radial-gradient(circle at 35% 30%,#f3b0a8,#B42318 60%,#7a1810);color:#fff}
 .bankrupt-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.bankrupt-note{margin:14px 0 0!important;font-size:12px}
+.model-lock{width:fit-content;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:#14213D;color:#F5B700;font-weight:700;font-size:11px}
+.tier-unlocks{padding:10px 12px;border:2px dashed #14213D55;border-radius:10px;font-size:13px}
+.aircraft-market article .aircraft-silhouette,article>.aircraft-silhouette{width:120px;height:44px;flex-shrink:0}
