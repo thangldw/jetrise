@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.0
+
+- Five new daily decisions: a luxury tour charter (+cash, extra wear on one aircraft), an air show stand (6-day demand lift), a cabin refresh (7-day lift), school holidays with family fares (4-day lift) and weekend mechanic overtime (fleet-wide wear reduction). All use the existing effect types, so saves and validation are unchanged; localised vi/en/ja. Twelve decisions in total.
+
 ## 0.41.2
 
 - README, GAMEPLAY, DESIGN and ARCHITECTURE updated for everything shipped since 0.10: founding scenarios, tier unlocks, fixed-timetable scheduler, progression and daily decisions, insolvency, the light theme, new modules and storage keys. New screenshots (title, network, headquarters).

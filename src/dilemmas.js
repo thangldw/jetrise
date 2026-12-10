@@ -20,6 +20,16 @@ export const DILEMMAS = [
     options: [{key: 'accept', label: 'Khuyến mãi theo', cash: -3, boost: {days: 4, factor: 1.05}}, {key: 'decline', label: 'Giữ giá', boost: {days: 4, factor: .95}}]},
   {id: 'festival', title: 'Lễ hội lớn sắp diễn ra', text: 'Thêm nhân viên mặt đất và quầy vé để đón lượng khách tăng trong 3 ngày.',
     options: [{key: 'accept', label: 'Tăng cường phục vụ', cash: -2, boost: {days: 3, factor: 1.1}}, {key: 'decline', label: 'Giữ nguyên'}]},
+  {id: 'vip-tour', title: 'Đoàn du lịch cao cấp muốn đặt trọn một chuyến', text: 'Trả giá cao cho một chuyến riêng, nhưng máy bay được chọn sẽ phải bay thêm.',
+    options: [{key: 'accept', label: 'Nhận đoàn', cash: 7, wearOne: 6}, {key: 'decline', label: 'Từ chối'}]},
+  {id: 'airshow', title: 'Triển lãm hàng không mời hãng tham gia', text: 'Một gian trưng bày tốn tiền, nhưng tên hãng xuất hiện khắp nơi trong gần một tuần.',
+    options: [{key: 'accept', label: 'Thuê gian trưng bày', cash: -4, boost: {days: 6, factor: 1.06}}, {key: 'decline', label: 'Bỏ qua'}]},
+  {id: 'cabin-refresh', title: 'Xưởng nội thất chào gói làm mới khoang khách', text: 'Ghế và đèn mới làm khách thích hơn suốt một tuần.',
+    options: [{key: 'accept', label: 'Làm mới khoang', cash: -6, boost: {days: 7, factor: 1.07}}, {key: 'decline', label: 'Để sau'}]},
+  {id: 'school-holiday', title: 'Kỳ nghỉ của học sinh bắt đầu', text: 'Mở gói vé gia đình để đón các gia đình đi chơi trong vài ngày tới.',
+    options: [{key: 'accept', label: 'Mở vé gia đình', cash: -2, boost: {days: 4, factor: 1.09}}, {key: 'decline', label: 'Giữ nguyên'}]},
+  {id: 'mechanic-overtime', title: 'Thợ máy đề nghị làm thêm giờ cuối tuần', text: 'Trả tiền làm thêm để bảo dưỡng sâu toàn đội bay.',
+    options: [{key: 'accept', label: 'Duyệt làm thêm', cash: -3, wearAll: -4}, {key: 'decline', label: 'Để lịch cũ'}]},
 ];
 /** Demand multiplier from the last dilemma choice, while it is still running. */
 export const choiceBoost = (gameplay, day) => { const b = gameplay?.boost; return b && day >= b.from && day <= b.until ? b.factor : 1; };
