@@ -42,6 +42,12 @@ export const DILEMMAS = [
     options: [{key: 'accept', label: 'Phục vụ đặc sản', cash: -2, boost: {days: 4, factor: 1.07}}, {key: 'decline', label: 'Giữ thực đơn cũ'}]},
   {id: 'hangar-cleanup', title: 'Đội kỹ thuật muốn tổng vệ sinh nhà chứa máy bay', text: 'Một ngày dọn dẹp giúp bảo dưỡng nhanh hơn và máy bay bền hơn.',
     options: [{key: 'accept', label: 'Tổng vệ sinh', cash: -2, wearAll: -2}, {key: 'decline', label: 'Để sau'}]},
+  {id: 'kids-wings', title: 'Phi hành đoàn muốn tặng huy hiệu đôi cánh cho hành khách nhí', text: 'Trẻ em thích mê, cả gia đình sẽ chọn hãng bay của bạn.',
+    options: [{key: 'accept', label: 'Tặng huy hiệu', cash: -1, boost: {days: 5, factor: 1.05}}, {key: 'decline', label: 'Không cần'}]},
+  {id: 'cargo-rush', title: 'Một hãng thương mại điện tử cần chở gấp hàng mùa sale', text: 'Tiền về nhanh, nhưng một máy bay phải chạy hết công suất.',
+    options: [{key: 'accept', label: 'Nhận đơn hàng', cash: 5, wearOne: 4}, {key: 'decline', label: 'Từ chối'}]},
+  {id: 'sunrise-flight', title: 'Marketing đề xuất chuyến bay ngắm bình minh', text: 'Ảnh đẹp lan khắp mạng xã hội trong gần một tuần.',
+    options: [{key: 'accept', label: 'Bay ngắm bình minh', cash: -3, boost: {days: 6, factor: 1.06}}, {key: 'decline', label: 'Để sau'}]},
 ];
 /** Demand multiplier from the last dilemma choice, while it is still running. */
 export const choiceBoost = (gameplay, day) => { const b = gameplay?.boost; return b && day >= b.from && day <= b.until ? b.factor : 1; };
