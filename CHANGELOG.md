@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.0
+
+- Three more daily decisions (21 in total): junior wings badges for young passengers (5-day demand lift), a sale-season cargo rush (+cash, extra wear on one aircraft) and a sunrise sightseeing flight (6-day lift). Existing effect types only; localised vi/en/ja.
+
 ## 0.46.0
 
 - Three more daily decisions (18 in total): a football club charter (+cash, extra wear on one aircraft), local speciality snacks (4-day demand lift) and a hangar clean-up (fleet-wide wear reduction). Existing effect types only; localised vi/en/ja.
