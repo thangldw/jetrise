@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.0
+
+- Four late-game achievements (22 in total): 500,000 passengers, 90 days of operation, a fleet of 40 and 60 routes. Derived from the career, so they unlock retroactively; vi/en/ja.
+
 ## 0.44.0
 
 - Three more daily decisions (15 in total): a cabin pet service (5-day demand lift), renting an aircraft to a film crew (+cash, extra wear on one aircraft) and a loyalty week with double miles (7-day lift). Existing effect types only; localised vi/en/ja.
