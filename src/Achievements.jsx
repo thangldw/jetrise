@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Path,SunHorizon,CalendarCheck,UsersThree,Crown,CurrencyCircleDollar,AirplaneTilt,AirplaneInFlight,Graph,GlobeHemisphereEast,Handshake,Lifebuoy,Buildings,Trophy,Lock} from '@phosphor-icons/react';
-const Icons={Path,SunHorizon,CalendarCheck,UsersThree,Crown,CurrencyCircleDollar,AirplaneTilt,AirplaneInFlight,Graph,GlobeHemisphereEast,Handshake,Lifebuoy,Buildings,Trophy,Lock};
+import {Path,SunHorizon,CalendarCheck,UsersThree,Crown,CurrencyCircleDollar,AirplaneTilt,AirplaneInFlight,Graph,GlobeHemisphereEast,Handshake,Lifebuoy,Buildings,Ticket,CalendarStar,Airplane,Globe,Scales,Trophy,Lock} from '@phosphor-icons/react';
+const Icons={Path,SunHorizon,CalendarCheck,UsersThree,Crown,CurrencyCircleDollar,AirplaneTilt,AirplaneInFlight,Graph,GlobeHemisphereEast,Handshake,Lifebuoy,Buildings,Ticket,CalendarStar,Airplane,Globe,Scales,Trophy,Lock};
 import {useI18n} from './i18n.jsx';
 import {ACHIEVEMENTS,unlockedAchievements} from './achievements.js';
 

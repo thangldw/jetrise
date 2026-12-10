@@ -14,6 +14,11 @@ export const ACHIEVEMENTS = [
   {id: 'contract-1', icon: 'Handshake', name: 'Bắt tay', goal: 'Hoàn thành 1 hợp đồng', test: g => (st(g).contracts || 0) >= 1},
   {id: 'rescue-1', icon: 'Lifebuoy', name: 'Người hùng', goal: 'Cứu 1 chuyến sắp huỷ', test: g => (st(g).recovered || 0) >= 1},
   {id: 'hub-2', icon: 'Buildings', name: 'Hub thứ hai', goal: 'Khai thác từ 2 hub', test: g => (st(g).hubs || []).length >= 2},
+  {id: 'pax-100k', icon: 'Ticket', name: 'Trăm nghìn vé', goal: 'Chở 100.000 khách', test: g => (st(g).pax || 0) >= 1e5},
+  {id: 'first-month', icon: 'CalendarStar', name: 'Tròn một tháng', goal: 'Khai thác 30 ngày', test: g => (st(g).operatingDays || 0) >= 30},
+  {id: 'fleet-20', icon: 'Airplane', name: 'Đội bay hùng hậu', goal: 'Đội bay 20 máy bay', test: g => g.fleet.length >= 20},
+  {id: 'routes-30', icon: 'Globe', name: 'Mạng lưới rộng khắp', goal: 'Mở 30 tuyến', test: g => g.openedRoutes.length >= 30},
+  {id: 'decisions-10', icon: 'Scales', name: 'Người quyết đoán', goal: 'Trả lời 10 quyết định hằng ngày', test: g => (g.gameplay?.choices || []).length >= 10},
 ];
 /** Ids unlocked by this career state, in catalogue order. */
 export const unlockedAchievements = game => ACHIEVEMENTS.filter(a => {try {return a.test(game);} catch {return false;}}).map(a => a.id);
