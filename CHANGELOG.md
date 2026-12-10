@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.0
+
+- Five new achievements (18 in total): 100,000 passengers, a full month of operation, a fleet of 20, 30 routes, and answering 10 daily decisions. Like the others they are derived from the career, so existing careers unlock them retroactively; localised vi/en/ja.
+
 ## 0.42.0
 
 - Five new daily decisions: a luxury tour charter (+cash, extra wear on one aircraft), an air show stand (6-day demand lift), a cabin refresh (7-day lift), school holidays with family fares (4-day lift) and weekend mechanic overtime (fleet-wide wear reduction). All use the existing effect types, so saves and validation are unchanged; localised vi/en/ja. Twelve decisions in total.
