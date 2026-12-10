@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.44.0
+
+- Three more daily decisions (15 in total): a cabin pet service (5-day demand lift), renting an aircraft to a film crew (+cash, extra wear on one aircraft) and a loyalty week with double miles (7-day lift). Existing effect types only; localised vi/en/ja.
+
 ## 0.43.0
 
 - Five new achievements (18 in total): 100,000 passengers, a full month of operation, a fleet of 20, 30 routes, and answering 10 daily decisions. Like the others they are derived from the career, so existing careers unlock them retroactively; localised vi/en/ja.
