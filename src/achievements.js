@@ -19,6 +19,10 @@ export const ACHIEVEMENTS = [
   {id: 'fleet-20', icon: 'Airplane', name: 'Đội bay hùng hậu', goal: 'Đội bay 20 máy bay', test: g => g.fleet.length >= 20},
   {id: 'routes-30', icon: 'Globe', name: 'Mạng lưới rộng khắp', goal: 'Mở 30 tuyến', test: g => g.openedRoutes.length >= 30},
   {id: 'decisions-10', icon: 'Scales', name: 'Người quyết đoán', goal: 'Trả lời 10 quyết định hằng ngày', test: g => (g.gameplay?.choices || []).length >= 10},
+  {id: 'pax-500k', icon: 'Ticket', name: 'Nửa triệu khách', goal: 'Chở 500.000 khách', test: g => (st(g).pax || 0) >= 5e5},
+  {id: 'quarter-year', icon: 'CalendarStar', name: 'Tròn một quý', goal: 'Khai thác 90 ngày', test: g => (st(g).operatingDays || 0) >= 90},
+  {id: 'fleet-40', icon: 'Airplane', name: 'Hạm đội', goal: 'Đội bay 40 máy bay', test: g => g.fleet.length >= 40},
+  {id: 'routes-60', icon: 'Globe', name: 'Phủ sóng toàn cầu', goal: 'Mở 60 tuyến', test: g => g.openedRoutes.length >= 60},
 ];
 /** Ids unlocked by this career state, in catalogue order. */
 export const unlockedAchievements = game => ACHIEVEMENTS.filter(a => {try {return a.test(game);} catch {return false;}}).map(a => a.id);
