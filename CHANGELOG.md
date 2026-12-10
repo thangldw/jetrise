@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.46.0
+
+- Three more daily decisions (18 in total): a football club charter (+cash, extra wear on one aircraft), local speciality snacks (4-day demand lift) and a hangar clean-up (fleet-wide wear reduction). Existing effect types only; localised vi/en/ja.
+
 ## 0.45.0
 
 - Four late-game achievements (22 in total): 500,000 passengers, 90 days of operation, a fleet of 40 and 60 routes. Derived from the career, so they unlock retroactively; vi/en/ja.
