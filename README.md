@@ -33,9 +33,19 @@ Requires Node 22.
 
 ```
 npm ci
-npm run dev    # dev server with hot reload
-npm test       # full test suite
+npm run dev           # Vite dev server with hot reload
+npm test              # builds the Pages bundle, then node --test tests/*.test.mjs
+npm run lint          # ESLint
+npm run typecheck     # TypeScript check over the JSX/JS sources
+npm run build:pages   # production build served under /jetrise/
+npm run test:long-run # long-run simulation audit and report
 ```
+
+Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.47.0 (see [CHANGELOG.md](CHANGELOG.md)).
+
+## Publishing
+
+`main` holds the source; the `gh-pages` branch holds only the built site, which GitHub Pages serves. After the checks pass on a push to `main`, the site is rebuilt and committed on top of `gh-pages` (nothing is published when the output is unchanged). Manual publishing and rollback steps are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Documentation
 
