@@ -34,7 +34,9 @@ const cspMeta = {
 export default defineConfig({
   build: {
     outDir: "dist/client",
-    rollupOptions: { output: { manualChunks: { airports: ["./src/data/airports.js"] } } },
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: "airports", test: /[\\/]src[\\/]data[\\/]airports\.js$/ }] } },
+    },
   },
   optimizeDeps: {
     include: ["react", "react-dom/client"],
