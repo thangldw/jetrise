@@ -1,7 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LANGUAGE_KEY, initialLanguage, saveLanguage, translate, intlLocale} from '../src/language.js';
+import {LANGUAGE_KEY, initialLanguage, saveLanguage, translate, intlLocale, loadMessages, messagesLoaded} from '../src/language.js';
 import {messages} from '../src/locales.js';
+
+test('English and Japanese copy is fetched on demand, Vietnamese needs no dictionary', async () => {
+  assert.equal(messagesLoaded(), false);
+  assert.equal(translate('vi', 'Lãi'), 'Lãi');
+  assert.equal(translate('en', 'Lãi'), 'Lãi');
+  await loadMessages();
+  assert.equal(messagesLoaded(), true);
+  assert.equal(translate('en', 'Lãi'), 'Profit');
+});
 
 const memoryStorage = initial => {
   const values = new Map(Object.entries(initial));

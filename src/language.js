@@ -1,4 +1,3 @@
-import {messages} from './locales.js';
 import {displayAt as canonicalDisplayAt} from './maintenance.js';
 
 export const LANGUAGE_KEY = 'jetrise.language';
@@ -48,11 +47,26 @@ const messageFields = {
 
 // Engine messages remain canonical Vietnamese in saves and worker responses.
 // Match their source templates only when presenting them, preserving captured data.
-const templates = Object.entries(messages).filter(([key]) => /\{\w+\}/.test(key) && !/\{\w+\}\{\w+\}/.test(key)).map(([key, copy]) => {
+// English and Japanese copy is about a third of the client bundle, so it is fetched only when a
+// player picks one of those languages. Vietnamese is the source text and needs no dictionary.
+let messages = {};
+let templates = [];
+let loading;
+const buildTemplates = () => Object.entries(messages).filter(([key]) => /\{\w+\}/.test(key) && !/\{\w+\}\{\w+\}/.test(key)).map(([key, copy]) => {
   const names = [...key.matchAll(/\{(\w+)\}/g)].map(match => match[1]);
   const parts = key.split(/\{\w+\}/g);
   return {key, copy, names, named: /\{[a-zA-Z]/.test(key), specificity: parts.join('').length, pattern: new RegExp('^' + parts.map(escapePattern).join('([\\s\\S]*?)') + '$')};
 }).filter(template => template.specificity >= 8).sort((a, b) => b.specificity - a.specificity || Number(b.named) - Number(a.named));
+export const messagesLoaded = () => templates.length > 0;
+export function installMessages(table) {
+  messages = table;
+  templates = buildTemplates();
+}
+export function loadMessages() {
+  if (messagesLoaded()) return Promise.resolve();
+  loading ??= import('./locales.js').then(module => installMessages(module.messages)).catch(error => { loading = undefined; throw error; });
+  return loading;
+}
 
 export function initialLanguage(storage, browserLanguage = 'vi') {
   try {
