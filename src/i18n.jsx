@@ -1,6 +1,6 @@
 import React, {createContext, useCallback, useContext, useEffect, useMemo, useState} from 'react';
 import {Globe} from '@phosphor-icons/react';
-import {formatGameTime, initialLanguage, intlLocale, isLanguage, saveLanguage, translate, translateLedgerLabel} from './language.js';
+import {formatGameTime, initialLanguage, intlLocale, isLanguage, loadMessages, messagesLoaded, saveLanguage, translate, translateLedgerLabel} from './language.js';
 import * as airportDisplay from './airport-display.js';
 
 function localeTools(language) {
@@ -25,13 +25,27 @@ function browserStorage() {
 
 export function I18nProvider({children}) {
   const [language, updateLanguage] = useState(() => initialLanguage(browserStorage(), navigator.language));
-  const setLanguage = useCallback(value => { if (isLanguage(value)) updateLanguage(value); }, []);
+  const [, setLoaded] = useState(messagesLoaded);
+  const [failed, setFailed] = useState(false);
+  const ready = language === 'vi' || messagesLoaded() || failed;
+  // Keep showing the current language until the English/Japanese copy has arrived.
+  const setLanguage = useCallback(value => {
+    if (!isLanguage(value)) return;
+    if (value === 'vi' || messagesLoaded()) { updateLanguage(value); return; }
+    loadMessages().then(() => updateLanguage(value), () => {});
+  }, []);
+  useEffect(() => {
+    if (ready) return;
+    let live = true;
+    loadMessages().then(() => { if (live) setLoaded(true); }, () => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [ready]);
   useEffect(() => {
     document.documentElement.lang = language;
     saveLanguage(browserStorage(), language);
   }, [language]);
   const value = useMemo(() => ({...localeTools(language), setLanguage}), [language, setLanguage]);
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+  return ready ? <I18nContext.Provider value={value}>{children}</I18nContext.Provider> : null;
 }
 
 export const useI18n = () => useContext(I18nContext);

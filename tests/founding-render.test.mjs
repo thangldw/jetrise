@@ -28,7 +28,8 @@ test('fresh onboarding and both founding stages render in VI, EN, and JA without
       server: {middlewareMode: true, watch: null, hmr: false, ws: false},
     });
     const {I18nProvider} = await server.ssrLoadModule('/src/i18n.jsx');
-    const {LANGUAGE_KEY, translate} = await server.ssrLoadModule('/src/language.js');
+    const {LANGUAGE_KEY, translate, loadMessages} = await server.ssrLoadModule('/src/language.js');
+    await loadMessages();
     const {createGame, transition} = await server.ssrLoadModule('/src/game.js');
     const {Onboarding} = await server.ssrLoadModule('/src/Onboarding.jsx');
     const {LaunchOffice} = await server.ssrLoadModule('/src/LaunchOffice.jsx');
