@@ -956,9 +956,9 @@ export const messages = {
     "en": "Projected passengers",
     "ja": "予想乗客数"
   },
-  "Tính trên 168 giờ mỗi máy bay": {
-    "en": "Based on 168 hours per aircraft",
-    "ja": "各機体168時間を基準に算出"
+  "Giờ bay đã xếp trên 168 giờ mỗi máy bay": {
+    "en": "Scheduled flight hours out of 168 per aircraft",
+    "ja": "各機体168時間に対する設定済み飛行時間"
   },
   "Chưa có cảnh báo trong dự báo": {
     "en": "No warnings in the forecast",
