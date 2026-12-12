@@ -29,7 +29,7 @@ JetRise is a static React site. There is no backend, account or telemetry: the s
 
 ## Run it locally
 
-Requires Node 22.
+Requires Node 22.18 or later (or Node 24.11+), which Vite 8, ESLint 10 and the Babel 8 packages require.
 
 ```
 npm ci
@@ -37,11 +37,13 @@ npm run dev           # Vite dev server with hot reload
 npm test              # builds the Pages bundle, then node --test tests/*.test.mjs
 npm run lint          # ESLint
 npm run typecheck     # TypeScript check over the JSX/JS sources
-npm run build:pages   # production build served under /jetrise/
+npm run build:pages   # production build to dist/client, served under /jetrise/
+npm run verify:pages  # checks dist/client contains only the allowed files, no source maps
+npm run preview       # serves the production build locally at /jetrise/
 npm run test:long-run # long-run simulation audit and report
 ```
 
-Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.47.0 (see [CHANGELOG.md](CHANGELOG.md)).
+Stack: React 19 and Vite 8, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.47.0 (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## Publishing
 
