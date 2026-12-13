@@ -307,6 +307,14 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .support-options img{display:block;width:100%;height:auto;border-radius:6px}
 @media(max-width:420px){.support-options{grid-template-columns:1fr}.support-options figure{max-width:240px;margin:auto}}
 .support-shell{text-align:left}
+.support-kofi-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--blue);color:#fff;font:700 14px var(--font);text-decoration:none}
+.support-kofi-link:hover{filter:brightness(1.08)}
+.support-save-qr{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--blue);font:600 13px var(--font);text-underline-offset:3px}
+.support-kicker{margin:0 44px 4px 0;color:var(--blue);font:700 13px var(--font)}
+.support-mute{display:block;min-height:44px;margin:10px auto 0;padding:4px 10px;border:0;background:none;color:var(--muted,#64748B);font:600 13px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.support-dialog a:focus-visible,.support-mute:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* A phone cannot scan a QR on its own screen: keep the Ko-fi button, hide its QR. */
+@media(max-width:680px),(hover:none) and (pointer:coarse){.support-kofi img{display:none}}
 /* HUD support trigger: labelled on wide screens, icon-only (like its neighbours) when the bar gets tight */
 .game-shell .top-icon.support-hud{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 14px;font:600 14px var(--font);cursor:pointer;white-space:nowrap}
 .game-shell .top-icon.support-hud svg{color:var(--blue)}

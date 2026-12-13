@@ -234,4 +234,8 @@ export const messages = {
   'Mã QR ShopeePay để ủng hộ tự nguyện': {en: 'ShopeePay QR for voluntary support', ja: '任意の支援用ShopeePay QRコード'},
   'Ủng hộ nhà phát triển': {en: 'Support the developer', ja: '開発者を応援'},
   'Đóng': {en: 'Close', ja: '閉じる'},
+  'Ủng hộ qua Ko-fi': {en: 'Support on Ko-fi', ja: 'Ko-fiで応援する'},
+  'Lưu ảnh QR': {en: 'Save QR image', ja: 'QR画像を保存'},
+  'Làm tốt lắm!': {en: 'Nice work!', ja: 'お疲れさまでした！'},
+  'Không nhắc lại': {en: 'Don’t remind me', ja: '今後表示しない'},
 };

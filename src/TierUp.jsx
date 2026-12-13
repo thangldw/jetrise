@@ -3,6 +3,7 @@ import {Trophy} from '@phosphor-icons/react';
 import {useI18n} from './i18n.jsx';
 import {TIERS,standing,requiredTier} from './valuation.js';
 import {typesFor} from './game.js';
+import {promptSupport} from './Support.jsx';
 
 /** Full-screen celebration the first time the airline reaches a higher standing tier. */
 export function TierUp({game}){
@@ -17,6 +18,6 @@ export function TierUp({game}){
   <div className="tier-card"><span className="tier-medal"><Trophy size={54} weight="fill"/></span><small>{tx("Thăng hạng")}</small><h2 id="tier-up-title">{tx(tier.name)}</h2>
    <p>{next?tx("Mục tiêu tiếp theo: {0} (giá trị hãng gấp {1} lần vốn ban đầu).",{0:tx(next.name),1:next.multiple}):tx("Bạn đã đạt bậc cao nhất.")}</p>
    {fresh.length>0&&<p className="tier-unlocks">{tx("Mẫu mới mở khóa: {0}",{0:fresh.join(', ')})}</p>}
-   <button ref={button} className="button primary" onClick={()=>setShown(null)}>{tx("Tiếp tục")}</button></div>
+   <button ref={button} className="button primary" onClick={()=>{setShown(null);setTimeout(promptSupport,600);}}>{tx("Tiếp tục")}</button></div>
  </div>;
 }
