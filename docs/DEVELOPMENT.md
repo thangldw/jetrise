@@ -2,7 +2,7 @@
 
 ## Setup
 
-Requires Node 22.
+Requires Node 22.18 or later (or Node 24.11+), which Vite 8, ESLint 10 and the Babel 8 packages require.
 
 ```
 npm ci
@@ -18,7 +18,7 @@ The dev server serves the game at the root path. The production build is served 
 | `npm run dev` | Dev server with hot reload |
 | `npm test` | Full test suite (Node test runner). `npm run test:pages` is an alias. |
 | `npm run build:pages` | Production build to `dist/client` with base path `/jetrise/` |
-| `npm run verify:pages` | Checks that `dist/client` contains only `index.html` and hashed assets, with no source maps |
+| `npm run verify:pages` | Checks that `dist/client` contains only `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` and files under `assets/`, with no source maps |
 | `npm run preview` | Serves the production build locally at `/jetrise/` |
 | `npm run test:long-run` | Long-run simulation matrix and report; slow |
 
@@ -37,7 +37,7 @@ Tests live in `tests/*.test.mjs` and run against the rule modules directly, with
 
 ## Continuous integration and publishing
 
-`.github/workflows/ci.yml` runs on every pull request and on every push to `main`: it installs dependencies, builds the site, checks the build output and runs the test suite.
+`.github/workflows/ci.yml` runs on every pull request and on every push to `main`: it installs dependencies, runs lint and the type check, builds the site, checks the build output and runs the test suite.
 
 `main` holds the source. The `gh-pages` branch holds only the built site and is what GitHub Pages serves. After the checks pass on a push to `main`, the workflow rebuilds the site and commits it on top of `gh-pages`. If the build output is unchanged, nothing is published. Pages picks up the new commit within about a minute.
 
