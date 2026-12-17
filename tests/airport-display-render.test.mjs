@@ -25,7 +25,8 @@ test('airport picker and map render localized labels with stable IATA values and
       server: {middlewareMode: true, watch: null, hmr: false, ws: false},
     });
     const {I18nProvider} = await server.ssrLoadModule('/src/i18n.jsx');
-    const {LANGUAGE_KEY} = await server.ssrLoadModule('/src/language.js');
+    const {LANGUAGE_KEY, loadMessages} = await server.ssrLoadModule('/src/language.js');
+    await loadMessages();
     const {airportLabel} = await server.ssrLoadModule('/src/airport-display.js');
     const {AirportPicker} = await server.ssrLoadModule('/src/AirportPicker.jsx');
     const {GeoNetwork} = await server.ssrLoadModule('/src/GeoNetwork.jsx');

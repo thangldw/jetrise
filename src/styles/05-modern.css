@@ -35,7 +35,7 @@ body,button,input,select,textarea{font-family:var(--font)}
 .game-shell .workspace-nav button:hover{background:var(--soft);color:var(--ink)}
 .game-shell .workspace-nav button[aria-current=page]{background:var(--ink);color:var(--paper)}
 .game-shell .workspace-nav button[aria-current=page] svg{color:inherit}
-.game-shell .workspace-main{padding-bottom:120px}
+.game-shell .workspace-main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 .coach-mark{background:var(--ink);color:var(--paper);border:0;border-radius:12px;font:600 13px/1.2 var(--font);box-shadow:var(--shadow-lg)}
 .coach-mark:after{border-top-color:var(--ink)}

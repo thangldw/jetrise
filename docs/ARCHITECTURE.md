@@ -84,7 +84,7 @@ Players' careers exist only in their browsers, so these must hold for every chan
 
 ## Localization
 
-Vietnamese is the source language of the interface and of engine messages. `src/locales.js` holds the English and Japanese catalogs, and `src/language.js` translates known messages at display time. Saved data and worker responses keep the canonical form, so a save is identical regardless of the language it was played in. Airline names, registrations and other player input are never translated.
+Vietnamese is the source language of the interface and of engine messages. `src/locales.js` holds the English and Japanese catalogs, and `src/language.js` translates known messages at display time. Saved data and worker responses keep the canonical form, so a save is identical regardless of the language it was played in. Airline names, registrations and other player input are never translated. The catalogs are about a third of the client code, so they ship as a separate chunk: `loadMessages()` fetches them the first time English or Japanese is chosen, and `I18nProvider` keeps showing the current language until they arrive. Code that calls `translate` outside the app, such as a test, awaits `loadMessages()` first.
 
 ## Data
 

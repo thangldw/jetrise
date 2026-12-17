@@ -951,9 +951,9 @@ export const messages = {
     "en": "Fixed costs only — no flights today",
     "ja": "固定費のみ・本日の便はありません"
   },
-  "Giờ bay đã xếp / tuần": {
-    "en": "Scheduled flight hours / week",
-    "ja": "設定済み飛行時間 / 週"
+  "Mức sử dụng đội bay / tuần": {
+    "en": "Fleet utilization / week",
+    "ja": "機材稼働率 / 週"
   },
   "Cần kiểm tra trước khi chốt ngày": {
     "en": "Review before closing the day",

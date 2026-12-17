@@ -4,12 +4,14 @@ import {AIRPORTS, airportLabel as canonicalAirportLabel, routeLabel as canonical
 import {airportName, cityName, airportLabel, routeLabel, airportSearchText, airportMessage} from '../src/airport-display.js';
 import {airportNames} from '../src/data/airport-display-names.js';
 import {createGame, transition, restoreGame, routesFor} from '../src/game.js';
-import {translate} from '../src/language.js';
+import {loadMessages, translate} from '../src/language.js';
 import {normalizeMapSearch} from '../src/map-markers.js';
 import {operationAlerts} from '../src/operation-alerts.js';
 import {compareDecisions} from '../src/decision-comparison.js';
 import {decisionFixture, decisionSpecs} from './fixtures/decision-comparison.mjs';
 import {disruptionFixture} from './fixtures/disruption.mjs';
+
+await loadMessages();
 import {longRunFixture} from './fixtures/long-run.mjs';
 
 const languages = ['vi', 'en', 'ja'];
