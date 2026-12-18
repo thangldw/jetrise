@@ -45,7 +45,7 @@ Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Curr
 
 ## Publishing
 
-`main` holds the source; the `gh-pages` branch holds only the built site, which GitHub Pages serves. After the checks pass on a push to `main`, the site is rebuilt and committed on top of `gh-pages` (nothing is published when the output is unchanged). Manual publishing and rollback steps are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+`main` holds the source; the `gh-pages` branch holds only the built site, which GitHub Pages serves. Publishing is manual: rebuild the site and commit it on top of `gh-pages`; the steps and rollback are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Documentation
 
