@@ -4,7 +4,7 @@ JetRise is a single-player airline-management game that runs entirely in the bro
 
 **[Play it on GitHub Pages](https://thangldw.github.io/jetrise/)**. No account, no install.
 
-![Title screen: the JetRise wordmark over a map centred on the player's home region](docs/screenshot-title.png)
+![Title screen: the JetRise wordmark above a 3D globe at sunrise, centred on the player's home](docs/screenshot-title.png)
 
 ## What is in the game
 
@@ -12,16 +12,17 @@ JetRise is a single-player airline-management game that runs entirely in the bro
 - **Fleet.** Nineteen Airbus, Boeing and Embraer types to buy new, buy used or lease, each with its own cabin layout, amenities and livery. Larger types unlock as the airline grows.
 - **Network.** Open routes from your hubs on a world map. Passenger demand per airport pair is finite and shared by every flight on the route; after each day the map shows what every route earned.
 - **Schedule.** A repeating weekly timetable with maintenance windows. The automatic scheduler proposes fixed daily departure times that you preview before applying.
-- **Operations.** Advance one day at a time: flights are settled, aircraft wear, faults ground planes, and a replay of the day plays on the map before the report opens.
+- **Operations.** Advance one day, or up to seven with an automatic stop when something needs you: flights are settled, aircraft wear, faults ground planes, and a replay of the day plays on the map before the report opens.
 - **Progression.** Five standing tiers from start-up to global carrier, a chapter for each, achievements, and occasional two-option decisions that change cash, wear or demand.
 - **Strategy.** Optional layers you switch on when you want them: two AI rival airlines with three difficulty levels, contracts, market events, connecting passengers, airport slot rights, disruption recovery and customer loyalty.
+- **Living globe.** A 3D view of the whole network with day and night and today's flights, on the title screen, at Headquarters and on the map.
 - **Languages.** Vietnamese, English and Japanese, switchable at any time.
 
 All prices, demand and operating costs are synthetic game values, not real airline data. The rivals are local AI, not other players. See [docs/GAMEPLAY.md](docs/GAMEPLAY.md) for the full rules.
 
-![Network workspace: route map with the home hub, two routes and the route panel](docs/screenshot-network.png)
+![Network workspace: route map with the home hub, its routes and the route panel](docs/screenshot-network.png)
 
-![Headquarters on day two with the first chapter and the day's forecast](docs/screenshot-headquarters.png)
+![Headquarters: the airline's live network on the globe, with the day's forecast and actions](docs/screenshot-headquarters.png)
 
 ## How it works
 
@@ -41,7 +42,7 @@ npm run build:pages   # production build served under /jetrise/
 npm run test:long-run # long-run simulation audit and report
 ```
 
-Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.47.0 (see [CHANGELOG.md](CHANGELOG.md)).
+Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.48.0 (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## Publishing
 

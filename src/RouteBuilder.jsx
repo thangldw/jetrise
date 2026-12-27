@@ -1,13 +1,15 @@
 import {useI18n} from './i18n.jsx';
-import React,{useState,useRef} from 'react';
+import React,{useEffect,useState,useRef} from 'react';
 import {RouteRecommendations} from './RouteRecommendations.jsx';
 import {AirportPicker} from './AirportPicker.jsx';
 import {airportList,routeQuote} from './network.js';
 import {Engine,TYPES,routesFor} from './game.js';
-export function RouteBuilder({game,submit,controls,money,onCreated}){
+export function RouteBuilder({game,submit,controls,money,onCreated,initialTo=''}){
  const {t:tx,countryName,locale,airportLabel,routeLabel}=useI18n();
- const[from,setFrom]=useState(Object.keys(game.hq.hubs)[0]),[to,setTo]=useState(''),[tab,setTab]=useState('route'),[error,setError]=useState(''),[iata,setIata]=useState(''),[name,setName]=useState(''),[city,setCity]=useState(''),[country,setCountry]=useState('VN'),[lat,setLat]=useState(21),[lon,setLon]=useState(106),{Button,RangeControl}=controls;
+ const[from,setFrom]=useState(Object.keys(game.hq.hubs)[0]),[to,setTo]=useState(initialTo),[tab,setTab]=useState('route'),[error,setError]=useState(''),[iata,setIata]=useState(''),[name,setName]=useState(''),[city,setCity]=useState(''),[country,setCountry]=useState('VN'),[lat,setLat]=useState(21),[lon,setLon]=useState(106),{Button,RangeControl}=controls;
  const quoteRef=useRef(null),[pickerKey,setPickerKey]=useState(0);
+ // Arriving with a destination already chosen (quick search): go straight to its quote.
+ useEffect(()=>{if(initialTo)document.getElementById('route-destination-search')?.scrollIntoView({block:'center'});},[]);
  const countries=[...new Set(airportList(game).map(a=>a.country))].sort((a,b)=>countryName(a).localeCompare(countryName(b),locale)),routes=routesFor(game),existing=routes.findIndex(r=>r.from===from&&r.to===to);let quote=null,quoteError='';try{if(to)quote=existing>=0?routes[existing]:routeQuote(game,from,to);}catch(e){quoteError=e.message;}
  const compatible=quote?Object.entries(TYPES).filter(([,t])=>t.range>=quote.km):[],available=quote?game.fleet.filter(p=>p.hub===from&&TYPES[p.type].range>=quote.km):[],owned=existing>=0&&game.openedRoutes.includes(existing);
  const act=async a=>{const r=await submit(a);setError(r.error||'');return r;};

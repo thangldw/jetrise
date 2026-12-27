@@ -1,0 +1,181 @@
+/* ===== Living airline (v4). Loaded last: globe, headquarters hero, edge-to-edge map, quick search, run flow. =====
+   theme-setting.js always sets data-theme to the resolved theme, so dark rules here need only one selector. */
+:root{--space:radial-gradient(120% 130% at 78% 45%,#143a70 0%,#0a1c40 42%,#050d22 100%);--on-space:#fff;--on-space-muted:#B4C5E2;--glass:rgba(9,20,45,.58);--glass-line:rgba(255,255,255,.14)}
+
+/* Globe */
+.globe{position:absolute;inset:0;overflow:hidden}
+.globe-canvas{position:absolute;inset:0}
+.globe-canvas canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.globe-canvas[data-ready] canvas{opacity:1;animation:globe-in .9s ease-out}
+.globe-interactive .globe-canvas canvas:last-child{pointer-events:auto;cursor:grab;touch-action:pan-y}
+.globe-interactive .globe-canvas canvas:last-child:active{cursor:grabbing}
+.globe-fallback{position:absolute;right:24px;top:24px;max-width:260px;margin:0;font-size:12px;color:var(--on-space-muted)}
+.globe-controls{position:absolute;z-index:4;display:flex;flex-direction:column;gap:6px;left:20px;top:50%;transform:translateY(-50%)}
+.globe-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--glass-line);border-radius:14px;background:var(--glass);color:#fff;cursor:pointer}
+.globe-controls button:hover{background:rgba(255,255,255,.18)}
+@keyframes globe-in{from{opacity:0}}
+
+/* Title: sunrise over the horizon */
+.title-screen{display:block;background:radial-gradient(90% 60% at 50% 72%,#1c4a86 0%,#0b1f47 45%,#040a1c 100%)}
+.title-screen:before,.airline-hero:before,.globe-view:before{content:"";position:absolute;inset:0;display:block!important;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 42%,#cfe0ff,transparent),radial-gradient(1.2px 1.2px at 44% 11%,#fff,transparent),radial-gradient(1px 1px at 61% 33%,#dbe7ff,transparent),radial-gradient(1.5px 1.5px at 78% 16%,#fff,transparent),radial-gradient(1px 1px at 91% 39%,#cfe0ff,transparent),radial-gradient(1px 1px at 36% 27%,#fff,transparent),radial-gradient(1px 1px at 69% 7%,#fff,transparent);background-size:520px 420px;opacity:.55;pointer-events:none}
+.title-screen:after{display:none}
+.title-card{position:absolute;z-index:2;left:50%;top:clamp(40px,11vh,130px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;border-radius:0}
+.title-card h1{font-size:clamp(68px,12vw,156px);letter-spacing:-.055em;color:#fff}
+.title-card h1 span{color:#FF7A45}
+.title-card>p{margin:16px 0 28px;color:#D5E2F7;font-size:clamp(15px,1.5vw,19px)}
+.title-screen .title-actions .button{min-height:54px;background:rgba(9,20,45,.62);border:1px solid rgba(255,255,255,.24);color:#fff}
+.title-screen .title-actions .button.title-play{background:linear-gradient(135deg,var(--go1),var(--go2));border:0;color:#fff}
+.title-screen .title-actions .button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.title-screen .title-lang{position:absolute;z-index:2;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px)}
+.title-screen .title-lang .language-select,.title-screen .title-lang .support-pill{min-height:44px;background:rgba(9,20,45,.72);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#fff}
+.title-screen .title-lang .language-select select{background:transparent;color:#fff;border:0}.title-screen .title-lang option{color:#0F172A}
+.title-screen .title-lang .support-pill svg{color:#FFB08A}
+
+/* Headquarters hero */
+.game-shell .page-home .workspace-page-heading{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.hq-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.hq-overview>*{margin:0!important}
+.airline-hero{position:relative;isolation:isolate;min-height:clamp(440px,58vh,600px);border-radius:26px;overflow:hidden;background:var(--space);color:var(--on-space);box-shadow:var(--shadow-lg);display:flex}
+.airline-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,34,.86) 0%,rgba(5,13,34,.5) 38%,transparent 58%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:18px;width:min(640px,54%);padding:36px 0 36px 40px;pointer-events:none}
+.hero-copy button{pointer-events:auto}
+.hero-live{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0;font-size:13px;font-weight:600;color:var(--on-space-muted)}
+.hero-live b{color:#fff;font-size:15px;font-weight:800}
+.hero-live i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.game-shell .workspace-main .airline-hero h2{margin:0;color:#fff;font-size:clamp(28px,3.1vw,44px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.hero-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:4px 0;max-width:460px}
+.hero-metrics>div{border-top:1px solid var(--glass-line);padding-top:10px}
+.hero-metrics dt{font-size:12px;font-weight:600;color:var(--on-space-muted)}
+.hero-metrics dd{margin:2px 0 0;font-size:25px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero-metrics dd.negative{color:#FF9AA8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-button,.hero-warning{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 17px;border-radius:14px;border:1px solid var(--glass-line);background:var(--glass);color:#fff;font:700 14px var(--font);cursor:pointer}
+.hero-button:hover{background:rgba(255,255,255,.18)}
+.hero-button.strong{background:#fff;color:#0F172A;border-color:#fff}.hero-button.strong:hover{background:#E8F1FF}
+.hero-button:focus-visible,.hero-warning:focus-visible,.globe-controls button:focus-visible{outline:3px solid #7CB5FF;outline-offset:2px}
+.hero-warning{align-self:flex-start;background:#FFD166;color:#3B2600;border:0}
+.hq-overview .command-columns{gap:18px;align-items:stretch}
+/* The first panel keeps its height; standing takes the rest of the column. */
+.command-stack{display:grid;gap:18px;grid-template-rows:auto 1fr;min-width:0}
+.hq-overview .command-columns.results{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.hq-overview .chapter-card{grid-template-columns:1fr;gap:16px;align-content:start;border-radius:18px}
+.hq-overview .workspace-panel{padding:22px 24px}
+.hq-overview .panel-heading{margin-bottom:8px}
+.hq-overview .decision-list button{min-height:60px;padding:10px 0}
+.hq-overview .decision-list small{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.hq-overview .result-list>div{padding:12px 0}
+.trend-chart{max-width:none}
+
+/* Page rhythm: tabs sit on one line and close to their content */
+.game-shell .workspace-main{padding-top:14px}
+.game-shell .workspace-page-heading{margin-bottom:14px}
+.game-shell .workspace-page>.management-tabs,.game-shell .workspace-page>div>.management-tabs{margin-bottom:18px}
+.game-shell .topbar .top-icon{align-self:stretch;height:auto}
+
+/* Network map: one continuous sea behind every control */
+.game-shell .modern-map.world{display:block;padding:0}
+.modern-map.night-network .geo-plane{position:absolute!important;inset:0!important;width:100%!important;height:100%;margin:0!important;transform:none!important;min-height:0}
+.modern-map .geo-plane[hidden]{display:none}
+.modern-map .geo-plane>svg{position:absolute;inset:0;width:100%;height:100%}
+.modern-map.night-network .geo-title{position:absolute;z-index:4;inset:20px auto auto 22px;padding:0}
+.modern-map.night-network .geo-title small{display:none}
+.modern-map.night-network .geo-title p{margin:0 0 10px;font-size:13px;font-weight:600}
+.modern-map .map-view-controls{pointer-events:auto}
+.modern-map .map-view-controls button{white-space:nowrap}
+.modern-map.night-network .network-scene-footer{position:absolute;z-index:4;inset:auto 22px 20px 22px;margin:0;align-items:flex-end}
+.modern-map .map-pick-button{pointer-events:auto}
+.modern-map .network-weather-legend{position:absolute;z-index:4;inset:auto auto 96px 22px;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.92);color:#0F172A;font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(30,58,107,.16)}
+.modern-map .network-weather-legend li{color:inherit}
+@media(min-width:1100px){
+ .game-shell .network-workspace>.world{height:calc(100dvh - 205px)}
+ .game-shell .network-workspace .network-scene-footer{right:424px;bottom:92px;margin-right:0}
+ .modern-map .network-weather-legend{bottom:182px}
+}
+/* Night chart for the dark theme */
+:root[data-theme=dark] .modern-map{background:#0E1B33!important}
+:root[data-theme=dark] .modern-map.night-network .geo-plane .geo-land{filter:none}
+:root[data-theme=dark] .modern-map.night-network .geo-plane .geo-land path{fill:#22365A!important;stroke:#3B5583!important}
+:root[data-theme=dark] .modern-map.night-network .geo-plane .geo-graticule line{stroke:#24395F!important}
+:root[data-theme=dark] .modern-map.night-network .geo-plane .geo-night{fill:#02060F!important;opacity:.32!important}
+:root[data-theme=dark] .modern-map.night-network .map-exact-endpoints circle{fill:#fff!important}
+:root[data-theme=dark] .modern-map.night-network :is(.geo-title,.geo-title p,.live-clock,.live-clock span,.live-clock small,.network-route-readout,.network-route-readout small,.network-route-readout p,.network-route-readout b){color:#E8EEF9!important}
+:root[data-theme=dark] .modern-map .weather-icon .replay-weather{stroke:rgba(255,255,255,.4)!important}
+
+/* 3D view inside the network page */
+.game-shell .modern-map.globe-view{background:var(--space)!important}
+.globe-view .globe{z-index:1}
+.modern-map.night-network.globe-view :is(.geo-title,.geo-title p,.live-clock,.live-clock span,.live-clock small,.live-clock b,.network-route-readout,.network-route-readout small,.network-route-readout p,.network-route-readout b){color:#fff!important}
+
+/* Tabs scroll sideways on phones instead of stacking into rows */
+@media(max-width:899px){
+ .game-shell .management-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;scroll-snap-type:x proximity}
+ .game-shell .management-tabs::-webkit-scrollbar{display:none}
+ .game-shell .management-tabs button{flex:none;min-height:44px;scroll-snap-align:start}
+ .airline-hero{min-height:0;border-radius:22px}
+ .airline-hero:after{background:linear-gradient(180deg,transparent 32%,rgba(5,13,34,.82) 56%)}
+}
+@media(max-width:759px){
+ .hero-copy{width:100%;padding:min(calc(80vw + 40px),350px) 20px 22px;gap:14px}
+ .hero-metrics{gap:12px 18px}.hero-metrics dd{font-size:22px}
+ .hero-actions .strong{flex:1 1 100%;justify-content:center}.hero-actions .hero-button:not(.strong){flex:1 1 40%;justify-content:center;padding:0 10px}
+ .hq-overview .command-columns,.hq-overview .command-columns.results{grid-template-columns:minmax(0,1fr)}
+ .game-shell .network-workspace>.world{height:min(520px,68dvh)}
+ .modern-map.night-network .geo-title{inset:12px auto auto 12px}
+ .modern-map .map-view-controls button{padding:0 9px;font-size:11px}.modern-map .map-view-controls button svg{display:none}
+ .modern-map.night-network .live-clock{top:70px;right:16px}
+ .modern-map.night-network .network-scene-footer{inset:auto 12px 12px}
+ .modern-map .network-weather-legend{inset:auto auto 74px 12px;font-size:11px}
+ .title-actions{flex-direction:column;align-items:stretch;padding:0 20px}.title-actions .button{justify-content:center}
+}
+
+/* Quick search */
+.game-shell .top-search{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:var(--shadow);color:var(--muted);font:600 14px var(--font);cursor:pointer}
+.game-shell .top-search:hover{color:var(--ink);border-color:var(--blue)}
+kbd{padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--muted);font:600 11px var(--font)}
+@media(max-width:1600px){.game-shell .top-search span,.game-shell .top-search kbd{display:none}.game-shell .top-search{width:48px;padding:0;justify-content:center}}
+@media(max-width:899px){.game-shell .topbar{position:sticky}.game-shell .top-search{position:absolute;right:12px;top:10px;width:44px;min-height:44px;z-index:2}.game-shell .top-right{padding-right:0}.game-shell .top-right .support-hud{visibility:hidden}}
+.command-palette{width:min(640px,calc(100vw - 24px));margin:12vh auto auto;padding:0;border-radius:22px;overflow:hidden;background:var(--paper)}
+.palette-input{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);color:var(--muted)}
+.palette-input input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:500 17px var(--font);padding:4px 0;min-height:0;box-shadow:none}
+.command-palette ul{list-style:none;margin:0;padding:8px;max-height:min(430px,56vh);overflow:auto}
+.command-palette li{display:flex;align-items:center;gap:13px;min-height:46px;padding:6px 12px;border-radius:12px;cursor:pointer;color:var(--ink)}
+.command-palette li svg{color:var(--blue);flex:none}
+.command-palette li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.command-palette li b{font-size:14px;font-weight:600}
+.command-palette li small{color:var(--muted);font-size:12px;white-space:nowrap}
+.command-palette li[aria-selected=true]{background:var(--sky)}
+.palette-empty{margin:0;padding:20px;color:var(--muted);text-align:center}
+
+/* Run flow */
+.run-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.run-choice{display:flex;align-items:flex-start;gap:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--soft);color:var(--ink);text-align:left;font-family:var(--font);cursor:pointer}
+.run-choice svg{flex:none;margin-top:1px;color:var(--blue)}.run-choice b{display:block;font-size:16px;font-weight:800}.run-choice small{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.45}
+.run-choice:hover:not(:disabled){border-color:var(--blue)}.run-choice:disabled{opacity:.5;cursor:default}
+.run-choice.primary{border:0;color:#fff;background:linear-gradient(135deg,#E85D1F,#D93A1C)}.run-choice.primary :is(svg,small){color:#fff}
+.run-choice:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.run-days{list-style:none;display:grid;gap:4px;margin:18px 0;padding:0}
+.run-days li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:36px}
+.run-days span{font-weight:700}.run-days small{margin-left:8px;color:var(--muted);font-weight:500}
+.run-days i{height:10px;border-radius:5px;background:var(--track);overflow:hidden}.run-days i b{display:block;height:100%;border-radius:5px;background:var(--green)}.run-days i b.loss{background:#E11D48}
+.run-days strong{font-variant-numeric:tabular-nums}.run-days strong.negative{color:#E11D48}
+.run-stop{padding:15px 18px;border-radius:16px;background:var(--sky)}.run-stop p{margin:3px 0 0;font-size:14px}
+.run-stop:is(.alert,.cancelled,.cash,.loss,.error){background:color-mix(in srgb,#F59E0B 18%,var(--paper))}
+@media(max-width:640px){.run-choices{grid-template-columns:1fr}.run-days li{grid-template-columns:84px minmax(0,1fr) auto;gap:10px}}
+.share-card canvas{display:block;width:100%;height:auto;border-radius:18px;background:#0a1c40}
+.segmented{display:inline-flex;gap:2px;padding:4px;border-radius:13px;background:var(--soft)}
+.segmented button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--muted);font:600 13px var(--font);cursor:pointer}
+.segmented button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.2)}
+
+/* Messages clear the dock */
+.game-shell .toast{z-index:46;bottom:calc(92px + env(safe-area-inset-bottom));border-radius:14px}
+@media(prefers-reduced-motion:reduce){.globe-canvas[data-ready] canvas{animation:none}}
+
+:root[data-theme=dark] .modern-map.night-network :is(.map-view-controls,.map-pick-button,.network-weather-legend){background:rgba(19,28,46,.94)!important;color:#E8EEF9!important}
+:root[data-theme=dark] .modern-map.night-network .map-view-controls button{color:#B4C5E2!important}
+:root[data-theme=dark] .modern-map.night-network .map-view-controls button[aria-pressed=true]{background:#E8EEF9!important;color:#0F172A!important}
+.game-shell .management-tabs{display:flex;width:fit-content;max-width:100%}
+.game-shell .route-airport-names .route-dot{margin-right:10px}
+.hq-overview .command-columns>*{margin:0}
+@media(min-width:900px){.game-shell .topbar{flex-wrap:nowrap}}
+.airline-hero:has(.globe-fallback){min-height:0}
+.game-shell .top-search{flex:none}
+@media(max-width:1180px){.game-shell .hud-week{display:none}}

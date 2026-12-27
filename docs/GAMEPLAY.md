@@ -6,7 +6,7 @@ JetRise is a single-player, browser-local airline simulation. This document desc
 
 Found an airline → acquire and configure aircraft → open routes → plan flights and maintenance → compare decisions → run one day → read the actual results → reinvest.
 
-Time advances only when you run a day. There is no real-time clock, no offline earnings and no penalty for being away.
+Time advances only when you run a day (or several). There is no real-time clock, no offline earnings and no penalty for being away.
 
 ## Founding
 
@@ -69,6 +69,8 @@ Nineteen aircraft types, each with its own speed, range, seat capacity, fuel bur
 ## Running a day
 
 Before a day is run, a briefing shows the forecast, known cancellations, the cash required and the expected closing cash. Confirming it settles every flight of that day and produces the actual report. History is kept for the last 28 days.
+
+The briefing can also run up to seven days in one go. Every day is settled exactly as if you had run it yourself, without the map replay, and the run stops after a day when: a daily decision appears, a new urgent alert is raised, the next day has more cancellations than when you started, an aircraft arrives or a lease ends, the airline is promoted, the day made a loss, or cash no longer covers the next day. A summary lists each day and the reason it stopped. Problems that already existed when you started do not stop it.
 
 After a day with flights is settled, the map replays it before the report opens. It is a presentation of the settled result and changes nothing.
 
