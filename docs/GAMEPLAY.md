@@ -85,7 +85,7 @@ After a day with flights is settled, the map replays it before the report opens.
 ## Progression and daily decisions
 
 - **Standing and chapters.** Airline value is cash plus the resale value of owned aircraft minus the loan balance. It ranks the airline as start-up, regional, national, continental or global carrier at 3×, 6×, 12× and 24× the starting capital. Each tier has a chapter with a short story line and objectives; reaching a new tier for the first time shows a promotion card.
-- **Achievements.** Thirteen badges derived from the career (routes, operating days, passengers, a million-dollar day, fleet size, contracts, rescues, hubs). They are recorded in the save and shown on the How to play tab.
+- **Achievements.** Twenty-two badges derived from the career (routes, operating days, passengers, a million-dollar day, fleet size, contracts, rescues, hubs). They are recorded in the save and shown on the How to play tab.
 - **Daily decisions.** From day 3, about one day in three a two-option card appears at Headquarters: for example an early fleet check, a bulk ticket block, an ad campaign, a rival fare cut, a luxury tour charter, an air show, a cabin refresh, school holidays, mechanic overtime, a pet service, a film shoot, a loyalty week, a football charter, speciality snacks, a hangar clean-up, junior wings badges, a sale-season cargo rush or a sunrise flight (twenty-one in all). Effects are immediate (cash and aircraft wear) or change network demand for a few days. They are deterministic per day and scaled to the starting capital.
 - **Rival watch.** With Competition on, Headquarters lists each rival's style, current route, fare level, weekly load and profit, and rival routes appear on the network map as dotted lines.
 
@@ -107,8 +107,8 @@ These are switched on explicitly and are off in a new career. Each activation sh
 | **Advance sales** | Sells direct tickets up to six days ahead, capped at 40% of seats, at fares locked on the day of sale. Schedule changes after that require explicit refunds. |
 | **Airport slot rights** | Three chosen airports get a finite number of movements per hour, shared with the rivals. Rights are bought per weekday and hour and carry upkeep. |
 | **Rival network growth** | Rivals lease additional aircraft and open additional routes from their own cash, within fixed limits. |
-| **Slot auctions** | Optional on top of airport slot rights. New rights are won with sealed bids instead of bought at a fixed price: the bid is escrowed, bids close every seven days before the day runs, a winner pays the clearing price (the reserve or the highest rival bid) and a loser is refunded. Rights you already hold are unchanged. |
-| **Second rival hub** | Optional on top of rival network growth. After 14 days each rival may open one second hub from its own cash, then considers routes from it. Rival traffic stays point-to-point. |
+| **Slot auctions** | Optional on top of airport slot rights. New rights are won with sealed bids instead of bought at a fixed price: the bid is escrowed, bids close every seven days before the day runs, a winner pays the clearing price (the reserve or the highest rival bid) and a loser is refunded. Bids move in steps of $50 between the $500 reserve and $5,000. Rights you already hold are unchanged. |
+| **Second rival hub** | Optional on top of rival network growth. After 14 days each rival may open one second hub from its own cash ($250,000, kept above its reserve and a $500,000 buffer), then considers routes from it. Rival traffic stays point-to-point. |
 | **Positioning and loyalty** | Three service positions with different costs and passenger appeal, branched research projects, and aggregate customer loyalty by segment. |
 
 ## Guidance and review tools
