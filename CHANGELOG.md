@@ -7,6 +7,7 @@
 - **Run several days.** The run-day briefing can now run up to seven days. It stops for a decision, a new urgent alert, extra cancellations, a delivery or lease return, a promotion, a loss or a cash shortfall. Each day is settled by the same rule as a single day.
 - **Quick search** (Ctrl/Cmd+K) jumps to any tool, aircraft, route or airport.
 - **Airline card**: a 1200×630 picture of the airline to save or share, drawn on the device.
+- **Strategy office** opens on a two-week horizon: forecast daily profit, economic phase, events, contracts and leases on one time axis, then the decisions that are waiting, each with its action. Ten tabs are now five groups; the banner repeated on every tab is gone. Advanced rival options moved below the fare simulator, and market share is one stacked bar.
 - **Appearance** setting: system, light or dark.
 - The flat map fills its frame edge to edge, keeps the network clear of the route panel, is no longer stretched in the global view and has a dark theme.
 - Fixed: the aircraft market disabled every purchase at eight aircraft even when hubs and hangars allowed up to 24.

@@ -112,7 +112,8 @@ These are switched on explicitly and are off in a new career. Each activation sh
 
 ## Guidance and review tools
 
-- **How to play.** The Strategy office opens on a guide: the four-step game loop with the next step highlighted, what each tab is for, and the achievement board.
+- **Strategy overview.** The Strategy office opens on the next 14 days: forecast operating profit for seven of them, plus the economic phase, market events, contracts and offers, and aircraft leases. An event shows its range until it starts or is researched. Below it are the decisions that are waiting: flights at risk, contracts falling short, claimable rewards, open offers, events and phase changes.
+- **How to play.** Strategy › Records & guide › How to play has the four-step game loop with the next step highlighted and what each tab is for. The achievement board is under Goals.
 - **Campaign.** Six chapters, from the first flight to operating two hubs, with one-time cash rewards totalling $450,000.
 - **Alert center.** One list of maintenance, slot, connection and lease-expiry issues that need attention. It is read-only.
 - **Decision comparison.** Compares up to four alternatives (fare, frequency, lease or route) against the current plan over a simulated week, then applies the chosen one in a single step.

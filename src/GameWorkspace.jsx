@@ -45,7 +45,7 @@ function CommandOverview({game,Button,open,setRoute,navigate,act}){
   ...(!game.openedRoutes.length?[{title:'Mở đường bay đầu tiên',detail:'Xem tuyến gợi ý theo hub, tầm bay và ngân sách.',icon:Graph,run:()=>open('routes',{section:'create'})}]:[]),
   ...(o.idle.length?[{title:`Đưa ${o.idle.length} máy bay vào lịch`,detail:'Xem phương án phân bổ giờ bay trước khi áp dụng.',icon:CalendarDots,run:()=>open('planner')}]:[]),
   ...(game.openedRoutes.length?[{title:'Chuẩn bị mạng bay tiếp theo',detail:'So sánh phí mở tuyến, khách và lợi nhuận dự kiến.',icon:Graph,run:()=>open('routes',{section:'create'})}]:[]),
-  {title:'Kiểm tra chiến lược tăng trưởng',detail:'Cạnh tranh, hợp đồng và mục tiêu của hãng.',icon:AirplaneTilt,run:()=>open('gameplay')}
+  {title:'Kiểm tra chiến lược tăng trưởng',detail:'Cạnh tranh, hợp đồng và mục tiêu của hãng.',icon:AirplaneTilt,run:()=>open('gameplay',{section:'board'})}
  ].slice(0,4);
  // First-run checklist: derived from live state only, nothing persisted. Hidden once a day has been settled.
  const setup=[

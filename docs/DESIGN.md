@@ -21,7 +21,7 @@ In the game, the top bar is a row of floating cards: the airline mark and name, 
 | Fleet | Aircraft, cabins, amenities, livery, maintenance | Overview |
 | Network | Route map, route management, new routes | Map |
 | Schedule | Whole-airline timetable and optimizer; per-aircraft hourly chart | Whole airline |
-| Strategy | Competition, contracts, market, recovery, campaign, log | Competition |
+| Strategy | Overview; market & rivals; contracts & goals; network & fleet; records & guide | Overview (14-day horizon and waiting decisions) |
 
 Headquarters → Overview opens with a hero: the network on a live globe, today's forecast and the main actions. Quick search (Ctrl/Cmd+K, or the magnifier in the top bar) reaches every workspace, tool, aircraft, route and airport.
 

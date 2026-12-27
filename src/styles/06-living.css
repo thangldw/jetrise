@@ -179,3 +179,91 @@ kbd{padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:va
 .airline-hero:has(.globe-fallback){min-height:0}
 .game-shell .top-search{flex:none}
 @media(max-width:1180px){.game-shell .hud-week{display:none}}
+
+/* Strategy office: grouped navigation, two-week horizon, decisions */
+.sub-tabs{display:flex;gap:6px;margin:-6px 0 20px;overflow-x:auto;scrollbar-width:none}
+.sub-tabs::-webkit-scrollbar{display:none}
+.sub-tabs button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:600 14px var(--font);cursor:pointer}
+.sub-tabs button:hover{color:var(--ink)}
+.sub-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--blue)}
+.gameplay-office .form-error:empty{display:none}
+.strategy-board{display:grid;gap:22px}
+.horizon{padding:26px 28px 28px;border-radius:26px;background:var(--space);color:var(--on-space);box-shadow:var(--shadow-lg);min-width:0}
+.horizon header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}
+.horizon h3{margin:0;font-size:26px;letter-spacing:-.02em;color:#fff}
+.horizon header p{margin:4px 0 0;color:var(--on-space-muted);font-size:14px}
+.horizon-total{text-align:right}.horizon-total strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.horizon-total strong.negative{color:#FF9DAE}.horizon-total span{font-size:13px;color:var(--on-space-muted)}
+.horizon-grid{display:grid;gap:8px}
+.horizon-row{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}
+.horizon-row>b{font-size:13px;font-weight:600;color:var(--on-space-muted)}
+.horizon-cells{display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));gap:4px 0;min-width:0;background:repeating-linear-gradient(90deg,var(--glass-line) 0 1px,transparent 1px calc(100%/var(--days)))}
+.horizon-profit{align-items:end}.horizon-profit .horizon-cells{min-height:96px;align-items:end}
+.horizon-bar{grid-row:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0 5px}
+.horizon-bar i{width:100%;border-radius:6px 6px 2px 2px;background:#5BE3B0}.horizon-bar.loss i{background:#FF7D93}
+.horizon-bar span{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.horizon-unknown{grid-row:1;align-self:stretch;display:grid;place-items:center;margin:0 0 0 1px!important;border-radius:10px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px);color:var(--on-space-muted);font-size:13px;text-align:center}
+.horizon-days span{display:grid;justify-items:center;padding:4px 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.horizon-days small{font-size:11px;font-weight:500;color:var(--on-space-muted)}
+.horizon-days .today{border-radius:10px;background:#fff;color:#0A1C40}.horizon-days .today small{color:#475569}
+.horizon-span{min-width:0;height:36px;margin:0 2px;padding:0 10px;border:0;border-radius:10px;background:#2C4D86;color:#fff;font:600 13px var(--font);text-align:left;cursor:pointer}
+.horizon-span span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.horizon-span:hover{filter:brightness(1.15)}.horizon-span:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.horizon-span.cut-start{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}.horizon-span.cut-end{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.horizon-span:is(.boom,.tourism){background:#0E7A5A}.horizon-span:is(.slowdown,.fuel,.low){background:#9A5B0A}.horizon-span:is(.recession,.storm){background:#A82C46}
+.horizon-span.contract{background:#5B45C9}.horizon-span.offer{background:none;box-shadow:inset 0 0 0 1.5px #A99BFF;color:#DCD6FF}
+.board-columns{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:22px;align-items:start}
+.board-side{display:grid;gap:22px}
+.game-shell .strategy-board :is(.board-decisions,.board-card){padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--shadow)}
+.strategy-board :is(.board-decisions,.board-card) h3{margin:0 0 12px;font-size:18px}
+.board-decisions ol{list-style:none;margin:0;padding:0}
+.decision-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 0}
+.decision-row+.decision-row{border-top:1px solid var(--line)}
+.decision-row b{font-size:15px}.decision-row p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.decision-row .button{white-space:nowrap}
+.decision-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--sky);color:var(--blue)}
+.decision-row.urgent .decision-icon{background:#E11D48;color:#fff}.decision-row.reward .decision-icon{background:#FBBF24;color:#42280A}.decision-row.idea .decision-icon{background:var(--soft);color:var(--muted)}
+.board-clear{margin:0;color:var(--muted)}
+.board-figure{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1}.board-figure small{font-size:13px;font-weight:500;letter-spacing:0;line-height:1.35;color:var(--muted)}
+.share-track{display:flex;gap:3px;height:22px;border-radius:8px;overflow:hidden}.share-track i{min-width:3px;flex-basis:0}
+.share-split .player{background:#1677FF}.share-split .swift{background:#F97316}.share-split .aurelia{background:#8B5CF6}.share-split .outside{background:#94A3B8}
+.share-split dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:8px 18px;margin:14px 0}
+.share-split dl div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.share-split dt{display:flex;align-items:center;gap:7px;color:var(--muted)}.share-split dt i{width:10px;height:10px;border-radius:3px}.share-split dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.goal-ladder{list-style:none;display:flex;margin:0 0 16px;padding:0}
+.goal-ladder li{position:relative;flex:1;display:grid;justify-items:center}
+.goal-ladder li+li:before{content:"";position:absolute;right:50%;top:15px;width:100%;height:3px;background:var(--track)}
+.goal-ladder li.done+li:before{background:#0F9D6E}
+.goal-ladder i{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--track);color:var(--muted);font:700 13px var(--font)}
+.goal-ladder .done i{background:#0B7D57;color:#fff}.goal-ladder .current i{background:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--sky)}
+.goal-now{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin:0 0 14px;font-size:14px}.goal-now span{color:var(--muted);font-variant-numeric:tabular-nums}
+.game-shell .gameplay-office progress{appearance:none;-webkit-appearance:none;width:100%;height:9px;border:0;border-radius:6px;background:var(--track);overflow:hidden}
+.game-shell .gameplay-office progress::-webkit-progress-bar{background:var(--track);border-radius:6px}
+.game-shell .gameplay-office progress::-webkit-progress-value{background:#0F9D6E;border-radius:6px}
+.game-shell .gameplay-office progress::-moz-progress-bar{background:#0F9D6E;border-radius:6px}
+
+/* Campaign and competition surfaces */
+.game-shell .campaign-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.game-shell .campaign-track li{align-items:start;padding:20px 22px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.game-shell .campaign-track li.current{border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
+.game-shell .campaign-track li.locked{background:none;border-style:dashed}
+.campaign-track h3{margin:4px 0 6px;font-size:18px}.campaign-track p{margin:6px 0 10px;font-size:14px}
+.game-shell .strategy-intro{border:0;border-radius:22px;padding:28px 30px;background:var(--space);color:#fff}
+.game-shell .strategy-intro :is(h3,p,b){color:#fff}.game-shell .strategy-intro small{color:var(--on-space-muted)}
+.game-shell .strategy-office>.management-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.game-shell .strategy-office .management-card{margin:0}
+.strategy-office>.button{justify-self:start}
+.level-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.level-cards button{display:grid;align-content:start;gap:6px;padding:16px 18px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.level-cards button b{font-size:16px}.level-cards button span{font-size:13px;line-height:1.5;color:var(--muted)}
+.level-cards button:hover{border-color:var(--blue)}.level-cards button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
+.level-cards button:focus-visible,.sub-tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:1000px){.board-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .horizon{padding:20px 14px;border-radius:22px}.horizon header{flex-direction:column;align-items:flex-start;gap:12px}.horizon-total{text-align:left}
+ .horizon-row{grid-template-columns:minmax(0,1fr);gap:4px}.horizon-days>b{display:none}
+ .horizon-bar{padding:0 2px}.horizon-bar span{display:none}.horizon-days span{font-size:12px}.horizon-days small{font-size:10px}
+ .horizon-span{height:44px;padding:0 7px;font-size:12px}
+ .game-shell .strategy-board :is(.board-decisions,.board-card){padding:18px 16px}
+ .decision-row{grid-template-columns:44px minmax(0,1fr)}.decision-row .button{grid-column:2;justify-self:start}
+ .game-shell .campaign-track{grid-template-columns:minmax(0,1fr)}
+}
+.advanced-rivals>summary{line-height:48px;min-height:48px;font-weight:700;cursor:pointer}
+.advanced-rivals[open]{display:grid;gap:14px}
