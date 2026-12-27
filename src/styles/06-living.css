@@ -112,9 +112,9 @@
  .game-shell .management-tabs::-webkit-scrollbar{display:none}
  .game-shell .management-tabs button{flex:none;min-height:44px;scroll-snap-align:start}
  .airline-hero{min-height:0;border-radius:22px}
- .airline-hero:after{background:linear-gradient(180deg,transparent 32%,rgba(5,13,34,.82) 56%)}
 }
 @media(max-width:759px){
+ .airline-hero:after{background:linear-gradient(180deg,transparent 32%,rgba(5,13,34,.82) 56%)}
  .hero-copy{width:100%;padding:min(calc(80vw + 40px),350px) 20px 22px;gap:14px}
  .hero-metrics{gap:12px 18px}.hero-metrics dd{font-size:22px}
  .hero-actions .strong{flex:1 1 100%;justify-content:center}.hero-actions .hero-button:not(.strong){flex:1 1 40%;justify-content:center;padding:0 10px}
@@ -267,3 +267,7 @@ kbd{padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:va
 }
 .advanced-rivals>summary{line-height:48px;min-height:48px;font-weight:700;cursor:pointer}
 .advanced-rivals[open]{display:grid;gap:14px}
+.game-shell .hero-metrics dd.negative{color:#FF9AA8!important}
+.title-card>p{text-wrap:balance}
+/* Cash and day fill the first row around the search button, so the icons always start on the second one. */
+@media(max-width:899px){.game-shell .topbar{background:var(--soft)}.game-shell .topbar .top-right .hud-stat{flex:1 1 calc(50% - 31px);min-width:0}.game-shell .topbar .top-icon.support-hud{width:44px;flex:none}}

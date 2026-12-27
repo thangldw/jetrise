@@ -13,7 +13,7 @@ const EVENT_ADVICE={tourism:'Khách tăng: thêm chuyến hoặc nâng giá vé.
 export function StrategyBoard({game,ctx,reports,goals,Button,act,busy,go,open}){
  const {t:tx,number,locale}=useI18n();
  const horizon=useMemo(()=>strategyHorizon(game,ctx,reports),[game,ctx,reports]),priorities=useMemo(()=>strategyPriorities(game,ctx,reports,goals),[game,ctx,reports]),split=useMemo(()=>marketSplit(reports[0]?.report),[reports]);
- const compact=n=>new Intl.NumberFormat(locale,{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:Math.abs(n)<1e6?0:1}).format(n);
+ const compact=n=>(n<0?'-$':'$')+new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:Math.abs(n)<1e6?0:1}).format(Math.abs(n));
  const known=horizon.days.filter(d=>d.profit!==null),total=known.reduce((n,d)=>n+d.profit,0),peak=Math.max(1,...known.map(d=>Math.abs(d.profit)));
  const route=i=>`${ctx.routes[i].from} ↔ ${ctx.routes[i].to}`;
  const weekday=day=>new Intl.DateTimeFormat(locale,{weekday:locale.startsWith('en')?'short':'narrow',timeZone:'UTC'}).format(Date.UTC(2024,0,1+(day-1)%7));

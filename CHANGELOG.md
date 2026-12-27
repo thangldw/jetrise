@@ -13,6 +13,7 @@
 - Fixed: the aircraft market disabled every purchase at eight aircraft even when hubs and hangars allowed up to 24.
 - Fixed: a route's estimated profit read $0 when the chosen aircraft was airborne or in its weekly check at midnight.
 - Fixed: a line across the Arctic on every map, caused by coastlines that cross the antimeridian.
+- On tablets in portrait, the alerts button is no longer covered by quick search.
 - Fixed: messages were hidden behind the dock; workspace tabs stacked into several rows on phones.
 
 ## 0.47.0
