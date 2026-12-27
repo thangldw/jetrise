@@ -6,7 +6,7 @@ JetRise is a single-player, browser-local airline simulation. This document desc
 
 Found an airline → acquire and configure aircraft → open routes → plan flights and maintenance → compare decisions → run one day → read the actual results → reinvest.
 
-Time advances only when you run a day. There is no real-time clock, no offline earnings and no penalty for being away.
+Time advances only when you run a day (or several). There is no real-time clock, no offline earnings and no penalty for being away.
 
 ## Founding
 
@@ -47,6 +47,7 @@ Nineteen aircraft types, each with its own speed, range, seat capacity, fuel bur
 - The timetable is a repeating 168-hour week with 15-minute departure times.
 - You can edit one flight or the same departure on every weekday in one step.
 - The game rejects collisions, out-of-range routes, flights from the wrong hub, flights during maintenance and flights past a lease's end.
+- The whole-airline view draws every aircraft on one 168-hour axis with flights, weekly checks and free time to scale. Free time of three hours or more can be selected to add a flight there.
 - The automatic planner compares three allocation strategies and shows a proposal. Nothing changes until you apply it. It publishes fixed timetables: one whole-hour departure per route, repeated daily or on a fixed weekday pattern, with at most 1, 2 or 3 departures per route per day (your choice, default 1) at least two hours apart. It can rebuild the whole schedule or keep existing flights. Manual scheduling is not bound by these limits.
 - One-off recovery changes for a specific date are stored separately and never alter the weekly template.
 
@@ -69,6 +70,8 @@ Nineteen aircraft types, each with its own speed, range, seat capacity, fuel bur
 ## Running a day
 
 Before a day is run, a briefing shows the forecast, known cancellations, the cash required and the expected closing cash. Confirming it settles every flight of that day and produces the actual report. History is kept for the last 28 days.
+
+The briefing can also run up to seven days in one go. Every day is settled exactly as if you had run it yourself, without the map replay, and the run stops after a day when: a daily decision appears, a new urgent alert is raised, the next day has more cancellations than when you started, an aircraft arrives or a lease ends, the airline is promoted, the day made a loss, or cash no longer covers the next day. A summary lists each day and the reason it stopped. Problems that already existed when you started do not stop it.
 
 After a day with flights is settled, the map replays it before the report opens. It is a presentation of the settled result and changes nothing.
 
@@ -110,7 +113,8 @@ These are switched on explicitly and are off in a new career. Each activation sh
 
 ## Guidance and review tools
 
-- **How to play.** The Strategy office opens on a guide: the four-step game loop with the next step highlighted, what each tab is for, and the achievement board.
+- **Strategy overview.** The Strategy office opens on the next 14 days: forecast operating profit for seven of them, plus the economic phase, market events, contracts and offers, and aircraft leases. An event shows its range until it starts or is researched. Below it are the decisions that are waiting: flights at risk, contracts falling short, claimable rewards, open offers, events and phase changes.
+- **How to play.** Strategy › Records & guide › How to play has the four-step game loop with the next step highlighted and what each tab is for. The achievement board is under Goals.
 - **Campaign.** Six chapters, from the first flight to operating two hubs, with one-time cash rewards totalling $450,000.
 - **Alert center.** One list of maintenance, slot, connection and lease-expiry issues that need attention. It is read-only.
 - **Decision comparison.** Compares up to four alternatives (fare, frequency, lease or route) against the current plan over a simulated week, then applies the chosen one in a single step.

@@ -3,11 +3,11 @@ import React from 'react';
 import {context,money} from './game.js';
 import {weeklyAircraftEconomics} from './aircraft-economics.js';
 const cache=new WeakMap();
+export function fleetForecast(game){let forecast=cache.get(game);if(!forecast){forecast=weeklyAircraftEconomics(context(game),game.tycoon);cache.set(game,forecast);}return forecast;}
 export function AircraftProfitability({game,plane,compact=false}){
  const {t:tx,locale}=useI18n();
  const percent=new Intl.NumberFormat(locale,{maximumFractionDigits:1});
- let forecast=cache.get(game);if(!forecast){forecast=weeklyAircraftEconomics(context(game),game.tycoon);cache.set(game,forecast);}
- const p=forecast[plane];if(!p)return null;
+ const p=fleetForecast(game)[plane];if(!p)return null;
  return <section className={'aircraft-utilization aircraft-profitability '+(compact?'compact':'')} aria-label={tx("Lợi nhuận khai thác dự kiến · {0}",{0:plane})}>
   <div className="utilization-heading"><span>{tx("Biên lợi nhuận · 7 ngày tới")}</span><strong className={p.profit<0?'negative':''}>{p.margin===null?'—':tx(percent.format(p.margin)+'%')}</strong></div>
   <p className="aircraft-profit-value"><LocalizedText source={"{0} khai thác {1}"} values={{0:p.profit<0?tx("Lỗ"):tx("Lãi"),1:<b>{tx(money(Math.abs(p.profit)))}</b>}}/></p>

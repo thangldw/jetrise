@@ -29,6 +29,16 @@ export function scheduledLegs(game, routes, durationOf, include = () => true) {
   return legs.sort((a, b) => a.departure - b.departure || a.id.localeCompare(b.id));
 }
 
+/** The daytime hour with the most aircraft up, so a live view does not open on an empty sky. */
+export function busiestHour(legs, fallback = 8) {
+  let best = fallback, most = 0;
+  for (let hour = 7; hour <= 17; hour += 0.5) {
+    const n = airborneAt(legs, hour).length;
+    if (n > most) [best, most] = [hour, n];
+  }
+  return best;
+}
+
 /** Legs airborne at `hour`, with progress 0..1. */
 export const airborneAt = (legs, hour) => legs.filter(l => hour >= l.departure && hour < l.arrival).map(l => ({...l, t: (hour - l.departure) / (l.arrival - l.departure)}));
 

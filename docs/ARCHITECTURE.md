@@ -12,7 +12,7 @@ JetRise is a static single-page application built with React 19 and Vite. It has
 | `src/data/` | Airport catalog, localized airport names and the world outline. The outline (`world-land.js`) is a separate chunk loaded on demand through `use-world-land.js` |
 | `src/locales/` | English and Japanese catalogs, split by area and merged in `src/locales.js` |
 | `src/assets/fonts/` | Self-hosted Be Vietnam Pro |
-| `src/styles/*.css` | All styling, split into six ordered files (fonts, foundation, workspaces, redesign v2, theme and polish, modern). Import order in `src/main.jsx` is the cascade order, so keep it |
+| `src/styles/*.css` | All styling, split into seven ordered files (fonts, foundation, workspaces, redesign v2, theme and polish, modern, living). Import order in `src/main.jsx` is the cascade order, so keep it |
 | `public/assets/` | Static images: aircraft and cabin art, and the support QR codes |
 | `tests/` | Node test-runner suites and save fixtures |
 | `scripts/` | Release validation and long-run simulation tools |
@@ -37,10 +37,13 @@ The whole career is one plain JSON-serialisable object. `src/game.js` owns it:
 | Airports, routes and demand | `network.js`, `network-economy.js`, `airport-search.js`, `airport-display.js`, `route-recommendations.js`, `founding.js` |
 | Scheduling and maintenance | `planner.js`, `maintenance.js`, `operations.js`, `dated-legs.js` |
 | Headquarters and finance | `hq.js`, `loans.js`, `profit-review.js`, `weekly-review.js`, `decision-comparison.js`, `operation-alerts.js` |
-| Strategy systems | `strategy.js`, `rival-terms.js`, `rival-network.js`, `gameplay.js`, `opportunities.js`, `positioning.js`, `research.js`, `customer-strategy.js` |
+| Strategy systems | `war-room.js` and `week-board.js` (read-only overviews), `strategy.js`, `rival-terms.js`, `rival-network.js`, `gameplay.js`, `opportunities.js`, `positioning.js`, `research.js`, `customer-strategy.js` |
 | Per-leg accounting and connections | `leg-ledger.js`, `leg-settlement.js`, `live-leg-economy.js`, `connection-core.js`, `overnight-connections.js`, `advance-sales.js` |
 | Slots and disruption | `airport-slots.js`, `slot-market.js`, `slot-auction.js`, `disruption-recovery.js`, `recovery.js` |
 | Progression and events | `valuation.js` (standing tiers and unlocks), `chapters.js`, `achievements.js`, `dilemmas.js`, `scenarios.js` (founding scenarios and market detection) |
+| Globe | `globe-math.js` (projection, arcs, framing), `globe-network.js` (career → what to draw), `globe-renderer.js` (WebGL2 earth, loaded on demand), `globe-overlay.js` (routes, aircraft, labels) |
+| Running several days | `fast-forward.js`, which only repeats the `advance` transition and decides when to stop |
+| Quick search and appearance | `commands.js`, `theme-setting.js` |
 | Map presentation | `map-framing.js`, `map-markers.js`, `live-map.js`, `route-colors.js` |
 | Sound | `audio.js` (synthesised cues and music; no audio files) |
 | Day replay (presentation only) | `day-replay.js`, `replay-setting.js` |

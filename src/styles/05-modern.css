@@ -117,15 +117,6 @@ body,button,input,select,textarea{font-family:var(--font)}
 .dilemma-option{border:1px solid var(--line);border-radius:14px}.dilemma-option.accept{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 /* Schedule: flights as solid blocks in the route colour */
-.game-shell .company-week{border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.game-shell .company-week th{background:var(--paper);color:var(--muted);font-size:12px;font-weight:700;border-bottom:1px solid var(--line)}
-.game-shell .company-week th.today{color:var(--blue)}
-.game-shell .company-week td{border-color:var(--line);background:var(--paper)}
-.game-shell .company-flight{border:0;border-radius:10px;background:var(--route,var(--blue));color:#fff;padding:7px 9px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.14)}
-.game-shell .company-flight span,.game-shell .company-flight small{color:rgba(255,255,255,.92)}
-.game-shell .company-flight:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.game-shell .company-flight.flight-warning{background:var(--route,var(--blue));box-shadow:0 0 0 2px var(--paper),0 0 0 4px #F59E0B}
-.game-shell .company-service{border-radius:10px;background:var(--soft);border:1px dashed var(--line);color:var(--muted)}
 .game-shell .workspace-main p.micro{display:none}
 /* Route inspector */
 .game-shell .route-airport-names{display:flex;align-items:center;gap:10px;font:800 28px var(--font);letter-spacing:-.8px}

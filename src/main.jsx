@@ -2,12 +2,16 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.jsx";
 import { I18nProvider } from "./i18n.jsx";
+import { startTheme } from "./theme-setting.js";
 import "./styles/00-fonts.css";
 import "./styles/01-foundation.css";
 import "./styles/02-workspaces.css";
 import "./styles/03-redesign-v2.css";
 import "./styles/04-theme-and-polish.css";
 import "./styles/05-modern.css";
+import "./styles/06-living.css";
+
+startTheme();
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
