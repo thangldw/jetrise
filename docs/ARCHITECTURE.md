@@ -37,7 +37,7 @@ The whole career is one plain JSON-serialisable object. `src/game.js` owns it:
 | Airports, routes and demand | `network.js`, `network-economy.js`, `airport-search.js`, `airport-display.js`, `route-recommendations.js`, `founding.js` |
 | Scheduling and maintenance | `planner.js`, `maintenance.js`, `operations.js`, `dated-legs.js` |
 | Headquarters and finance | `hq.js`, `loans.js`, `profit-review.js`, `weekly-review.js`, `decision-comparison.js`, `operation-alerts.js` |
-| Strategy systems | `war-room.js` (read-only overview), `strategy.js`, `rival-terms.js`, `rival-network.js`, `gameplay.js`, `opportunities.js`, `positioning.js`, `research.js`, `customer-strategy.js` |
+| Strategy systems | `war-room.js` and `week-board.js` (read-only overviews), `strategy.js`, `rival-terms.js`, `rival-network.js`, `gameplay.js`, `opportunities.js`, `positioning.js`, `research.js`, `customer-strategy.js` |
 | Per-leg accounting and connections | `leg-ledger.js`, `leg-settlement.js`, `live-leg-economy.js`, `connection-core.js`, `overnight-connections.js`, `advance-sales.js` |
 | Slots and disruption | `airport-slots.js`, `slot-market.js`, `slot-auction.js`, `disruption-recovery.js`, `recovery.js` |
 | Progression and events | `valuation.js` (standing tiers and unlocks), `chapters.js`, `achievements.js`, `dilemmas.js`, `scenarios.js` (founding scenarios and market detection) |

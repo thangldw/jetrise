@@ -20,7 +20,7 @@ In the game, the top bar is a row of floating cards: the airline mark and name, 
 | Headquarters | Priorities, forecast, finance, staff, services, growth | Overview |
 | Fleet | Aircraft, cabins, amenities, livery, maintenance | Overview |
 | Network | Route map, route management, new routes | Map |
-| Schedule | Whole-airline timetable and optimizer; per-aircraft hourly chart | Whole airline |
+| Schedule | Whole-airline 168-hour axis and optimizer; per-aircraft hourly chart | Whole airline |
 | Strategy | Overview; market & rivals; contracts & goals; network & fleet; records & guide | Overview (14-day horizon and waiting decisions) |
 
 Headquarters → Overview opens with a hero: the network on a live globe, today's forecast and the main actions. Quick search (Ctrl/Cmd+K, or the magnifier in the top bar) reaches every workspace, tool, aircraft, route and airport.
@@ -39,7 +39,7 @@ Until the first day has been run, Headquarters shows a short checklist derived f
 ## Visual language
 
 - **Palette.** Cool light surfaces, white cards with soft shadows and near-black text. Blue marks primary actions and selection; the orange gradient is reserved for Run day, the title-screen play button and the wordmark accent. Dark tokens mirror the same roles.
-- **Routes.** Each route keeps one stable colour on the map and in the schedule grid.
+- **Routes.** Each route keeps one stable colour on the map and on the schedule axis. Labels on a route colour use `inkOn()`, which picks the more readable of white and near-black.
 - **Airline colour.** Chosen per career; used only for identity and selection, never for primary actions.
 - **Type.** Be Vietnam Pro 400 to 800, self-hosted (Latin, Latin Extended, Vietnamese). Japanese falls through to Hiragino Sans, Yu Gothic UI or Noto Sans JP on the player's system. No remote fonts are loaded.
 - **Icons.** Phosphor Icons.

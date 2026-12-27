@@ -271,3 +271,67 @@ kbd{padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:va
 .title-card>p{text-wrap:balance}
 /* Cash and day fill the first row around the search button, so the icons always start on the second one. */
 @media(max-width:899px){.game-shell .topbar{background:var(--soft)}.game-shell .topbar .top-right .hud-stat{flex:1 1 calc(50% - 31px);min-width:0}.game-shell .topbar .top-icon.support-hud{width:44px;flex:none}}
+
+/* Schedule: one 168-hour axis for the whole fleet */
+.game-shell .schedule-quick{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+.schedule-use{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}.schedule-use small{color:var(--muted)}.schedule-use .route-meter{margin-top:auto}.schedule-use .route-meter i{background:var(--blue)}
+.week-timeline{margin:20px 0}
+.route-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.route-legend button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:600 13px var(--font);cursor:pointer}
+.route-legend i{width:12px;height:12px;border-radius:4px;background:var(--route)}.route-legend b{color:var(--muted);font-variant-numeric:tabular-nums}
+.route-legend button[aria-pressed=true]{border-color:var(--route);box-shadow:0 0 0 2px var(--route)}
+.timeline-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--shadow);overscroll-behavior-x:contain}
+.timeline-board{--plane:126px;min-width:1240px}
+.timeline-head,.timeline-row{display:grid;grid-template-columns:var(--plane) minmax(0,1fr)}
+.timeline-head>div{display:grid;grid-template-columns:repeat(7,1fr)}
+.timeline-head>span,.timeline-plane{position:sticky;left:0;z-index:3;background:var(--paper);border-right:1px solid var(--line)}
+.timeline-head b{padding:14px 10px 12px;font-size:13px;color:var(--muted);border-left:1px solid var(--line)}.timeline-head b:first-child{border-left:0}.timeline-head b.today{color:var(--blue)}
+.timeline-row{border-top:1px solid var(--line)}
+.timeline-plane{display:grid;align-content:center;gap:4px;min-height:72px;padding:8px 12px;border-width:0 1px 0 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.timeline-plane small{white-space:nowrap}.timeline-plane b{font-size:14px}.timeline-plane small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.timeline-plane:hover b{color:var(--blue)}
+.timeline-track{position:relative;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/7) 100%}
+.timeline-today{position:absolute;inset-block:0;width:calc(100%/7);background:var(--sky);opacity:.55}
+.timeline-track>button,.timeline-service{position:absolute;top:12px;height:48px;border-radius:9px}
+.timeline-flight{display:grid;align-content:center;justify-items:start;gap:1px;padding:0;container-type:inline-size;overflow:hidden;border:0;box-shadow:inset 0 0 0 1px var(--paper);background:var(--route);color:var(--route-ink);font:inherit;text-align:left;cursor:pointer;transition:opacity .15s}
+.timeline-flight b{font-size:12px;line-height:1.2}.timeline-flight small{font-size:10px;line-height:1.2;font-variant-numeric:tabular-nums}
+.timeline-flight>*{margin-left:5px}
+@container (max-width:33px){.timeline-flight small{display:none}.timeline-flight b{margin-left:2px;font-size:10px}}
+@container (max-width:20px){.timeline-flight b{display:none}}
+.timeline-flight.faded{opacity:.22}.timeline-flight.warning{box-shadow:inset 0 0 0 3px #F59E0B}
+.timeline-flight:hover{filter:brightness(1.07)}
+.timeline-gap{padding:0;border:0;background:none;color:var(--muted);font:600 12px var(--font);cursor:pointer;overflow:clip;white-space:nowrap}.timeline-gap em{font-style:normal}.timeline-gap.long em{position:sticky;left:calc(var(--plane) + 14px);justify-self:start;padding:0 14px}
+.timeline-gap span{display:grid;place-items:center;height:100%;margin:0 2px;border:1.5px dashed var(--track);border-radius:9px}
+.timeline-gap:hover span{border-color:var(--blue);color:var(--blue);background:var(--paper)}
+.timeline-service,.key-service:before,.week-strip .service{background:repeating-linear-gradient(135deg,var(--track) 0 4px,var(--soft) 4px 8px)}
+.timeline-track button:focus-visible,.timeline-plane:focus-visible,.route-legend button:focus-visible{outline:3px solid var(--blue);outline-offset:1px;z-index:2}
+.timeline-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:10px 2px 0;font-size:13px;color:var(--muted)}
+.timeline-key span{display:flex;align-items:center;gap:8px}.timeline-key span:before{content:"";width:18px;height:12px;border-radius:4px}.key-gap:before{border:1.5px dashed var(--muted)}
+.per-day-choice{align-items:center}.game-shell .per-day-choice .management-tabs{margin:0}.planner-method{margin:6px 0}.planner-method summary{min-height:44px;line-height:44px;font-weight:600;cursor:pointer}
+
+/* Fleet: what each aircraft earns, and which ones need a decision */
+.fleet-summary{display:flex;align-items:center;gap:24px;margin:0 0 20px;padding:20px 24px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--shadow)}
+.fleet-summary dl{flex:1;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 24px;margin:0}
+.fleet-overview dt{font-size:13px;color:var(--muted)}.fleet-overview dd{margin:4px 0 0;font-weight:700;font-variant-numeric:tabular-nums}
+.fleet-summary dd{font-size:26px;letter-spacing:-.03em;line-height:1.1}.fleet-summary dd small{font-size:15px;color:var(--muted)}
+.fleet-overview dd.positive{color:var(--green)}.fleet-overview dd.negative{color:#E11D48}.fleet-overview dd.waiting{color:#D9730D}
+.fleet-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
+.fleet-card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:var(--shadow)}
+.fleet-card.attention{border-color:#F59E0B}
+.fleet-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.game-shell .fleet-card h2{margin:0;font:800 24px/1.1 var(--font);letter-spacing:-.03em}.fleet-card header p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.fleet-tag{flex:none;padding:6px 11px;border-radius:9px;font-size:12px;font-weight:700;background:var(--soft);color:var(--muted)}
+.fleet-tag.earning{background:#DDF5EA;color:#08603F}.fleet-tag.idle,.fleet-tag.worn{background:#FEF0D0;color:#7A3E00}.fleet-tag.grounded,.fleet-tag.loss{background:#FDE3E8;color:#A3112F}
+.fleet-portrait{display:grid;place-items:center;height:112px;border-radius:16px;background:linear-gradient(180deg,var(--sky),var(--soft));overflow:hidden}.fleet-portrait svg{width:min(78%,290px);height:auto;max-height:104px}
+.week-strip-days{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;color:var(--muted)}
+.week-strip-track{position:relative;height:18px;margin-top:4px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.week-strip-track i{position:absolute;inset-block:0;background:var(--route);box-shadow:inset -1px 0 var(--paper)}
+.fleet-figures{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin:0}.fleet-figures dd{font-size:18px}
+.fleet-card .fleet-spec{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}.fleet-card .fleet-advice{margin:0;font-size:14px;line-height:1.5}
+.game-shell .fleet-card .fleet-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:0;border:0}.fleet-card-actions .button{flex:1 1 auto;white-space:nowrap}
+@media(max-width:1000px){.fleet-summary{flex-wrap:wrap}.fleet-summary dl{flex-basis:100%;grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .game-shell .schedule-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.schedule-auto{grid-column:1/-1}.game-shell .schedule-quick>div{padding:14px 16px}
+ .timeline-board{--plane:116px;min-width:1330px}.timeline-plane{padding:8px 10px}
+ .route-legend{flex-wrap:nowrap;overflow-x:auto;padding:3px}.route-legend button{flex:none}
+ .fleet-summary,.fleet-card{padding:18px 16px}.fleet-card.attention .fleet-card-actions .button{flex-basis:calc(50% - 4px)}
+}

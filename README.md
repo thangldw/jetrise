@@ -42,7 +42,7 @@ npm run build:pages   # production build served under /jetrise/
 npm run test:long-run # long-run simulation audit and report
 ```
 
-Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.48.0 (see [CHANGELOG.md](CHANGELOG.md)).
+Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.49.0 (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## Publishing
 

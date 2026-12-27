@@ -47,6 +47,7 @@ Nineteen aircraft types, each with its own speed, range, seat capacity, fuel bur
 - The timetable is a repeating 168-hour week with 15-minute departure times.
 - You can edit one flight or the same departure on every weekday in one step.
 - The game rejects collisions, out-of-range routes, flights from the wrong hub, flights during maintenance and flights past a lease's end.
+- The whole-airline view draws every aircraft on one 168-hour axis with flights, weekly checks and free time to scale. Free time of three hours or more can be selected to add a flight there.
 - The automatic planner compares three allocation strategies and shows a proposal. Nothing changes until you apply it. It publishes fixed timetables: one whole-hour departure per route, repeated daily or on a fixed weekday pattern, with at most 1, 2 or 3 departures per route per day (your choice, default 1) at least two hours apart. It can rebuild the whole schedule or keep existing flights. Manual scheduling is not bound by these limits.
 - One-off recovery changes for a specific date are stored separately and never alter the weekly template.
 
