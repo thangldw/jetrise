@@ -1,68 +1,66 @@
 # JetRise
 
-JetRise is a single-player airline-management game that runs entirely in the browser. Found an airline, buy and configure aircraft, open routes, build a weekly timetable, then run the airline one day at a time and reinvest what it earns.
+Build an airline in your browser. Start with two aircraft and one hub, open routes across a world map of about 4,000 real airports, plan the week, run the day, and grow into a global carrier.
 
-**[Play it on GitHub Pages](https://thangldw.github.io/jetrise/)**. No account, no install.
+**[Play now](https://thangldw.github.io/jetrise/)**. Free, no account, nothing to install. On a computer, tablet or phone, in Vietnamese, English or Japanese.
 
-![Title screen: the JetRise wordmark above a 3D globe at sunrise, centred on the player's home](docs/screenshot-title.png)
+![Title screen: the JetRise wordmark above a 3D globe at sunrise](docs/screenshot-title.png)
 
-## What is in the game
+## How a day goes
 
-- **Founding.** Start from a scenario for your own market (detected from timezone and language, with no network lookup) or pick any of about 4,000 real airports. Name the airline, choose a logo and colour, and start with $100 million and two aircraft.
-- **Fleet.** Nineteen Airbus, Boeing and Embraer types to buy new, buy used or lease, each with its own cabin layout, amenities and livery. Larger types unlock as the airline grows.
-- **Network.** Open routes from your hubs on a world map. Passenger demand per airport pair is finite and shared by every flight on the route; after each day the map shows what every route earned.
-- **Schedule.** A repeating weekly timetable with maintenance windows. The automatic scheduler proposes fixed daily departure times that you preview before applying.
-- **Operations.** Advance one day, or up to seven with an automatic stop when something needs you: flights are settled, aircraft wear, faults ground planes, and a replay of the day plays on the map before the report opens.
-- **Progression.** Five standing tiers from start-up to global carrier, a chapter for each, achievements, and occasional two-option decisions that change cash, wear or demand.
-- **Strategy.** Optional layers you switch on when you want them: two AI rival airlines with three difficulty levels, contracts, market events, connecting passengers, airport slot rights, disruption recovery and customer loyalty.
-- **Living globe.** A 3D view of the whole network with day and night and today's flights, on the title screen, at Headquarters and on the map.
-- **Languages.** Vietnamese, English and Japanese, switchable at any time.
+1. **Look.** Headquarters shows your airline live on the globe, today's forecast and what needs a decision.
+2. **Plan.** Buy or lease aircraft, open routes, set fares and fill free hours in the weekly schedule.
+3. **Run.** Settle one day, or up to seven. A longer run stops by itself when something needs you.
+4. **Learn.** Watch the day replay on the map, see what each route earned, and reinvest.
 
-All prices, demand and operating costs are synthetic game values, not real airline data. The rivals are local AI, not other players. See [docs/GAMEPLAY.md](docs/GAMEPLAY.md) for the full rules.
+![Headquarters: the live network on the globe, with the day's forecast and actions](docs/screenshot-headquarters.png)
 
-![Network workspace: route map with the home hub, its routes and the route panel](docs/screenshot-network.png)
+## What you manage
 
-![Headquarters: the airline's live network on the globe, with the day's forecast and actions](docs/screenshot-headquarters.png)
+- **Fleet.** Nineteen Airbus, Boeing and Embraer types, new, used or leased, each with its own cabin, amenities and livery. Aircraft that are grounded, worn, idle or losing money come first.
+- **Network.** Demand between two airports is finite and shared by every flight on the route, so more seats are not always more money.
+- **Schedule.** The whole fleet on one 168-hour axis, with flights, weekly checks and free time to scale. The automatic scheduler proposes a plan; nothing changes until you apply it.
+- **Growth.** Five standing tiers with a chapter for each, 22 achievements, and occasional decisions that trade cash, wear and demand.
+- **Strategy, when you want it.** Two AI rivals at three difficulty levels, contracts, market events, connecting passengers, airport slots, disruption recovery and loyalty. Each is optional.
 
-## How it works
+![Schedule: every aircraft's week on one time axis, coloured by route](docs/screenshot-schedule.png)
 
-JetRise is a static React site. There is no backend, account or telemetry: the simulation runs in the browser, heavier forecasts run in a Web Worker, and the career is saved in the browser's `localStorage`. The Save Manager exports and imports a career as a JSON file, which is the only way to move it between browsers or devices.
+![Network: route map with the home hub, its routes and the route panel](docs/screenshot-network.png)
 
-## Run it locally
+Prices, demand and costs are invented for the game, not real airline data. The full rules are in [docs/GAMEPLAY.md](docs/GAMEPLAY.md).
 
-Requires Node 22.
+## Your career stays on your device
 
-```
+There is no backend, account or telemetry. The career is saved in the browser's `localStorage`, so clearing site data deletes it. Use the Save Manager to export a backup file or move a career to another browser or device.
+
+## Develop
+
+Requires Node 22.18 or later, or 24.11 or later.
+
+```sh
 npm ci
-npm run dev           # Vite dev server with hot reload
-npm test              # builds the Pages bundle, then node --test tests/*.test.mjs
-npm run lint          # ESLint
-npm run typecheck     # TypeScript check over the JSX/JS sources
-npm run build:pages   # production build served under /jetrise/
-npm run test:long-run # long-run simulation audit and report
+npm run dev           # dev server with hot reload
+npm test              # production build, then the full test suite
+npm run lint
+npm run typecheck
+npm run build:pages   # production build in dist/client, served under /jetrise/
 ```
 
-Stack: React 19 and Vite, plain JavaScript/JSX, Phosphor icons, no backend. Current version: 0.49.0 (see [CHANGELOG.md](CHANGELOG.md)).
-
-## Publishing
-
-`main` holds the source; the `gh-pages` branch holds only the built site, which GitHub Pages serves. Publishing is manual: rebuild the site and commit it on top of `gh-pages`; the steps and rollback are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
-
-## Documentation
+The game is a static React 19 and Vite site in plain JavaScript. The globe is drawn with WebGL2 and no 3D library, and long calculations run in a Web Worker. `main` holds the source and `gh-pages` the published site; publishing is manual and described in the development guide.
 
 | Document | Contents |
 | --- | --- |
-| [docs/GAMEPLAY.md](docs/GAMEPLAY.md) | Game rules and systems, and what is deliberately not simulated |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Code layout, state model, save format and compatibility rules |
-| [docs/DESIGN.md](docs/DESIGN.md) | Interface structure, visual language and interaction conventions |
-| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Setup, tests, long-run validation and publishing to GitHub Pages |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Engine features that shipped as opt-in layers, and what is still open |
-| [docs/airport-display-names/](docs/airport-display-names/) | Sources and per-field provenance for localized airport names |
-| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+| [Gameplay](docs/GAMEPLAY.md) | Rules, systems and what is deliberately not simulated |
+| [Architecture](docs/ARCHITECTURE.md) | Code layout, state, save format and compatibility rules |
+| [Design](docs/DESIGN.md) | Interface structure and visual language |
+| [Development](docs/DEVELOPMENT.md) | Commands, tests and publishing |
+| [Roadmap](docs/ROADMAP.md) | What is still open |
+| [Airport names](docs/airport-display-names/README.md) | Sources of the localized airport names |
+| [Changelog](CHANGELOG.md) | What is in the current version, 0.49.0 |
 
 ## Support
 
-The game is free. The "Fuel my next build" button on the title screen, in the top bar and in Settings opens the voluntary support options (Ko-fi and ShopeePay).
+The game is free. If you enjoy it, "Fuel my next build" on the title screen or in Settings opens the voluntary options (Ko-fi and ShopeePay).
 
 ## License and credits
 

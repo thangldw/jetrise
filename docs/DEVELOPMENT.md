@@ -2,7 +2,7 @@
 
 ## Setup
 
-Requires Node 22.
+Requires Node 22.18 or later, or 24.11 or later.
 
 ```
 npm ci
@@ -18,7 +18,7 @@ The dev server serves the game at the root path. The production build is served 
 | `npm run dev` | Dev server with hot reload |
 | `npm test` | Full test suite (Node test runner). `npm run test:pages` is an alias. |
 | `npm run build:pages` | Production build to `dist/client` with base path `/jetrise/` |
-| `npm run verify:pages` | Checks that `dist/client` contains only `index.html` and hashed assets, with no source maps |
+| `npm run verify:pages` | Checks that `dist/client` contains only `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` and files under `assets/`, with no source maps |
 | `npm run preview` | Serves the production build locally at `/jetrise/` |
 | `npm run test:long-run` | Long-run simulation matrix and report; slow |
 
@@ -26,7 +26,7 @@ The dev server serves the game at the root path. The production build is served 
 
 Tests live in `tests/*.test.mjs` and run against the rule modules directly, without a browser. A few suites render components to static markup. There is no browser end-to-end suite; check interface changes by hand in the dev server, including a narrow viewport and all three languages.
 
-`npm run test:long-run` replays seventeen scenarios over 90 and 180 game days, saving and reloading each day, and reconciles cash, seats and demand independently of the engine. It writes its results to `design/`, which is git-ignored.
+`npm run test:long-run` replays eighteen scenarios over 90 and 180 game days, saving and reloading each day, and reconciles cash, seats and demand independently of the engine. It writes its results to `design/`, which is git-ignored.
 
 ## Changing game rules
 
