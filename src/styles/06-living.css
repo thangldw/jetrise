@@ -335,3 +335,22 @@ kbd{padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:va
  .route-legend{flex-wrap:nowrap;overflow-x:auto;padding:3px}.route-legend button{flex:none}
  .fleet-summary,.fleet-card{padding:18px 16px}.fleet-card.attention .fleet-card-actions .button{flex-basis:calc(50% - 4px)}
 }
+
+/* Airline name in the top bar: it may take two lines, and its neighbours give way before it is cut. */
+.game-shell .topbar .brand{flex:0 1 auto;min-width:0}.game-shell .topbar .brand svg{flex:none}
+.game-shell .topbar .brand>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:break-word;line-height:1.2}
+@media(min-width:900px) and (max-width:1400px){
+ .game-shell .topbar .brand{padding-right:12px}.game-shell .topbar .brand>span{font-size:15px}
+ .game-shell .topbar .hud-goal{padding:5px 8px}
+ .game-shell .topbar .hud-goal>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(min-width:900px) and (max-width:1240px){
+ .game-shell .topbar{gap:6px;padding-inline:12px}.game-shell .top-right{gap:6px}
+ .game-shell .topbar .hud-stat{padding-inline:10px}.game-shell .topbar .top-icon,.game-shell .top-search{width:44px}
+ .game-shell .topbar .language-select{padding:0 6px}.game-shell .topbar .button.run-day{padding:0 14px}
+}
+@media(min-width:900px) and (max-width:990px){
+ .game-shell .topbar,.game-shell .top-right{gap:4px}.game-shell .topbar .brand{gap:8px;padding:6px 8px}.game-shell .topbar .brand svg{width:30px;height:30px;padding:6px}.game-shell .topbar .brand>span{font-size:14px}
+ .game-shell .topbar .hud-stat{padding-inline:8px}.game-shell .topbar .hud-stat b{font-size:16px}
+ .game-shell .topbar .language-select>svg{display:none}.game-shell .topbar .button.run-day{padding:0 10px;font-size:14px}
+}
