@@ -27,7 +27,7 @@
   "devDependencies": {
     "@babel/parser": "^8.1.7",
     "@babel/traverse": "^8.1.7",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "typescript": "^7.0.2"
