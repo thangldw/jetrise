@@ -31,7 +31,7 @@ Until the first day has been run, Headquarters shows a short checklist derived f
 
 ## Responsive behaviour
 
-- Below 1500px the support button in the top bar shows its icon only.
+- The support button is a coffee cup without a label, as in the header of thangldw.github.io.
 - Below 900px workspace tabs scroll sideways in one row.
 - At 760px the top bar becomes two rows (cash and day, then controls and Run day), the dock becomes a full-width bottom navigation bar that respects the safe area, and the airline name is hidden beside its mark.
 - Pages scroll with the document. Only wide charts and tables scroll horizontally inside their own area.

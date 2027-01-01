@@ -282,32 +282,27 @@ dialog .operation-metrics>div{box-shadow:none;background:var(--soft)}
 .title-lang .language-select select{background:none;border:0;color:#0F172A;font-weight:600;font-family:var(--font)}
 .title-lang .language-select svg{color:#64748B}
 
-/* Support ("Fuel my next build"): same light pill as the language select; ink + blue only, no orange */
+/* Support: a coffee cup beside the language select, and a dialog with one way to give at a time; ink + blue only, no orange */
 .title-lang{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
-.support-pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;color:#0F172A;font:600 14px var(--font);cursor:pointer}
-.support-pill svg{color:var(--blue)}.support-pill:hover{border-color:var(--blue);color:var(--blue)}
-.setting-row .support-pill{background:var(--soft);border-color:var(--line);color:var(--ink);flex-shrink:0}
-.support-dialog{width:min(520px,calc(100% - 32px));padding:0;border:0;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-lg);font-family:var(--font)}
+.support-cup{display:grid;place-items:center;width:44px;height:44px;padding:0;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:999px;color:#0F172A;cursor:pointer}.support-cup:hover{border-color:var(--blue);color:var(--blue)}
+.setting-row .support-cup{background:var(--soft);border-color:var(--line);color:var(--ink);flex-shrink:0}
+.support-dialog{width:min(380px,calc(100% - 32px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow-lg);font-family:var(--font)}
 .support-dialog::backdrop{background:rgba(15,23,42,.55)}
 .support-shell{position:relative;padding:26px 24px 24px}
 .support-shell h2{margin:0 44px 6px 0;font:800 22px/1.25 var(--font);letter-spacing:-.4px}.support-shell>p{margin:0;color:var(--muted,#64748B);font-size:14px}
 .support-close{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer}.support-close:hover{background:var(--soft)}
-.support-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-.support-options figure{margin:0;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}
-.support-options figcaption{margin-bottom:8px;color:#0F172A;font:700 13px var(--font)}
-.support-options img{display:block;width:100%;height:auto;border-radius:6px}
-@media(max-width:420px){.support-options{grid-template-columns:1fr}.support-options figure{max-width:240px;margin:auto}}
 .support-shell{text-align:left}
-.support-kofi-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--blue);color:#fff;font:700 14px var(--font);text-decoration:none}
-.support-kofi-link:hover{filter:brightness(1.08)}
-.support-save-qr{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--blue);font:600 13px var(--font);text-underline-offset:3px}
+.support-ways{display:flex;gap:24px;margin:14px 0 18px;border-bottom:1px solid var(--line)}
+.support-ways button{min-height:44px;margin-bottom:-1px;padding:0 2px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted,#64748B);font:600 15px var(--font);cursor:pointer}
+.support-ways button[aria-pressed=true]{border-color:var(--blue);color:var(--ink)}
+.support-shell section:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:10px}
+.support-shell section p,.support-shell .support-thanks{margin:0;color:var(--muted,#64748B);font-size:14px;text-align:center}.support-shell .support-thanks{margin-top:14px}
+.support-shell section img{width:204px;height:204px;padding:10px;border-radius:12px;background:#fff;object-fit:contain}
+.support-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:4px;border-radius:12px;background:var(--blue);color:#fff;font:700 15px var(--font);text-decoration:none}.support-go:hover{filter:brightness(1.08)}
+@media(prefers-reduced-motion:no-preference){:is(.support-cup,.support-hud):hover .steam{animation:support-steam 1.1s ease-in-out infinite alternate}}
+@keyframes support-steam{to{transform:translateY(-1.5px);opacity:.45}}
 .support-kicker{margin:0 44px 4px 0;color:var(--blue);font:700 13px var(--font)}
 .support-mute{display:block;min-height:44px;margin:10px auto 0;padding:4px 10px;border:0;background:none;color:var(--muted,#64748B);font:600 13px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .support-dialog a:focus-visible,.support-mute:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 /* A phone cannot scan a QR on its own screen: keep the Ko-fi button, hide its QR. */
-@media(max-width:680px),(hover:none) and (pointer:coarse){.support-kofi img{display:none}}
-/* HUD support trigger: labelled on wide screens, icon-only (like its neighbours) when the bar gets tight */
-.game-shell .top-icon.support-hud{width:auto;display:inline-flex;align-items:center;gap:7px;padding:0 14px;font:600 14px var(--font);cursor:pointer;white-space:nowrap}
-.game-shell .top-icon.support-hud svg{color:var(--blue)}
-@media(max-width:1500px){.game-shell .top-icon.support-hud{width:48px;padding:0;justify-content:center}.game-shell .top-icon.support-hud span{display:none}}
-@media(max-width:760px){.game-shell .top-icon.support-hud{width:44px}}
+@media(max-width:680px),(hover:none) and (pointer:coarse){.support-shell section img.support-kofi{display:none}}

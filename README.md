@@ -60,7 +60,7 @@ The game is a static React 19 and Vite site in plain JavaScript. The globe is dr
 
 ## Support
 
-The game is free. If you enjoy it, "Fuel my next build" on the title screen or in Settings opens the voluntary options (Ko-fi and ShopeePay).
+The game is free. If you enjoy it, the coffee cup on the title screen, in the top bar or in Settings opens the voluntary options (Ko-fi and a Vietnamese bank QR code).
 
 ## License and credits
 

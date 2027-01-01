@@ -27,9 +27,9 @@
 .title-screen .title-actions .button.title-play{background:linear-gradient(135deg,var(--go1),var(--go2));border:0;color:#fff}
 .title-screen .title-actions .button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .title-screen .title-lang{position:absolute;z-index:2;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px)}
-.title-screen .title-lang .language-select,.title-screen .title-lang .support-pill{min-height:44px;background:rgba(9,20,45,.72);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#fff}
+.title-screen .title-lang .language-select,.title-screen .title-lang .support-cup{min-height:44px;background:rgba(9,20,45,.72);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#fff}
 .title-screen .title-lang .language-select select{background:transparent;color:#fff;border:0}.title-screen .title-lang option{color:#0F172A}
-.title-screen .title-lang .support-pill svg{color:#FFB08A}
+.title-screen .title-lang .support-cup:hover{color:#FFB08A;border-color:#FFB08A}
 
 /* Headquarters hero */
 .game-shell .page-home .workspace-page-heading{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
